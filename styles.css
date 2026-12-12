@@ -345,6 +345,15 @@ table.puzzle-grid { border-collapse: separate; border-spacing: 6px; margin: 0 au
 .row-head { display: flex; align-items: center; justify-content: flex-end; gap: 6px; white-space: nowrap; }
 .row-head span { font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: 0.8rem; }
 th.row-label { text-align: right; padding-right: 6px; }
+/* Compact layout for 5-wide grids (2026-12-12): the name sits under the
+   face instead of beside it, and boxes shrink 54px -> 48px (still above the
+   44px tap-target floor), so five columns fit a 375px phone screen. */
+.puzzle-grid.cols-5 { border-spacing: 5px; }
+.puzzle-grid.cols-5 th.row-label { padding-right: 0; }
+.puzzle-grid.cols-5 .row-head { flex-direction: column-reverse; gap: 1px; white-space: normal; width: 58px; }
+.puzzle-grid.cols-5 .row-head span { font-size: 0.64rem; line-height: 1.1; text-align: center; }
+.puzzle-grid.cols-5 .col-head { width: 46px; }
+.puzzle-grid.cols-5 td.cell { width: 48px; height: 48px; border-radius: 14px; }
 
 td.cell {
   width: 54px; height: 54px; border-radius: 16px; border: none; background: var(--bg-card);

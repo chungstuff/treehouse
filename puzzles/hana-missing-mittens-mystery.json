@@ -1,0 +1,133 @@
+{
+  "id": "hana-missing-mittens-mystery",
+  "kid": "hana",
+  "theme": "Missing Mittens",
+  "title": "🧤 The Missing Mittens Mystery",
+  "intro": "Panda, Red Panda, Sweet Potato, White Fluffers, and Fox came in from sledding and tossed their mittens in one big pile! Can you figure out whose mittens are which color?",
+  "characters": [
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    },
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    },
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    },
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    },
+    {
+      "id": "fox",
+      "label": "Fox",
+      "icon": "fox"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "mittens",
+      "cols": [
+        {
+          "id": "red",
+          "label": "Red",
+          "icon": "red"
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "icon": "blue"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "icon": "yellow"
+        },
+        {
+          "id": "green",
+          "label": "Green",
+          "icon": "green"
+        },
+        {
+          "id": "purple",
+          "label": "Purple",
+          "icon": "purple"
+        }
+      ],
+      "solution": {
+        "panda": "red",
+        "red-panda": "yellow",
+        "sweet-potato": "purple",
+        "white-fluffers": "blue",
+        "fox": "green"
+      }
+    }
+  ],
+  "clues": [
+    "White Fluffers' mittens are Blue.",
+    "Fox's mittens are not Red, Yellow, or Purple.",
+    "Sweet Potato's mittens are not Red or Yellow.",
+    "Panda's mittens are not Yellow.",
+    "Red Panda's mittens are the color of a banana!"
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "white-fluffers",
+        "blue"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "fox",
+        [
+          "red",
+          "yellow",
+          "purple"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "sweet-potato",
+        [
+          "red",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "is": [
+        0,
+        "red-panda",
+        "yellow"
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you White Fluffers' color right away -- put a check in the Blue box!",
+    "Clue 2 crosses off three colors for Fox, and Blue is already taken. Which color is left?",
+    "What color is a banana? Clue 5 tells you Red Panda's mittens.",
+    "Clue 3 says Sweet Potato isn't Red or Yellow. With Blue and Green gone too, what's left?",
+    "Only one color is left for Panda -- clue 4 double-checks it!"
+  ]
+}

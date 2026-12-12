@@ -614,7 +614,9 @@ function renderGrid(puzzle, grid, gridIdx) {
   wrap.appendChild(el('h3', {}, grid.colCategory.charAt(0).toUpperCase() + grid.colCategory.slice(1)));
 
   const gridWrap = el('div', { class: 'grid-wrap' });
-  const table = el('table', { class: 'puzzle-grid' });
+  // 5-wide grids (added 2026-12-12) use a compact layout so all five columns
+  // fit a ~375px phone without sideways scrolling -- see .cols-5 in styles.css.
+  const table = el('table', { class: 'puzzle-grid' + (grid.cols.length >= 5 ? ' cols-5' : '') });
 
   const thead = el('thead');
   const headRow = el('tr', {}, [

@@ -1,0 +1,207 @@
+{
+  "id": "perry-cozy-cabin-mystery",
+  "kid": "perry",
+  "theme": "Cozy Cabin",
+  "title": "🏡 The Cozy Cabin Mystery",
+  "intro": "It's a snow day, and the cats are decorating their cozy cabin! Whiskers, Luna, Oliver, Bella, and new friend Mushroom each brought one treat and hung one decoration -- but the snow covered up all the name tags. Can you figure out who did what?",
+  "characters": [
+    {
+      "id": "whiskers",
+      "label": "Whiskers",
+      "icon": "cat-whiskers"
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "icon": "cat-luna"
+    },
+    {
+      "id": "oliver",
+      "label": "Oliver",
+      "icon": "cat-oliver"
+    },
+    {
+      "id": "bella",
+      "label": "Bella",
+      "icon": "cat-bella"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "icon": "cat-mushroom"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "treat",
+      "cols": [
+        {
+          "id": "gingerbread",
+          "label": "Gingerbread",
+          "icon": "gingerbread"
+        },
+        {
+          "id": "candy-cane",
+          "label": "Candy Cane",
+          "icon": "candy-cane"
+        },
+        {
+          "id": "star-cookie",
+          "label": "Star Cookie",
+          "icon": "star-cookie"
+        },
+        {
+          "id": "choc-chip",
+          "label": "Chocolate Chip",
+          "icon": "choc-chip"
+        },
+        {
+          "id": "hot-cocoa",
+          "label": "Hot Cocoa",
+          "icon": "hot-cocoa"
+        }
+      ],
+      "solution": {
+        "whiskers": "choc-chip",
+        "luna": "star-cookie",
+        "oliver": "gingerbread",
+        "bella": "candy-cane",
+        "mushroom": "hot-cocoa"
+      }
+    },
+    {
+      "colCategory": "decoration",
+      "cols": [
+        {
+          "id": "bell",
+          "label": "Bell",
+          "icon": "bell"
+        },
+        {
+          "id": "holly",
+          "label": "Holly",
+          "icon": "holly"
+        },
+        {
+          "id": "ornament",
+          "label": "Ornament",
+          "icon": "ornament"
+        },
+        {
+          "id": "snowman",
+          "label": "Snowman",
+          "icon": "snowman"
+        },
+        {
+          "id": "stocking",
+          "label": "Stocking",
+          "icon": "stocking"
+        }
+      ],
+      "solution": {
+        "whiskers": "ornament",
+        "luna": "snowman",
+        "oliver": "holly",
+        "bella": "stocking",
+        "mushroom": "bell"
+      }
+    }
+  ],
+  "clues": [
+    "Mushroom brought the Hot Cocoa.",
+    "Whoever brought the Hot Cocoa hung the Bell.",
+    "Luna did not hang the Ornament, the Holly, or the Stocking.",
+    "Whoever hung the Snowman brought the Star Cookies.",
+    "Whoever brought the Gingerbread hung the Holly.",
+    "Bella did not hang the Holly.",
+    "Bella did not bring the Chocolate Chip cookies.",
+    "Whiskers did not hang the Holly.",
+    "Whoever hung the Ornament did not bring the Candy Canes."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "mushroom",
+        "hot-cocoa"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "hot-cocoa",
+        1,
+        "bell"
+      ]
+    },
+    {
+      "not": [
+        1,
+        "luna",
+        [
+          "ornament",
+          "holly",
+          "stocking"
+        ]
+      ]
+    },
+    {
+      "link": [
+        1,
+        "snowman",
+        0,
+        "star-cookie"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "gingerbread",
+        1,
+        "holly"
+      ]
+    },
+    {
+      "not": [
+        1,
+        "bella",
+        [
+          "holly"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "bella",
+        [
+          "choc-chip"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "whiskers",
+        [
+          "holly"
+        ]
+      ]
+    },
+    {
+      "notlink": [
+        1,
+        "ornament",
+        0,
+        "candy-cane"
+      ]
+    }
+  ],
+  "hints": [
+    "Start with Mushroom: clue 1 says what Mushroom brought, and clue 2 links that treat to a decoration. That's two checks right away!",
+    "Clue 3 rules out three decorations for Luna, and Mushroom already has the Bell. Which one is left for Luna? Then clue 4 tells you her treat.",
+    "Look at who could have hung the Holly. Clues 6 and 8 cross off Bella and Whiskers -- so who's left? Clue 5 then says that same cat brought the Gingerbread.",
+    "Only two treats are left for Whiskers and Bella. Clue 7 says Bella didn't bring one of them.",
+    "Bella brought Candy Canes, so clue 9 says she didn't hang the Ornament. That leaves one decoration for her -- and the last one for Whiskers!"
+  ]
+}
