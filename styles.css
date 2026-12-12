@@ -117,30 +117,104 @@ body {
 }
 .calendar-btn:active, .avatar-switch:active { transform: translateY(1px); }
 
-.date-panel {
-  position: absolute; top: calc(100% + 8px); right: 0; z-index: 50;
-  background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px;
-  box-shadow: 0 12px 30px var(--shadow); padding: 10px; min-width: 210px;
-  animation: panelPop 0.16s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+/* ============ Calendar sheet (2026-12-12) ============
+   Slide-up month view: stickers for solved days, progress rings for started
+   days, dashed tiles for not-started days. See openCalendar() in app.js. */
+body.sheet-open { overflow: hidden; }
+.cal-overlay {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(30, 24, 36, 0.32); animation: calFade 0.2s ease both;
 }
-@keyframes panelPop {
-  0% { transform: scale(0.92) translateY(-6px); opacity: 0; }
-  100% { transform: scale(1) translateY(0); opacity: 1; }
+.cal-sheet {
+  width: 100%; max-width: 520px; box-sizing: border-box; background: var(--bg-card); color: var(--ink);
+  border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px var(--shadow);
+  padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto;
+  animation: calUp 0.28s cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
-.date-panel-title {
-  margin: 4px 8px 8px; font-family: 'Quicksand', sans-serif; font-weight: 700;
-  font-size: 0.78rem; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-soft);
+.cal-overlay.no-anim, .cal-sheet.no-anim { animation: none; }
+@keyframes calFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes calUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.cal-handle { align-self: center; width: 44px; height: 5px; border-radius: 3px; background: var(--line); }
+.cal-top { display: flex; align-items: center; justify-content: space-between; }
+.cal-title { margin: 0; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1.05rem; }
+.cal-close, .cal-nav {
+  width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg); border: 1.5px solid var(--line); color: var(--ink-soft);
 }
-.date-panel-list { display: flex; flex-direction: column; gap: 2px; max-height: 50vh; overflow-y: auto; }
-.date-panel-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  width: 100%; text-align: left; background: transparent; border: none; cursor: pointer;
-  font-family: 'Mukta', sans-serif; font-weight: 500; font-size: 0.9rem; color: var(--ink);
-  border-radius: 12px; padding: 10px 10px;
+.cal-nav { background: var(--primary); border: none; color: var(--primary-deep); }
+.cal-nav:disabled { opacity: 0.35; cursor: default; }
+.cal-month { display: flex; align-items: center; justify-content: space-between; }
+.cal-month h3 { margin: 0; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1.5rem; }
+.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal-weekdays { text-align: center; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.75rem; color: var(--ink-soft); }
+.cal-day {
+  position: relative; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Quicksand', sans-serif; font-weight: 700; color: var(--ink);
+  background: none; border: none; padding: 0; border-radius: 15px;
 }
-.date-panel-row:active { background: var(--bg); }
-.date-panel-row.active { background: color-mix(in srgb, var(--primary-deep) 12%, transparent); color: var(--primary-deep); font-weight: 700; }
-.date-panel-check { display: flex; color: var(--primary-deep); }
+button.cal-day { cursor: pointer; }
+button.cal-day:active { transform: scale(0.94); }
+.cal-day.is-future, .cal-day.is-none { font-weight: 500; font-size: 0.95rem; color: var(--ink-soft); }
+.cal-day.is-none { opacity: 0.55; }
+.cal-sticker {
+  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary-deep) 45%, var(--primary)));
+  box-shadow: 0 2px 4px var(--shadow), inset 0 2px 3px rgba(255,255,255,0.5); transform: rotate(var(--tilt, 0deg));
+}
+.cal-num { font-size: 0.7rem; color: var(--primary-deep); margin-top: 1px; }
+.cal-ring { width: 44px; height: 44px; }
+.cal-ring svg { transform: rotate(-90deg); }
+.cal-ring-track { fill: var(--bg-card); stroke: var(--line); stroke-width: 4; }
+.cal-ring-fill { fill: none; stroke: var(--primary-deep); stroke-width: 4; stroke-linecap: round; }
+.cal-ring-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.cal-day.is-open { width: 44px; height: 52px; justify-self: center; border: 1.5px dashed var(--primary-deep); background: var(--bg-card); }
+.cal-num-big { font-size: 1rem; }
+.cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 3px; }
+.cal-day.is-today.is-open { border: 2.5px solid var(--primary-deep); background: color-mix(in srgb, var(--accent) 30%, var(--bg-card)); animation: calPop 2.4s ease-in-out infinite; }
+.cal-new { font-size: 0.56rem; letter-spacing: 0.05em; color: var(--primary-deep); }
+.cal-day.is-current::after {
+  content: ''; position: absolute; left: 50%; bottom: -3px; width: 18px; height: 3px; margin-left: -9px;
+  border-radius: 2px; background: var(--primary-deep);
+}
+@keyframes calPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.cal-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 0.85rem; color: var(--ink-soft); }
+.cal-legend > span { display: flex; align-items: center; gap: 6px; }
+.cal-key { width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
+.cal-key-solved { background: var(--primary); }
+.cal-key-ring { border: 3px solid var(--line); border-top-color: var(--primary-deep); border-right-color: var(--primary-deep); }
+.cal-key-open { border: 1.5px dashed var(--primary-deep); }
+
+/* ============ "New" gift badge (2026-12-12) ============ */
+.status-gift {
+  position: relative; height: 30px; min-width: 86px; box-sizing: border-box; gap: 5px; padding: 0 11px 0 5px;
+  border-radius: 999px; background: var(--bg-card); border: 2px solid var(--primary-deep);
+  font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--primary-deep);
+  animation: giftWiggle 2.6s ease-in-out infinite;
+}
+.gift-icon { display: flex; }
+.gift-box { fill: var(--accent); }
+.gift-lid { fill: color-mix(in srgb, var(--accent) 75%, #8a5a00); }
+.gift-ribbon { fill: var(--primary-deep); }
+.gift-spark { position: absolute; display: flex; animation: giftTwinkle 1.6s ease-in-out infinite; }
+.gift-spark svg { width: 100%; height: 100%; fill: #F2B632; }
+.gift-spark-1 { width: 12px; height: 12px; top: -7px; right: -5px; }
+.gift-spark-2 { width: 8px; height: 8px; bottom: -4px; left: 3px; animation-delay: 0.8s; }
+@keyframes giftWiggle {
+  0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-7deg); } 82% { transform: rotate(6deg); }
+  89% { transform: rotate(-4deg); } 95% { transform: rotate(2deg); }
+}
+@keyframes giftTwinkle { 0%, 100% { transform: scale(0.6); opacity: 0.4; } 50% { transform: scale(1.15); opacity: 1; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .status-gift { color: var(--primary); border-color: var(--primary); }
+  :root:not([data-theme="light"]) .cal-num, :root:not([data-theme="light"]) .cal-new { color: var(--primary); }
+  :root:not([data-theme="light"]) .cal-ring-fill { stroke: var(--primary); }
+  :root:not([data-theme="light"]) .cal-day.is-open, :root:not([data-theme="light"]) .cal-key-open { border-color: var(--primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-gift, .gift-spark, .cal-day.is-today.is-open, .cal-sheet, .cal-overlay { animation: none; }
+}
 
 .viewing-past-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -392,7 +466,7 @@ td.cell.pop { animation: cellPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
 .controls { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; align-items: flex-start; }
 /* Every tappable button in the app is an actual <button> element (kid
-   picker, avatar switch, calendar icon, date-panel rows, the three puzzle
+   picker, avatar switch, calendar icon, calendar-sheet days, the three puzzle
    controls, celebrate-close) so this one rule covers the same iOS
    double-tap-zoom/callout fix as td.cell above, everywhere at once --
    see the longer note on td.cell for why this is needed beyond

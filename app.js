@@ -121,27 +121,23 @@ async function startApp() {
 
 const CALENDAR_ICON = '<svg viewBox="0 0 24 24" width="19" height="19"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const CHEVRON_ICON = '<svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const CHECK_ICON_SMALL = '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 12.5 L10 17.5 L19 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function renderShell() {
   root.innerHTML = '';
 
   const kidName = state.kid === 'hana' ? 'Hana' : 'Perry';
   const kidIcon = state.kid === 'hana' ? 'panda' : 'cat-whiskers';
-  const hasHistory = state.availableDates.length > 1;
 
   // Right side of the header is a small cluster, not one control: the status
   // pill (always present once a puzzle's loaded -- see buildStatusPillEl)
-  // sits next to the calendar-icon button (only present once there's a past
-  // date to browse to -- same hasHistory gate as before this change). The
+  // sits next to the calendar-icon button (always shown since 2026-12-12 --
+  // it opens the month calendar sheet, useful even with one day of puzzles). The
   // date itself no longer lives in the header at all; it's a plain-text
   // eyebrow above the puzzle title instead (see renderPuzzle) -- never a tap
   // target there, per Chris's 2026-10-17 clarification.
   const headerRight = el('div', { class: 'header-right' }, [
     el('div', { id: 'statusPillSlot' }),
-    hasHistory
-      ? el('button', { class: 'calendar-btn', id: 'historyBtn', 'aria-label': 'See past puzzles', html: CALENDAR_ICON })
-      : null
+    el('button', { class: 'calendar-btn', id: 'historyBtn', 'aria-label': 'Open puzzle calendar', html: CALENDAR_ICON })
   ]);
 
   const header = el('div', { class: 'app-header' }, [
@@ -167,59 +163,189 @@ function renderShell() {
   if (historyBtn) {
     historyBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      toggleDatePanel(header);
+      openCalendar();
     });
   }
 
   refreshStatusPill();
 }
 
-let datePanelEl = null;
+// ---------- Calendar sheet (added 2026-12-12) ----------
+//
+// Replaces the old "Past puzzles" dropdown list. Chris picked option A from
+// the Dec 12 design canvas (a month of stickers) with option B's progress
+// rings for started days, shown as a slide-up sheet (option C's container)
+// -- never as a permanent week strip on the main page.
+//   solved      -> the kid's own animal as a tilted sticker
+//   in progress -> a ring filled to the same box-filler percent the header
+//                  status pill uses (marks / total cells, never correctness)
+//   not started -> dashed tile with a dot; today also says NEW
+//   no puzzle / future -> plain number, not tappable (future stays hidden)
 
-function closeDatePanel() {
-  if (datePanelEl) { datePanelEl.remove(); datePanelEl = null; }
-  document.removeEventListener('click', closeDatePanel);
-  document.removeEventListener('keydown', onDatePanelKey);
+let calendarEl = null;
+const puzzleJsonCache = new Map();
+
+function getPuzzleJson(path) {
+  if (!puzzleJsonCache.has(path)) {
+    puzzleJsonCache.set(path, fetch(path).then(r => r.json()).catch(() => null));
+  }
+  return puzzleJsonCache.get(path);
 }
 
-function onDatePanelKey(e) {
-  if (e.key === 'Escape') closeDatePanel();
+function isoOf(year, month0, day) {
+  return `${year}-${String(month0 + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-function toggleDatePanel(header) {
-  if (datePanelEl) { closeDatePanel(); return; }
-
-  const panel = el('div', { class: 'date-panel' }, [
-    el('p', { class: 'date-panel-title' }, 'Past puzzles'),
-    el('div', { class: 'date-panel-list' }, state.availableDates.map(d => {
-      const isToday = d === todayISO();
-      const isActive = d === state.date;
-      return el('button', {
-        class: 'date-panel-row' + (isActive ? ' active' : ''),
-        'data-date': d
-      }, [
-        el('span', { class: 'date-panel-label' }, isToday ? `Today — ${formatDateLabel(d)}` : formatDateLabel(d)),
-        isActive ? el('span', { class: 'date-panel-check', html: CHECK_ICON_SMALL }) : null
-      ]);
-    }))
+async function dayStatus(date) {
+  const entry = state.index[date];
+  if (date > todayISO()) return { kind: 'future' };
+  if (!entry || !entry[state.kid]) return { kind: 'none' };
+  const [puzzle, record] = await Promise.all([
+    getPuzzleJson(entry[state.kid]),
+    state.store.get(`${state.kid}-${date}`)
   ]);
+  if (record && record.completed) return { kind: 'solved' };
+  const marked = record && record.marks ? Object.keys(record.marks).length : 0;
+  if (!marked || !puzzle) return { kind: 'open' };
+  const total = puzzle.grids.reduce((sum, g) => sum + puzzle.characters.length * g.cols.length, 0);
+  const percent = Math.min(99, Math.max(1, Math.round((marked / total) * 100)));
+  return { kind: 'progress', percent };
+}
 
-  panel.querySelectorAll('.date-panel-row').forEach(row => {
-    row.addEventListener('click', async (e) => {
-      e.stopPropagation();
-      state.date = row.dataset.date;
-      closeDatePanel();
-      await loadPuzzleForDate(state.date);
+function closeCalendar() {
+  if (!calendarEl) return;
+  calendarEl.remove();
+  calendarEl = null;
+  document.body.classList.remove('sheet-open');
+  document.removeEventListener('keydown', onCalendarKey);
+}
+
+function onCalendarKey(e) {
+  if (e.key === 'Escape') closeCalendar();
+}
+
+// Months you can page between: the month of the oldest puzzle up to this month.
+function calendarBounds() {
+  const oldest = state.availableDates[state.availableDates.length - 1] || todayISO();
+  const [oy, om] = oldest.split('-').map(Number);
+  const [ty, tm] = todayISO().split('-').map(Number);
+  return { min: oy * 12 + (om - 1), max: ty * 12 + (tm - 1) };
+}
+
+async function openCalendar(year, month0) {
+  // Make sure the puzzle on screen has its latest taps saved, so its day
+  // in the calendar shows the right progress.
+  if (saveDebounceTimer) await flushSave();
+  if (year == null) {
+    const [y, m] = (state.date || todayISO()).split('-').map(Number);
+    year = y; month0 = m - 1;
+  }
+
+  const daysInMonth = new Date(year, month0 + 1, 0).getDate();
+  const dates = Array.from({ length: daysInMonth }, (_, i) => isoOf(year, month0, i + 1));
+  const statuses = await Promise.all(dates.map(dayStatus));
+
+  const wasOpen = !!calendarEl;
+  closeCalendar();
+  calendarEl = buildCalendar(year, month0, dates, statuses, wasOpen);
+  document.body.appendChild(calendarEl);
+  document.body.classList.add('sheet-open');
+  document.addEventListener('keydown', onCalendarKey);
+  const closeBtn = calendarEl.querySelector('.cal-close');
+  if (closeBtn && !wasOpen) closeBtn.focus({ preventScroll: true });
+}
+
+const CLOSE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const ARROW_LEFT = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW_RIGHT = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RING_C = 100.53; // circumference of r=16
+
+function buildCalendar(year, month0, dates, statuses, skipAnimation) {
+  const kidName = state.kid === 'hana' ? 'Hana' : 'Perry';
+  const kidIcon = state.kid === 'hana' ? 'panda' : 'cat-whiskers';
+  const today = todayISO();
+  const { min, max } = calendarBounds();
+  const here = year * 12 + month0;
+  const monthLabel = new Date(year, month0, 1).toLocaleDateString(undefined,
+    { month: 'long', ...(year !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
+  const tilts = [-8, 5, -3, 7, -6, 4, 9, -5];
+
+  const cells = [];
+  const lead = new Date(year, month0, 1).getDay();
+  for (let i = 0; i < lead; i++) cells.push(el('span', { class: 'cal-day is-blank' }));
+
+  dates.forEach((date, i) => {
+    const n = i + 1;
+    const s = statuses[i];
+    const isToday = date === today;
+    const current = date === state.date ? ' is-current' : '';
+    const longDate = formatDateLabel(date);
+    if (s.kind === 'future' || s.kind === 'none') {
+      cells.push(el('span', { class: `cal-day is-${s.kind}` }, String(n)));
+      return;
+    }
+    let cls = `cal-day is-${s.kind}${isToday ? ' is-today' : ''}${current}`;
+    let label, inner;
+    if (s.kind === 'solved') {
+      label = `${longDate}, solved`;
+      inner = [
+        el('span', { class: 'cal-sticker', style: `--tilt:${tilts[n % tilts.length]}deg`, html: iconSvg(kidIcon, 30) }),
+        el('span', { class: 'cal-num' }, String(n))
+      ];
+    } else if (s.kind === 'progress') {
+      label = `${longDate}, ${s.percent}% filled in`;
+      inner = [
+        el('span', { class: 'cal-ring', html:
+          `<svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="20" cy="20" r="16" class="cal-ring-track"/><circle cx="20" cy="20" r="16" class="cal-ring-fill" stroke-dasharray="${(RING_C * s.percent / 100).toFixed(1)} ${RING_C}"/></svg>` }),
+        el('span', { class: 'cal-ring-num' }, String(n))
+      ];
+    } else {
+      label = `${longDate}, ${isToday ? 'new puzzle' : 'not started'}`;
+      inner = [
+        el('span', { class: 'cal-num-big' }, String(n)),
+        isToday ? el('span', { class: 'cal-new' }, 'NEW') : el('span', { class: 'cal-dot' })
+      ];
+    }
+    const btn = el('button', { class: cls, 'aria-label': isToday ? `Today, ${label}` : label }, inner);
+    btn.addEventListener('click', async () => {
+      closeCalendar();
+      state.date = date;
+      await loadPuzzleForDate(date);
+      window.scrollTo({ top: 0 });
     });
+    cells.push(btn);
   });
 
-  header.appendChild(panel);
-  datePanelEl = panel;
-  // Defer listener registration so the click that opened the panel doesn't also close it.
-  setTimeout(() => {
-    document.addEventListener('click', closeDatePanel);
-    document.addEventListener('keydown', onDatePanelKey);
-  }, 0);
+  const prev = el('button', { class: 'cal-nav', 'aria-label': 'Previous month', html: ARROW_LEFT });
+  const next = el('button', { class: 'cal-nav', 'aria-label': 'Next month', html: ARROW_RIGHT });
+  if (here <= min) prev.disabled = true;
+  if (here >= max) next.disabled = true;
+  prev.addEventListener('click', () => { const m = here - 1; openCalendar(Math.floor(m / 12), m % 12); });
+  next.addEventListener('click', () => { const m = here + 1; openCalendar(Math.floor(m / 12), m % 12); });
+
+  const closeBtn = el('button', { class: 'cal-close', 'aria-label': 'Close calendar', html: CLOSE_ICON });
+  closeBtn.addEventListener('click', closeCalendar);
+
+  const sheet = el('div', { class: 'cal-sheet' + (skipAnimation ? ' no-anim' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': `${kidName}'s puzzle calendar` }, [
+    el('span', { class: 'cal-handle', 'aria-hidden': 'true' }),
+    el('div', { class: 'cal-top' }, [
+      el('p', { class: 'cal-title' }, `${kidName}'s puzzles`),
+      closeBtn
+    ]),
+    el('div', { class: 'cal-month' }, [prev, el('h3', {}, monthLabel), next]),
+    el('div', { class: 'cal-weekdays', 'aria-hidden': 'true' },
+      ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => el('span', {}, d))),
+    el('div', { class: 'cal-grid' }, cells),
+    el('div', { class: 'cal-legend' }, [
+      el('span', {}, [el('span', { class: 'cal-key cal-key-solved', html: iconSvg(kidIcon, 14) }), 'Solved']),
+      el('span', {}, [el('span', { class: 'cal-key cal-key-ring' }), 'Started']),
+      el('span', {}, [el('span', { class: 'cal-key cal-key-open' }), 'Not started'])
+    ])
+  ]);
+
+  const overlay = el('div', { class: 'cal-overlay' + (skipAnimation ? ' no-anim' : '') }, [sheet]);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCalendar(); });
+  return overlay;
 }
 
 function formatDateLabel(iso) {
@@ -268,15 +394,32 @@ const CHECK_SVG_WHITE = '<svg viewBox="0 0 24 24" width="12" height="12"><path d
 // copy pixel-for-pixel, so the number (or "New"/"Solved") reads cleanly
 // whether it's sitting on bare track, on the colored fill, or straddling
 // the boundary between them -- verified at 6%, ~44%, 94% and 100% below.
+// "New" state (2026-12-12, Chris picked the gift box from the design canvas):
+// a little wrapped present that wiggles every few seconds, with sparkles --
+// instead of the plain "New" text in the empty capsule. Same footprint as
+// the capsule so the header doesn't jump when the kid makes a first mark.
+const GIFT_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" class="gift-box"/><rect x="2" y="7" width="20" height="4.5" rx="1.5" class="gift-lid"/><rect x="10.5" y="7" width="3" height="14" class="gift-ribbon"/><path d="M12 7 C9 1.5 4.5 4 8 7 Z M12 7 C15 1.5 19.5 4 16 7 Z" class="gift-ribbon"/></svg>';
+const SPARKLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>';
+
+function buildNewGiftBadge() {
+  return el('div', { class: 'status-pill status-gift', role: 'img', 'aria-label': 'New puzzle, not started yet' }, [
+    el('span', { class: 'gift-icon', html: GIFT_SVG }),
+    el('span', { class: 'gift-text' }, 'New!'),
+    el('span', { class: 'gift-spark gift-spark-1', html: SPARKLE_SVG }),
+    el('span', { class: 'gift-spark gift-spark-2', html: SPARKLE_SVG })
+  ]);
+}
+
 function buildStatusCapsule({ status, percent }) {
+  if (status === 'new') return buildNewGiftBadge();
   const pct = status === 'completed' ? 100 : percent;
   const isCompleted = status === 'completed';
-  const label = isCompleted ? 'Solved' : (status === 'new' ? 'New' : `${percent}%`);
-  const ariaLabel = isCompleted ? 'Puzzle solved' : (status === 'new' ? 'Not started yet' : `${percent}% filled in`);
+  const label = isCompleted ? 'Solved' : `${percent}%`;
+  const ariaLabel = isCompleted ? 'Puzzle solved' : `${percent}% filled in`;
   const checkIcon = isCompleted ? el('span', { class: 'capsule-check', html: CHECK_SVG_WHITE }) : null;
 
   return el('div', {
-    class: 'status-pill status-capsule' + (isCompleted ? ' is-completed' : status === 'new' ? ' is-new' : ' is-progress'),
+    class: 'status-pill status-capsule' + (isCompleted ? ' is-completed' : ' is-progress'),
     'aria-label': ariaLabel
   }, [
     el('div', { class: 'capsule-fill', style: `width:${pct}%` }),
