@@ -1,0 +1,69 @@
+{
+  "id": "perry-winter-recital-mystery",
+  "kid": "perry",
+  "theme": "Winter Recital",
+  "title": "🎄 The Winter Recital Mystery",
+  "intro": "Whiskers, Luna, Oliver, and Bella are putting on a holiday recital! Each cat plays one instrument and hangs one decoration on the stage -- but the program got smudged with cocoa. Can you match it all up?",
+  "characters": [
+    { "id": "whiskers", "label": "Whiskers", "icon": "cat-whiskers" },
+    { "id": "luna", "label": "Luna", "icon": "cat-luna" },
+    { "id": "oliver", "label": "Oliver", "icon": "cat-oliver" },
+    { "id": "bella", "label": "Bella", "icon": "cat-bella" }
+  ],
+  "grids": [
+    {
+      "colCategory": "instrument",
+      "cols": [
+        { "id": "piano", "label": "Piano", "icon": "piano" },
+        { "id": "violin", "label": "Violin", "icon": "violin" },
+        { "id": "drums", "label": "Drums", "icon": "drums" },
+        { "id": "guitar", "label": "Guitar", "icon": "guitar" }
+      ],
+      "solution": {
+        "whiskers": "violin",
+        "luna": "drums",
+        "oliver": "piano",
+        "bella": "guitar"
+      }
+    },
+    {
+      "colCategory": "decoration",
+      "cols": [
+        { "id": "bell", "label": "Bell", "icon": "bell" },
+        { "id": "holly", "label": "Holly", "icon": "holly" },
+        { "id": "ornament", "label": "Ornament", "icon": "ornament" },
+        { "id": "snowman", "label": "Snowman", "icon": "snowman" }
+      ],
+      "solution": {
+        "whiskers": "snowman",
+        "luna": "bell",
+        "oliver": "holly",
+        "bella": "ornament"
+      }
+    }
+  ],
+  "clues": [
+    "Luna hung the Bell.",
+    "Whoever hung the Bell plays the Drums.",
+    "Oliver does not play the Violin or the Guitar.",
+    "The Piano player hung the Holly.",
+    "Bella did not hang the Snowman.",
+    "Whoever hung the Ornament does not play the Violin."
+  ],
+  "clueLogic": [
+    { "is": [1, "luna", "bell"] },
+    { "link": [1, "bell", 0, "drums"] },
+    { "not": [0, "oliver", ["violin", "guitar"]] },
+    { "link": [0, "piano", 1, "holly"] },
+    { "not": [1, "bella", ["snowman"]] },
+    { "notlink": [1, "ornament", 0, "violin"] }
+  ],
+  "hints": [
+    "Clue 1 tells you Luna's decoration right away: the Bell. Start there!",
+    "Clue 2 doesn't name a cat -- it links the Bell to the Drums. Since Luna hung the Bell, what does Luna play?",
+    "Drums are taken now. Clue 3 rules out two more instruments for Oliver -- which one is left?",
+    "Clue 4 links the Piano to the Holly. Now that you know who plays Piano, who hung the Holly?",
+    "Only the Ornament and Snowman are left for Whiskers and Bella. Clue 5 sorts them out.",
+    "Clue 6 says the Ornament-hanger doesn't play Violin. That tells you Bella's instrument -- and Whiskers gets the last one!"
+  ]
+}

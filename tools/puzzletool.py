@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Puzzle authoring helpers for Bamboo + Whiskers.
+
+  shuffle <kid> <n_grids> <char ids...> -- <col ids grid1...> [-- <col ids grid2...>]
+      Random answer key (drawing names from a hat), re-drawn if it matches
+      the kid's most recent puzzle. Write clues to fit what comes out.
+
+  verify <puzzle.json> [...]
+      Checks: icons exist, clueLogic lines up with clues, brute force finds
+      exactly ONE answer and it equals `solution`, and the puzzle is solvable
+      by plain elimination (no guessing) -- the "same level" check.
+
+clueLogic entries (one per clue, same order; grids are indexes):
+  {"is":     [g, char, col]}
+  {"not":    [g, char, [cols...]]}
+  {"link":   [g1, col1, g2, col2]}   whoever has col1 in g1 has col2 in g2
+  {"notlink":[g1, col1, g2, col2]}   whoever has col1 in g1 does NOT have col2 in g2
+"""
+import itertools, json, os, random, re, sys
+
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def icon_keys():
+    src = open(os.path.join(APP, "icons.js")).read()
+    return set(re.findall(r"^\s*'?([a-zA-Z][\w-]*)'?\s*:", src, re.M))
+
+def last_puzzle(kid):
+    idx = json.load(open(os.path.join(APP, "puzzle-index.json")))
+    dates = sorted(d for d in idx if not d.startswith("_") and kid in idx[d])
+    return json.load(open(os.path.join(APP, idx[dates[-1]][kid]))) if dates else None
+
+def shape(p):  # answer key as positions, so different labels still compare
+    return [tuple(g["cols"].index(next(c for c in g["cols"] if c["id"] == g["solution"][ch["id"]]))
+                  for ch in p["characters"]) for g in p["grids"]]
+
+def shuffle(argv):
+    kid, n = argv[0], int(argv[1])
+    parts, cur = [], []
+    for a in argv[2:]:
+        if a == "--": parts.append(cur); cur = []
+        else: cur.append(a)
+    parts.append(cur)
+    chars, grids = parts[0], parts[1:1 + n]
+    prev = last_puzzle(kid)
+    prev_shape = shape(prev) if prev else None
+    while True:
+        sols = [dict(zip(chars, random.sample(cols, len(cols)))) for cols in grids]
+        s = [tuple(cols.index(sol[c]) for c in chars) for cols, sol in zip(grids, sols)]
+        identity = any(x == tuple(range(len(x))) for x in s)  # the old habit
+        if s != prev_shape and not identity:
+            break
+    print(json.dumps(sols, indent=1))
+
+def holds(logic, assign):  # assign[g][char] = col
+    k, a = next(iter(logic.items()))
+    if k == "is":  return assign[a[0]][a[1]] == a[2]
+    if k == "not": return assign[a[0]][a[1]] not in a[2]
+    if k in ("link", "notlink"):
+        who = next(c for c, v in assign[a[0]].items() if v == a[1])
+        same = assign[a[2]][who] == a[3]
+        return same if k == "link" else not same
+    raise ValueError(k)
+
+def all_answers(p):
+    chars = [c["id"] for c in p["characters"]]
+    per_grid = [[dict(zip(chars, perm)) for perm in itertools.permutations([c["id"] for c in g["cols"]])]
+                for g in p["grids"]]
+    for combo in itertools.product(*per_grid):
+        if all(holds(l, combo) for l in p["clueLogic"]):
+            yield combo
+
+def solve_by_elimination(p):
+    chars = [c["id"] for c in p["characters"]]
+    cand = [{ch: {c["id"] for c in g["cols"]} for ch in chars} for g in p["grids"]]
+    changed = True
+    def rm(g, ch, col):
+        nonlocal changed
+        if col in cand[g][ch]: cand[g][ch].discard(col); changed = True
+    while changed:
+        changed = False
+        for l in p["clueLogic"]:
+            k, a = next(iter(l.items()))
+            if k == "is":
+                for col in list(cand[a[0]][a[1]]):
+                    if col != a[2]: rm(a[0], a[1], col)
+            elif k == "not":
+                for col in a[2]: rm(a[0], a[1], col)
+            else:
+                g1, c1, g2, c2 = a
+                for ch in chars:
+                    has1 = cand[g1][ch] == {c1}; can1 = c1 in cand[g1][ch]
+                    has2 = cand[g2][ch] == {c2}; can2 = c2 in cand[g2][ch]
+                    if k == "link":
+                        if not can1: rm(g2, ch, c2)
+                        if not can2: rm(g1, ch, c1)
+                        if has1:
+                            for col in list(cand[g2][ch]):
+                                if col != c2: rm(g2, ch, col)
+                        if has2:
+                            for col in list(cand[g1][ch]):
+                                if col != c1: rm(g1, ch, col)
+                    else:
+                        if has1: rm(g2, ch, c2)
+                        if has2: rm(g1, ch, c1)
+        for g, gc in enumerate(cand):  # standard grid rules
+            for ch in chars:
+                if len(gc[ch]) == 1:
+                    (col,) = gc[ch]
+                    for o in chars:
+                        if o != ch: rm(g, o, col)
+            for col in set().union(*gc.values()):
+                owners = [ch for ch in chars if col in gc[ch]]
+                if len(owners) == 1 and len(gc[owners[0]]) > 1:
+                    for o in list(gc[owners[0]]):
+                        if o != col: rm(g, owners[0], o)
+    return all(len(v) == 1 for gc in cand for v in gc.values())
+
+def verify(path):
+    p = json.load(open(path)); ok = True
+    def bad(msg):
+        nonlocal ok; ok = False; print(f"  FAIL: {msg}")
+    print(path)
+    keys = icon_keys()
+    for item in p["characters"] + [c for g in p["grids"] for c in g["cols"]]:
+        if item["icon"] not in keys: bad(f"missing icon '{item['icon']}'")
+    if len(p.get("clueLogic", [])) != len(p["clues"]): bad("clueLogic count != clues count")
+    for g in p["grids"]:
+        if len(g["cols"]) < 4 or len(p["characters"]) < 4: bad("below 4x4 floor")
+        if sorted(g["solution"].values()) != sorted(c["id"] for c in g["cols"]): bad("solution not one-to-one")
+    answers = list(itertools.islice(all_answers(p), 2))
+    if len(answers) != 1: bad(f"{'no' if not answers else 'more than one'} answer fits the clues")
+    elif [dict(x) for x in answers[0]] != [g["solution"] for g in p["grids"]]: bad("unique answer != stored solution")
+    else: print("  unique answer: yes, matches solution")
+    if ok:
+        if solve_by_elimination(p): print("  solvable without guessing: yes")
+        else: bad("needs guessing (elimination stalls)")
+    return ok
+
+if __name__ == "__main__":
+    cmd, rest = sys.argv[1], sys.argv[2:]
+    if cmd == "shuffle": shuffle(rest)
+    elif cmd == "verify": sys.exit(0 if all([verify(x) for x in rest]) else 1)

@@ -33,5 +33,10 @@
     "theme": "Backyard Bug Hunt & Rainy Day Dance",
     "hana": "puzzles/hana-backyard-bug-hunt-mystery.json",
     "perry": "puzzles/perry-rainy-day-dance-mystery.json"
+  },
+  "2026-12-12": {
+    "theme": "Holiday Cookie Swap & Winter Recital",
+    "hana": "puzzles/hana-cookie-swap-mystery.json",
+    "perry": "puzzles/perry-winter-recital-mystery.json"
   }
 }

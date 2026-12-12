@@ -1,0 +1,48 @@
+{
+  "id": "hana-cookie-swap-mystery",
+  "kid": "hana",
+  "theme": "Holiday Cookie Swap",
+  "title": "🍪 The Panda Cookie Swap",
+  "intro": "Panda, Koala, Fox, and Hedgehog each baked one batch of holiday cookies for the big cookie swap -- but the name tags fell off the plates! Can you figure out who baked which cookies?",
+  "characters": [
+    { "id": "panda", "label": "Panda", "icon": "panda" },
+    { "id": "koala", "label": "Koala", "icon": "koala" },
+    { "id": "fox", "label": "Fox", "icon": "fox" },
+    { "id": "hedgehog", "label": "Hedgehog", "icon": "hedgehog" }
+  ],
+  "grids": [
+    {
+      "colCategory": "cookie",
+      "cols": [
+        { "id": "gingerbread", "label": "Gingerbread", "icon": "gingerbread" },
+        { "id": "candy-cane", "label": "Candy Cane", "icon": "candy-cane" },
+        { "id": "star-cookie", "label": "Star Cookie", "icon": "star-cookie" },
+        { "id": "choc-chip", "label": "Chocolate Chip", "icon": "choc-chip" }
+      ],
+      "solution": {
+        "panda": "candy-cane",
+        "koala": "choc-chip",
+        "fox": "star-cookie",
+        "hedgehog": "gingerbread"
+      }
+    }
+  ],
+  "clues": [
+    "Fox baked the Star Cookies.",
+    "Hedgehog did not bake Chocolate Chip or Candy Cane cookies.",
+    "Panda did not bake Chocolate Chip cookies.",
+    "Koala did not bake Gingerbread cookies."
+  ],
+  "clueLogic": [
+    { "is": [0, "fox", "star-cookie"] },
+    { "not": [0, "hedgehog", ["choc-chip", "candy-cane"]] },
+    { "not": [0, "panda", ["choc-chip"]] },
+    { "not": [0, "koala", ["gingerbread"]] }
+  ],
+  "hints": [
+    "Clue 1 tells you Fox's cookie outright -- put a check in Fox's Star Cookie box to get started.",
+    "Star Cookie is taken now, and clue 2 rules out two more cookies for Hedgehog. Which one is left for Hedgehog?",
+    "Only Candy Cane and Chocolate Chip are left for Panda and Koala. Clue 3 says Panda didn't bake Chocolate Chip -- so what did Panda bake?",
+    "Whatever cookie is left over belongs to Koala. Clue 4 just double-checks it!"
+  ]
+}

@@ -36,6 +36,7 @@ This is the real schema, replacing the illustrative-only example in `puzzle-auth
 - **`grids`** is an array, always. A single-grid puzzle (Field Day, Science Fair) has one entry. A linked multi-grid puzzle (Dance Studio, Art Studio) has two or more, each with its own `colCategory`, `cols`, and `solution`, but sharing the same `characters`.
 - **`icon`** values reference keys in the shared `icons.js` library (e.g. `"icon": "panda"`). A puzzle should only use icons that exist there; new icons get added to the library when a new puzzle needs art that doesn't exist yet — not invented inline.
 - **`solution`** maps each character id to the correct column id for that grid.
+- **`clueLogic`** (added 2026-12-12; required for new puzzles) is a machine-readable copy of `clues`, one entry per clue in the same order, used only by `tools/puzzletool.py verify` (the shell ignores it). Forms: `{"is":[g,char,col]}`, `{"not":[g,char,[cols]]}`, `{"link":[g1,col1,g2,col2]}` (whoever has col1 in grid g1 has col2 in grid g2), `{"notlink":[...]}`. Grids are 0-based indexes into `grids`. Puzzles from before 2026-12-12 don't have it.
 - **`hints`** are bespoke per puzzle and describe the actual next deduction step (not a generic "look at clue 2"). Order matters — the shell reveals them one at a time, in order, on repeated hint-button presses.
 - **No `date` or `completions` fields live in this file.** This schema describes static puzzle *content* only. The daily pairing (one theme, two tiers, under a date key) and the completions/reset tracking are a separate concern, handled by the shell + Firestore once real daily batches are authored (Backlog Phase 4). These four converted files are standalone content for shell development and testing, not yet paired into dated two-tier documents.
 
@@ -43,3 +44,8 @@ This is the real schema, replacing the illustrative-only example in `puzzle-auth
 
 - 4×4 floor (at least 4 characters × 4 columns) for both kids' tiers.
 - Linked multi-grid puzzles are fair game for either kid, not just the harder tier.
+
+## Authoring workflow (2026-12-12)
+
+1. `python3 tools/puzzletool.py shuffle <kid> <n_grids> <chars...> -- <cols grid1...> [-- <cols grid2...>]` -- draws a random answer key (never in-order, never identical to that kid's previous puzzle). Write the clues to fit it; don't pick answers by hand.
+2. `python3 tools/puzzletool.py verify puzzles/<file>.json` -- must report one unique answer matching `solution`, and "solvable without guessing: yes" before shipping.
