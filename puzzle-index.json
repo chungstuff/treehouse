@@ -34,14 +34,14 @@
     "hana": "puzzles/hana-backyard-bug-hunt-mystery.json",
     "perry": "puzzles/perry-rainy-day-dance-mystery.json"
   },
+  "2026-12-11": {
+    "theme": "Missing Mittens & Cozy Cabin",
+    "hana": "puzzles/hana-missing-mittens-mystery.json",
+    "perry": "puzzles/perry-cozy-cabin-mystery.json"
+  },
   "2026-12-12": {
     "theme": "Holiday Cookie Swap & Winter Recital",
     "hana": "puzzles/hana-cookie-swap-mystery.json",
     "perry": "puzzles/perry-winter-recital-mystery.json"
-  },
-  "2026-12-13": {
-    "theme": "Missing Mittens & Cozy Cabin",
-    "hana": "puzzles/hana-missing-mittens-mystery.json",
-    "perry": "puzzles/perry-cozy-cabin-mystery.json"
   }
 }
