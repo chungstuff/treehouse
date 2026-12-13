@@ -1,0 +1,72 @@
+{
+ "id": "hana-holiday-market-mystery",
+ "kid": "hana",
+ "profile": "easy",
+ "theme": "Holiday Market",
+ "title": "🎁 The Holiday Market Mystery",
+ "intro": "Sweet Potato, Koala, Fox, Hedgehog, and Panda went shopping at the holiday market, and each one bought a different present. Can you figure out who bought what?",
+ "characters": [
+  {
+   "id": "sweet-potato",
+   "label": "Sweet Potato",
+   "icon": "cat-sweet-potato"
+  },
+  {
+   "id": "koala",
+   "label": "Koala",
+   "icon": "koala"
+  },
+  {
+   "id": "fox",
+   "label": "Fox",
+   "icon": "fox"
+  },
+  {
+   "id": "hedgehog",
+   "label": "Hedgehog",
+   "icon": "hedgehog"
+  },
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "present",
+   "cols": [
+    {
+     "id": "teddy-bear",
+     "label": "Teddy Bear",
+     "icon": "teddy-bear"
+    },
+    {
+     "id": "toy-train",
+     "label": "Toy Train",
+     "icon": "toy-train"
+    },
+    {
+     "id": "book",
+     "label": "Book",
+     "icon": "book"
+    },
+    {
+     "id": "yo-yo",
+     "label": "Yo-Yo",
+     "icon": "yo-yo"
+    },
+    {
+     "id": "paint-set",
+     "label": "Paint Set",
+     "icon": "painting"
+    }
+   ],
+   "item": "the {x}",
+   "pos": "bought {i}",
+   "neg": "did not buy {i}",
+   "noun": "present"
+  }
+ ],
+ "_date": "2026-12-14"
+}

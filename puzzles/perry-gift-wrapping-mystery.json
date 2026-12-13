@@ -1,0 +1,208 @@
+{
+  "id": "perry-gift-wrapping-mystery",
+  "kid": "perry",
+  "theme": "Gift Wrapping",
+  "title": "🎀 The Gift Wrapping Mystery",
+  "intro": "The cats each bought one present at the holiday market and wrapped it in their own color of paper. Now there's a pile of gifts under the tree -- can you figure out whose is whose?",
+  "characters": [
+    {
+      "id": "whiskers",
+      "label": "Whiskers",
+      "icon": "cat-whiskers"
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "icon": "cat-luna"
+    },
+    {
+      "id": "oliver",
+      "label": "Oliver",
+      "icon": "cat-oliver"
+    },
+    {
+      "id": "bella",
+      "label": "Bella",
+      "icon": "cat-bella"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "icon": "cat-mushroom"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "present",
+      "cols": [
+        {
+          "id": "teddy-bear",
+          "label": "Teddy Bear",
+          "icon": "teddy-bear"
+        },
+        {
+          "id": "toy-train",
+          "label": "Toy Train",
+          "icon": "toy-train"
+        },
+        {
+          "id": "book",
+          "label": "Book",
+          "icon": "book"
+        },
+        {
+          "id": "yo-yo",
+          "label": "Yo-Yo",
+          "icon": "yo-yo"
+        },
+        {
+          "id": "paint-set",
+          "label": "Paint Set",
+          "icon": "painting"
+        }
+      ],
+      "solution": {
+        "whiskers": "yo-yo",
+        "luna": "teddy-bear",
+        "oliver": "paint-set",
+        "bella": "toy-train",
+        "mushroom": "book"
+      }
+    },
+    {
+      "colCategory": "wrapping",
+      "cols": [
+        {
+          "id": "red",
+          "label": "Red",
+          "icon": "red"
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "icon": "blue"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "icon": "yellow"
+        },
+        {
+          "id": "green",
+          "label": "Green",
+          "icon": "green"
+        },
+        {
+          "id": "purple",
+          "label": "Purple",
+          "icon": "purple"
+        }
+      ],
+      "solution": {
+        "whiskers": "blue",
+        "luna": "purple",
+        "oliver": "green",
+        "bella": "red",
+        "mushroom": "yellow"
+      }
+    }
+  ],
+  "clues": [
+    "Whoever bought the Paint Set used Green paper.",
+    "Whoever bought the Book did not use Blue paper.",
+    "Mushroom did not buy the Teddy Bear, the Toy Train, or the Paint Set.",
+    "Mushroom did not use Red, Blue, or Purple paper.",
+    "Bella did not buy the Teddy Bear.",
+    "Luna did not use Red, Blue, or Green paper.",
+    "Whiskers did not buy the Teddy Bear, the Toy Train, or the Paint Set.",
+    "Bella did not use Blue, Green, or Purple paper."
+  ],
+  "clueLogic": [
+    {
+      "link": [
+        0,
+        "paint-set",
+        1,
+        "green"
+      ]
+    },
+    {
+      "notlink": [
+        0,
+        "book",
+        1,
+        "blue"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "mushroom",
+        [
+          "teddy-bear",
+          "toy-train",
+          "paint-set"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "mushroom",
+        [
+          "red",
+          "blue",
+          "purple"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "bella",
+        [
+          "teddy-bear"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "luna",
+        [
+          "red",
+          "blue",
+          "green"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "whiskers",
+        [
+          "teddy-bear",
+          "toy-train",
+          "paint-set"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "bella",
+        [
+          "blue",
+          "green",
+          "purple"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 links the Paint Set with Green. Use what you already know about Luna.",
+    "Now only one present is left for Oliver.",
+    "Clue 2 says the Book and Blue don't go together. That rules something out for Whiskers.",
+    "Now only one present is left for Mushroom."
+  ]
+}

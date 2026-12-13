@@ -1,0 +1,71 @@
+{
+ "id": "hana-holiday-concert-mystery",
+ "kid": "hana",
+ "profile": "easy",
+ "theme": "Holiday Concert",
+ "title": "🎺 The Holiday Concert Mystery",
+ "intro": "Panda, Otter, Sweet Potato, Koala, and Fox are playing in the holiday band! Each friend plays a different instrument. Can you figure out who plays what?",
+ "characters": [
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  },
+  {
+   "id": "otter",
+   "label": "Otter",
+   "icon": "otter"
+  },
+  {
+   "id": "sweet-potato",
+   "label": "Sweet Potato",
+   "icon": "cat-sweet-potato"
+  },
+  {
+   "id": "koala",
+   "label": "Koala",
+   "icon": "koala"
+  },
+  {
+   "id": "fox",
+   "label": "Fox",
+   "icon": "fox"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "instrument",
+   "cols": [
+    {
+     "id": "piano",
+     "label": "Piano",
+     "icon": "piano"
+    },
+    {
+     "id": "violin",
+     "label": "Violin",
+     "icon": "violin"
+    },
+    {
+     "id": "drums",
+     "label": "Drums",
+     "icon": "drums"
+    },
+    {
+     "id": "guitar",
+     "label": "Guitar",
+     "icon": "guitar"
+    },
+    {
+     "id": "trumpet",
+     "label": "Trumpet",
+     "icon": "trumpet"
+    }
+   ],
+   "item": "the {x}",
+   "pos": "plays {i}",
+   "neg": "does not play {i}"
+  }
+ ],
+ "_date": "2026-12-16"
+}

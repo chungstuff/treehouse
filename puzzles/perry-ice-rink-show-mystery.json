@@ -1,0 +1,209 @@
+{
+  "id": "perry-ice-rink-show-mystery",
+  "kid": "perry",
+  "theme": "Ice Rink Show",
+  "title": "⛸️ The Ice Rink Show Mystery",
+  "intro": "The cats are putting on a show at the ice rink! Each cat skated one dance routine in one sparkly costume color. Can you match every skater to their routine and costume?",
+  "characters": [
+    {
+      "id": "whiskers",
+      "label": "Whiskers",
+      "icon": "cat-whiskers"
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "icon": "cat-luna"
+    },
+    {
+      "id": "oliver",
+      "label": "Oliver",
+      "icon": "cat-oliver"
+    },
+    {
+      "id": "bella",
+      "label": "Bella",
+      "icon": "cat-bella"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "icon": "cat-mushroom"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "routine",
+      "cols": [
+        {
+          "id": "ballet",
+          "label": "Ballet",
+          "icon": "ballet"
+        },
+        {
+          "id": "tap",
+          "label": "Tap",
+          "icon": "tap"
+        },
+        {
+          "id": "jazz",
+          "label": "Jazz",
+          "icon": "jazz"
+        },
+        {
+          "id": "hip-hop",
+          "label": "Hip-Hop",
+          "icon": "hip-hop"
+        },
+        {
+          "id": "disco",
+          "label": "Disco",
+          "icon": "disco"
+        }
+      ],
+      "solution": {
+        "whiskers": "disco",
+        "luna": "hip-hop",
+        "oliver": "tap",
+        "bella": "jazz",
+        "mushroom": "ballet"
+      }
+    },
+    {
+      "colCategory": "costume",
+      "cols": [
+        {
+          "id": "red",
+          "label": "Red",
+          "icon": "red"
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "icon": "blue"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "icon": "yellow"
+        },
+        {
+          "id": "green",
+          "label": "Green",
+          "icon": "green"
+        },
+        {
+          "id": "purple",
+          "label": "Purple",
+          "icon": "purple"
+        }
+      ],
+      "solution": {
+        "whiskers": "blue",
+        "luna": "green",
+        "oliver": "purple",
+        "bella": "red",
+        "mushroom": "yellow"
+      }
+    }
+  ],
+  "clues": [
+    "Luna wore Green.",
+    "Luna did not skate a Tap, Jazz, or Disco routine.",
+    "Whoever skated a Ballet routine wore Yellow.",
+    "Bella did not wear Blue, Yellow, or Green.",
+    "Bella did not skate a Ballet, Tap, or Disco routine.",
+    "Oliver did not wear Red, Blue, or Green.",
+    "Mushroom did not skate a Tap, Jazz, or Disco routine.",
+    "Whiskers did not skate a Tap or Hip-Hop routine."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        1,
+        "luna",
+        "green"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "luna",
+        [
+          "tap",
+          "jazz",
+          "disco"
+        ]
+      ]
+    },
+    {
+      "link": [
+        0,
+        "ballet",
+        1,
+        "yellow"
+      ]
+    },
+    {
+      "not": [
+        1,
+        "bella",
+        [
+          "blue",
+          "yellow",
+          "green"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "bella",
+        [
+          "ballet",
+          "tap",
+          "disco"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "oliver",
+        [
+          "red",
+          "blue",
+          "green"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "mushroom",
+        [
+          "disco",
+          "jazz",
+          "tap"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "whiskers",
+        [
+          "tap",
+          "hip-hop"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Luna's costume color right away -- start there!",
+    "Clue 2 crosses off some choices for Luna. With what's already taken, only one routine is left.",
+    "Now only one routine is left for Oliver.",
+    "Clue 3 links Ballet with Yellow. Use what you already know about Luna.",
+    "Now only one routine is left for Mushroom."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+ "id": "perry-winter-concert-mystery",
+ "kid": "perry",
+ "profile": "hard",
+ "theme": "Winter Concert",
+ "title": "🎶 The Winter Concert Mystery",
+ "intro": "Whiskers, Luna, Bella, and Mushroom are starring in the winter concert! Each cat plays one instrument, does one dance, and wears one cozy scarf. Three grids this time -- can you match it all up?",
+ "characters": [
+  {
+   "id": "whiskers",
+   "label": "Whiskers",
+   "icon": "cat-whiskers"
+  },
+  {
+   "id": "luna",
+   "label": "Luna",
+   "icon": "cat-luna"
+  },
+  {
+   "id": "bella",
+   "label": "Bella",
+   "icon": "cat-bella"
+  },
+  {
+   "id": "mushroom",
+   "label": "Mushroom",
+   "icon": "cat-mushroom"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "instrument",
+   "cols": [
+    {
+     "id": "piano",
+     "label": "Piano",
+     "icon": "piano"
+    },
+    {
+     "id": "violin",
+     "label": "Violin",
+     "icon": "violin"
+    },
+    {
+     "id": "drums",
+     "label": "Drums",
+     "icon": "drums"
+    },
+    {
+     "id": "guitar",
+     "label": "Guitar",
+     "icon": "guitar"
+    }
+   ],
+   "item": "the {x}",
+   "pos": "plays {i}",
+   "neg": "does not play {i}"
+  },
+  {
+   "colCategory": "dance",
+   "cols": [
+    {
+     "id": "ballet",
+     "label": "Ballet",
+     "icon": "ballet"
+    },
+    {
+     "id": "tap",
+     "label": "Tap",
+     "icon": "tap"
+    },
+    {
+     "id": "jazz",
+     "label": "Jazz",
+     "icon": "jazz"
+    },
+    {
+     "id": "hip-hop",
+     "label": "Hip-Hop",
+     "icon": "hip-hop"
+    }
+   ],
+   "item": "{x}",
+   "pos": "dances {i}",
+   "neg": "does not dance {i}"
+  },
+  {
+   "colCategory": "scarf",
+   "cols": [
+    {
+     "id": "red",
+     "label": "Red",
+     "icon": "red"
+    },
+    {
+     "id": "blue",
+     "label": "Blue",
+     "icon": "blue"
+    },
+    {
+     "id": "yellow",
+     "label": "Yellow",
+     "icon": "yellow"
+    },
+    {
+     "id": "green",
+     "label": "Green",
+     "icon": "green"
+    }
+   ],
+   "item": "{x}",
+   "pos": "wears a {i} scarf",
+   "neg": "does not wear a {i} scarf",
+   "noun": "scarf color"
+  }
+ ],
+ "_date": "2026-12-13"
+}

@@ -1,0 +1,72 @@
+{
+ "id": "hana-pajama-party-mystery",
+ "kid": "hana",
+ "profile": "easy",
+ "theme": "Pajama Party",
+ "title": "🌙 The Pajama Party Mystery",
+ "intro": "Rabbit, Sweet Potato, Koala, Otter, and White Fluffers are having a cozy pajama party! Everyone wore a different color of pajamas. Can you figure out who wore which?",
+ "characters": [
+  {
+   "id": "rabbit",
+   "label": "Rabbit",
+   "icon": "rabbit"
+  },
+  {
+   "id": "sweet-potato",
+   "label": "Sweet Potato",
+   "icon": "cat-sweet-potato"
+  },
+  {
+   "id": "koala",
+   "label": "Koala",
+   "icon": "koala"
+  },
+  {
+   "id": "otter",
+   "label": "Otter",
+   "icon": "otter"
+  },
+  {
+   "id": "white-fluffers",
+   "label": "White Fluffers",
+   "icon": "polar-bear"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "pajamas",
+   "cols": [
+    {
+     "id": "red",
+     "label": "Red",
+     "icon": "red"
+    },
+    {
+     "id": "blue",
+     "label": "Blue",
+     "icon": "blue"
+    },
+    {
+     "id": "yellow",
+     "label": "Yellow",
+     "icon": "yellow"
+    },
+    {
+     "id": "green",
+     "label": "Green",
+     "icon": "green"
+    },
+    {
+     "id": "purple",
+     "label": "Purple",
+     "icon": "purple"
+    }
+   ],
+   "item": "{x}",
+   "pos": "wore {i} pajamas",
+   "neg": "did not wear {i} pajamas",
+   "noun": "pajama color"
+  }
+ ],
+ "_date": "2026-12-18"
+}

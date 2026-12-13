@@ -1,0 +1,125 @@
+{
+  "id": "hana-pajama-party-mystery",
+  "kid": "hana",
+  "theme": "Pajama Party",
+  "title": "🌙 The Pajama Party Mystery",
+  "intro": "Rabbit, Sweet Potato, Koala, Otter, and White Fluffers are having a cozy pajama party! Everyone wore a different color of pajamas. Can you figure out who wore which?",
+  "characters": [
+    {
+      "id": "rabbit",
+      "label": "Rabbit",
+      "icon": "rabbit"
+    },
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    },
+    {
+      "id": "koala",
+      "label": "Koala",
+      "icon": "koala"
+    },
+    {
+      "id": "otter",
+      "label": "Otter",
+      "icon": "otter"
+    },
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "pajamas",
+      "cols": [
+        {
+          "id": "red",
+          "label": "Red",
+          "icon": "red"
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "icon": "blue"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "icon": "yellow"
+        },
+        {
+          "id": "green",
+          "label": "Green",
+          "icon": "green"
+        },
+        {
+          "id": "purple",
+          "label": "Purple",
+          "icon": "purple"
+        }
+      ],
+      "solution": {
+        "rabbit": "yellow",
+        "sweet-potato": "red",
+        "koala": "purple",
+        "otter": "blue",
+        "white-fluffers": "green"
+      }
+    }
+  ],
+  "clues": [
+    "White Fluffers wore Green pajamas.",
+    "Otter did not wear Red, Yellow, or Purple pajamas.",
+    "Koala did not wear Red, Blue, or Green pajamas.",
+    "Rabbit did not wear Red or Purple pajamas."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "white-fluffers",
+        "green"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "otter",
+        [
+          "purple",
+          "red",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "koala",
+        [
+          "red",
+          "blue",
+          "green"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "rabbit",
+        [
+          "red",
+          "purple"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you White Fluffers' pajama color right away -- start there!",
+    "Clue 2 crosses off some choices for Otter. With what's already taken, only one pajama color is left.",
+    "Now only one pajama color is left for Sweet Potato."
+  ]
+}

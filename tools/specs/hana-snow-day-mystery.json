@@ -1,0 +1,72 @@
+{
+ "id": "hana-snow-day-mystery",
+ "kid": "hana",
+ "profile": "easy",
+ "theme": "Snow Day",
+ "title": "⛄ The Snow Day Mystery",
+ "intro": "School is canceled for snow! Panda, Rabbit, White Fluffers, Otter, and Red Panda each ran outside to do their very favorite snow thing. Can you figure out who loved what?",
+ "characters": [
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  },
+  {
+   "id": "rabbit",
+   "label": "Rabbit",
+   "icon": "rabbit"
+  },
+  {
+   "id": "white-fluffers",
+   "label": "White Fluffers",
+   "icon": "polar-bear"
+  },
+  {
+   "id": "otter",
+   "label": "Otter",
+   "icon": "otter"
+  },
+  {
+   "id": "red-panda",
+   "label": "Red Panda",
+   "icon": "red-panda"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "snow fun",
+   "cols": [
+    {
+     "id": "sledding",
+     "label": "Sledding",
+     "icon": "sled"
+    },
+    {
+     "id": "skating",
+     "label": "Skating",
+     "icon": "ice-skate"
+    },
+    {
+     "id": "snowballs",
+     "label": "Snowballs",
+     "icon": "snowball"
+    },
+    {
+     "id": "snow-angels",
+     "label": "Snow Angels",
+     "icon": "snow-angel"
+    },
+    {
+     "id": "snowman",
+     "label": "Snowman",
+     "icon": "snowman"
+    }
+   ],
+   "item": "{x}",
+   "pos": "loved {i} the most",
+   "neg": "did not pick {i}",
+   "noun": "snow activity"
+  }
+ ],
+ "_date": "2026-12-13"
+}

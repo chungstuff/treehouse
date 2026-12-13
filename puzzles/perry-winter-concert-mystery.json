@@ -1,0 +1,227 @@
+{
+  "id": "perry-winter-concert-mystery",
+  "kid": "perry",
+  "theme": "Winter Concert",
+  "title": "🎶 The Winter Concert Mystery",
+  "intro": "Whiskers, Luna, Bella, and Mushroom are starring in the winter concert! Each cat plays one instrument, does one dance, and wears one cozy scarf. Three grids this time -- can you match it all up?",
+  "characters": [
+    {
+      "id": "whiskers",
+      "label": "Whiskers",
+      "icon": "cat-whiskers"
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "icon": "cat-luna"
+    },
+    {
+      "id": "bella",
+      "label": "Bella",
+      "icon": "cat-bella"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "icon": "cat-mushroom"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "instrument",
+      "cols": [
+        {
+          "id": "piano",
+          "label": "Piano",
+          "icon": "piano"
+        },
+        {
+          "id": "violin",
+          "label": "Violin",
+          "icon": "violin"
+        },
+        {
+          "id": "drums",
+          "label": "Drums",
+          "icon": "drums"
+        },
+        {
+          "id": "guitar",
+          "label": "Guitar",
+          "icon": "guitar"
+        }
+      ],
+      "solution": {
+        "whiskers": "guitar",
+        "luna": "piano",
+        "bella": "drums",
+        "mushroom": "violin"
+      }
+    },
+    {
+      "colCategory": "dance",
+      "cols": [
+        {
+          "id": "ballet",
+          "label": "Ballet",
+          "icon": "ballet"
+        },
+        {
+          "id": "tap",
+          "label": "Tap",
+          "icon": "tap"
+        },
+        {
+          "id": "jazz",
+          "label": "Jazz",
+          "icon": "jazz"
+        },
+        {
+          "id": "hip-hop",
+          "label": "Hip-Hop",
+          "icon": "hip-hop"
+        }
+      ],
+      "solution": {
+        "whiskers": "jazz",
+        "luna": "hip-hop",
+        "bella": "ballet",
+        "mushroom": "tap"
+      }
+    },
+    {
+      "colCategory": "scarf",
+      "cols": [
+        {
+          "id": "red",
+          "label": "Red",
+          "icon": "red"
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "icon": "blue"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "icon": "yellow"
+        },
+        {
+          "id": "green",
+          "label": "Green",
+          "icon": "green"
+        }
+      ],
+      "solution": {
+        "whiskers": "green",
+        "luna": "blue",
+        "bella": "yellow",
+        "mushroom": "red"
+      }
+    }
+  ],
+  "clues": [
+    "Whiskers does not dance Ballet, Tap, or Hip-Hop.",
+    "Luna does not dance Ballet, Tap, or Jazz.",
+    "Whoever plays the Guitar dances Jazz.",
+    "Whoever plays the Drums dances Ballet.",
+    "Whoever plays the Piano wears a Blue scarf.",
+    "Whoever dances Tap wears a Red scarf.",
+    "Whoever wears a Yellow scarf does not play the Guitar.",
+    "Bella does not play the Violin.",
+    "Luna does not play the Violin or the Guitar."
+  ],
+  "clueLogic": [
+    {
+      "not": [
+        1,
+        "whiskers",
+        [
+          "ballet",
+          "tap",
+          "hip-hop"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "luna",
+        [
+          "ballet",
+          "jazz",
+          "tap"
+        ]
+      ]
+    },
+    {
+      "link": [
+        0,
+        "guitar",
+        1,
+        "jazz"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "drums",
+        1,
+        "ballet"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "piano",
+        2,
+        "blue"
+      ]
+    },
+    {
+      "link": [
+        1,
+        "tap",
+        2,
+        "red"
+      ]
+    },
+    {
+      "notlink": [
+        2,
+        "yellow",
+        0,
+        "guitar"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "bella",
+        [
+          "violin"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "luna",
+        [
+          "guitar",
+          "violin"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 crosses off some choices for Whiskers. With what's already taken, only one dance is left.",
+    "Clue 2 crosses off some choices for Luna. With what's already taken, only one dance is left.",
+    "Clue 3 links the Guitar with Jazz. Use what you already know about Whiskers.",
+    "Now only one instrument is left for Mushroom.",
+    "Clue 4 links the Drums with Ballet. Use what you already know about Luna.",
+    "Now only one instrument is left for Bella.",
+    "Keep going! Every row gets exactly one check, so fill in whatever is left over."
+  ]
+}

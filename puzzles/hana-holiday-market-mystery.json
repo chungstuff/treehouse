@@ -1,0 +1,126 @@
+{
+  "id": "hana-holiday-market-mystery",
+  "kid": "hana",
+  "theme": "Holiday Market",
+  "title": "🎁 The Holiday Market Mystery",
+  "intro": "Sweet Potato, Koala, Fox, Hedgehog, and Panda went shopping at the holiday market, and each one bought a different present. Can you figure out who bought what?",
+  "characters": [
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    },
+    {
+      "id": "koala",
+      "label": "Koala",
+      "icon": "koala"
+    },
+    {
+      "id": "fox",
+      "label": "Fox",
+      "icon": "fox"
+    },
+    {
+      "id": "hedgehog",
+      "label": "Hedgehog",
+      "icon": "hedgehog"
+    },
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "present",
+      "cols": [
+        {
+          "id": "teddy-bear",
+          "label": "Teddy Bear",
+          "icon": "teddy-bear"
+        },
+        {
+          "id": "toy-train",
+          "label": "Toy Train",
+          "icon": "toy-train"
+        },
+        {
+          "id": "book",
+          "label": "Book",
+          "icon": "book"
+        },
+        {
+          "id": "yo-yo",
+          "label": "Yo-Yo",
+          "icon": "yo-yo"
+        },
+        {
+          "id": "paint-set",
+          "label": "Paint Set",
+          "icon": "painting"
+        }
+      ],
+      "solution": {
+        "sweet-potato": "toy-train",
+        "koala": "paint-set",
+        "fox": "yo-yo",
+        "hedgehog": "book",
+        "panda": "teddy-bear"
+      }
+    }
+  ],
+  "clues": [
+    "Sweet Potato bought the Toy Train.",
+    "Panda did not buy the Book, the Yo-Yo, or the Paint Set.",
+    "Hedgehog did not buy the Toy Train, the Yo-Yo, or the Paint Set.",
+    "Koala did not buy the Teddy Bear, the Toy Train, or the Yo-Yo."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "sweet-potato",
+        "toy-train"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "book",
+          "paint-set",
+          "yo-yo"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "hedgehog",
+        [
+          "toy-train",
+          "yo-yo",
+          "paint-set"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "koala",
+        [
+          "teddy-bear",
+          "toy-train",
+          "yo-yo"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Sweet Potato's present right away -- start there!",
+    "Clue 2 crosses off some choices for Panda. With what's already taken, only one present is left.",
+    "Now only one present is left for Fox."
+  ]
+}

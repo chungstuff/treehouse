@@ -1,0 +1,215 @@
+{
+  "id": "perry-cookie-decorating-mystery",
+  "kid": "perry",
+  "theme": "Cookie Decorating",
+  "title": "🍪 The Cookie Decorating Mystery",
+  "intro": "It's cookie decorating day in the cat kitchen! Each cat made one treat and topped it with one color of sprinkles -- but now the plates are all mixed up. Can you sort it out?",
+  "characters": [
+    {
+      "id": "whiskers",
+      "label": "Whiskers",
+      "icon": "cat-whiskers"
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "icon": "cat-luna"
+    },
+    {
+      "id": "oliver",
+      "label": "Oliver",
+      "icon": "cat-oliver"
+    },
+    {
+      "id": "bella",
+      "label": "Bella",
+      "icon": "cat-bella"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "icon": "cat-mushroom"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "treat",
+      "cols": [
+        {
+          "id": "gingerbread",
+          "label": "Gingerbread",
+          "icon": "gingerbread"
+        },
+        {
+          "id": "candy-cane",
+          "label": "Candy Cane",
+          "icon": "candy-cane"
+        },
+        {
+          "id": "star-cookie",
+          "label": "Star Cookie",
+          "icon": "star-cookie"
+        },
+        {
+          "id": "choc-chip",
+          "label": "Chocolate Chip",
+          "icon": "choc-chip"
+        },
+        {
+          "id": "hot-cocoa",
+          "label": "Hot Cocoa",
+          "icon": "hot-cocoa"
+        }
+      ],
+      "solution": {
+        "whiskers": "hot-cocoa",
+        "luna": "star-cookie",
+        "oliver": "gingerbread",
+        "bella": "candy-cane",
+        "mushroom": "choc-chip"
+      }
+    },
+    {
+      "colCategory": "sprinkles",
+      "cols": [
+        {
+          "id": "red",
+          "label": "Red",
+          "icon": "red"
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "icon": "blue"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "icon": "yellow"
+        },
+        {
+          "id": "green",
+          "label": "Green",
+          "icon": "green"
+        },
+        {
+          "id": "purple",
+          "label": "Purple",
+          "icon": "purple"
+        }
+      ],
+      "solution": {
+        "whiskers": "green",
+        "luna": "blue",
+        "oliver": "purple",
+        "bella": "yellow",
+        "mushroom": "red"
+      }
+    }
+  ],
+  "clues": [
+    "Whoever used Purple sprinkles made the Gingerbread.",
+    "Whoever made the Hot Cocoa used Green sprinkles.",
+    "Whoever made the Star Cookies used Blue sprinkles.",
+    "Whoever made the Candy Canes used Yellow sprinkles.",
+    "Oliver did not make the Star Cookies or the Chocolate Chip cookies.",
+    "Luna did not make the Gingerbread or the Hot Cocoa.",
+    "Whiskers did not use Red, Yellow, or Purple sprinkles.",
+    "Luna did not use Red or Yellow sprinkles.",
+    "Bella did not use Red, Blue, or Purple sprinkles."
+  ],
+  "clueLogic": [
+    {
+      "link": [
+        1,
+        "purple",
+        0,
+        "gingerbread"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "hot-cocoa",
+        1,
+        "green"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "star-cookie",
+        1,
+        "blue"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "candy-cane",
+        1,
+        "yellow"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "oliver",
+        [
+          "star-cookie",
+          "choc-chip"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "luna",
+        [
+          "gingerbread",
+          "hot-cocoa"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "whiskers",
+        [
+          "purple",
+          "red",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "luna",
+        [
+          "red",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "bella",
+        [
+          "red",
+          "blue",
+          "purple"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 links Purple with the Gingerbread. Use what you already know about Whiskers.",
+    "Now only one sprinkle color is left for Luna.",
+    "Clue 2 links the Hot Cocoa with Green. Use what you already know about Whiskers.",
+    "Clue 3 links the Star Cookies with Blue. Use what you already know about Luna.",
+    "Clue 4 links the Candy Canes with Yellow. Use what you already know about Oliver.",
+    "Now only one treat is left for Bella."
+  ]
+}

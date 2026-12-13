@@ -1,0 +1,76 @@
+{
+ "id": "hana-holiday-treats-mystery",
+ "kid": "hana",
+ "profile": "easy",
+ "theme": "Holiday Treats",
+ "title": "☕ The Holiday Treats Mystery",
+ "intro": "Fox, Elephant, Red Panda, Hedgehog, and Panda each brought one yummy treat to the holiday party. Can you figure out who brought what?",
+ "characters": [
+  {
+   "id": "fox",
+   "label": "Fox",
+   "icon": "fox"
+  },
+  {
+   "id": "elephant",
+   "label": "Elephant",
+   "icon": "elephant"
+  },
+  {
+   "id": "red-panda",
+   "label": "Red Panda",
+   "icon": "red-panda"
+  },
+  {
+   "id": "hedgehog",
+   "label": "Hedgehog",
+   "icon": "hedgehog"
+  },
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "treat",
+   "cols": [
+    {
+     "id": "gingerbread",
+     "label": "Gingerbread",
+     "icon": "gingerbread",
+     "say": "the Gingerbread"
+    },
+    {
+     "id": "candy-cane",
+     "label": "Candy Cane",
+     "icon": "candy-cane",
+     "say": "the Candy Canes"
+    },
+    {
+     "id": "star-cookie",
+     "label": "Star Cookie",
+     "icon": "star-cookie",
+     "say": "the Star Cookies"
+    },
+    {
+     "id": "choc-chip",
+     "label": "Chocolate Chip",
+     "icon": "choc-chip",
+     "say": "the Chocolate Chip cookies"
+    },
+    {
+     "id": "hot-cocoa",
+     "label": "Hot Cocoa",
+     "icon": "hot-cocoa",
+     "say": "the Hot Cocoa"
+    }
+   ],
+   "item": "the {x}",
+   "pos": "brought {i}",
+   "neg": "did not bring {i}"
+  }
+ ],
+ "_date": "2026-12-19"
+}

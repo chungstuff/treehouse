@@ -43,5 +43,40 @@
     "theme": "Holiday Cookie Swap & Winter Recital",
     "hana": "puzzles/hana-cookie-swap-mystery.json",
     "perry": "puzzles/perry-winter-recital-mystery.json"
+  },
+  "2026-12-13": {
+    "theme": "Snow Day & Winter Concert",
+    "hana": "puzzles/hana-snow-day-mystery.json",
+    "perry": "puzzles/perry-winter-concert-mystery.json"
+  },
+  "2026-12-14": {
+    "theme": "Holiday Market & Cookie Decorating",
+    "hana": "puzzles/hana-holiday-market-mystery.json",
+    "perry": "puzzles/perry-cookie-decorating-mystery.json"
+  },
+  "2026-12-15": {
+    "theme": "Snow Science & Sledding Hill",
+    "hana": "puzzles/hana-snow-science-mystery.json",
+    "perry": "puzzles/perry-sledding-hill-mystery.json"
+  },
+  "2026-12-16": {
+    "theme": "Holiday Concert & Gift Wrapping",
+    "hana": "puzzles/hana-holiday-concert-mystery.json",
+    "perry": "puzzles/perry-gift-wrapping-mystery.json"
+  },
+  "2026-12-17": {
+    "theme": "Tree Trimming & Snow Globe Art Show",
+    "hana": "puzzles/hana-tree-trimming-mystery.json",
+    "perry": "puzzles/perry-snow-globe-art-mystery.json"
+  },
+  "2026-12-18": {
+    "theme": "Pajama Party & Ice Rink Show",
+    "hana": "puzzles/hana-pajama-party-mystery.json",
+    "perry": "puzzles/perry-ice-rink-show-mystery.json"
+  },
+  "2026-12-19": {
+    "theme": "Holiday Treats & Holiday Finale",
+    "hana": "puzzles/hana-holiday-treats-mystery.json",
+    "perry": "puzzles/perry-holiday-finale-mystery.json"
   }
 }

@@ -1,0 +1,72 @@
+{
+ "id": "hana-snow-science-mystery",
+ "kid": "hana",
+ "profile": "easy",
+ "theme": "Snow Science",
+ "title": "🔬 The Snow Science Mystery",
+ "intro": "Red Panda, Elephant, Raccoon, White Fluffers, and Rabbit are at the winter science fair, and each one did a different project. Can you figure out whose project is whose?",
+ "characters": [
+  {
+   "id": "red-panda",
+   "label": "Red Panda",
+   "icon": "red-panda"
+  },
+  {
+   "id": "elephant",
+   "label": "Elephant",
+   "icon": "elephant"
+  },
+  {
+   "id": "raccoon",
+   "label": "Raccoon",
+   "icon": "raccoon"
+  },
+  {
+   "id": "white-fluffers",
+   "label": "White Fluffers",
+   "icon": "polar-bear"
+  },
+  {
+   "id": "rabbit",
+   "label": "Rabbit",
+   "icon": "rabbit"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "project",
+   "cols": [
+    {
+     "id": "volcano",
+     "label": "Volcano",
+     "icon": "volcano"
+    },
+    {
+     "id": "magnets",
+     "label": "Magnets",
+     "icon": "magnets"
+    },
+    {
+     "id": "plants",
+     "label": "Plant",
+     "icon": "plant-growth"
+    },
+    {
+     "id": "stargazing",
+     "label": "Stargazing",
+     "icon": "stargazing"
+    },
+    {
+     "id": "snowflakes",
+     "label": "Snowflake",
+     "icon": "snowflake"
+    }
+   ],
+   "item": "{x}",
+   "pos": "did the {i} project",
+   "neg": "did not do the {i} project",
+   "noun": "project"
+  }
+ ],
+ "_date": "2026-12-15"
+}

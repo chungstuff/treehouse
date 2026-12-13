@@ -1,0 +1,127 @@
+{
+  "id": "hana-tree-trimming-mystery",
+  "kid": "hana",
+  "theme": "Tree Trimming",
+  "title": "🎄 The Tree Trimming Mystery",
+  "intro": "Hedgehog, Red Panda, White Fluffers, Raccoon, and Panda are decorating the big tree together! Each friend hung one special decoration. Can you figure out who hung what?",
+  "characters": [
+    {
+      "id": "hedgehog",
+      "label": "Hedgehog",
+      "icon": "hedgehog"
+    },
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    },
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    },
+    {
+      "id": "raccoon",
+      "label": "Raccoon",
+      "icon": "raccoon"
+    },
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "decoration",
+      "cols": [
+        {
+          "id": "bell",
+          "label": "Bell",
+          "icon": "bell"
+        },
+        {
+          "id": "holly",
+          "label": "Holly",
+          "icon": "holly"
+        },
+        {
+          "id": "ornament",
+          "label": "Ornament",
+          "icon": "ornament"
+        },
+        {
+          "id": "snowman",
+          "label": "Snowman",
+          "icon": "snowman"
+        },
+        {
+          "id": "stocking",
+          "label": "Stocking",
+          "icon": "stocking"
+        }
+      ],
+      "solution": {
+        "hedgehog": "ornament",
+        "red-panda": "bell",
+        "white-fluffers": "holly",
+        "raccoon": "snowman",
+        "panda": "stocking"
+      }
+    }
+  ],
+  "clues": [
+    "Raccoon hung the Snowman.",
+    "Red Panda did not hang the Holly, the Ornament, or the Stocking.",
+    "White Fluffers did not hang the Bell, the Ornament, or the Stocking.",
+    "Panda did not hang the Bell, the Ornament, or the Snowman."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "raccoon",
+        "snowman"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "red-panda",
+        [
+          "holly",
+          "ornament",
+          "stocking"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "white-fluffers",
+        [
+          "bell",
+          "ornament",
+          "stocking"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "bell",
+          "ornament",
+          "snowman"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Raccoon's decoration right away -- start there!",
+    "Clue 2 crosses off some choices for Red Panda. With what's already taken, only one decoration is left.",
+    "Clue 3 crosses off some choices for White Fluffers. With what's already taken, only one decoration is left.",
+    "Now only one decoration is left for White Fluffers."
+  ]
+}

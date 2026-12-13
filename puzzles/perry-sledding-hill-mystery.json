@@ -1,0 +1,210 @@
+{
+  "id": "perry-sledding-hill-mystery",
+  "kid": "perry",
+  "theme": "Sledding Hill",
+  "title": "🛷 The Sledding Hill Mystery",
+  "intro": "The cats spent all afternoon on the snowy hill! Each cat chose one favorite snow activity and brought one treat to share afterward. Can you work out who did what?",
+  "characters": [
+    {
+      "id": "whiskers",
+      "label": "Whiskers",
+      "icon": "cat-whiskers"
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "icon": "cat-luna"
+    },
+    {
+      "id": "oliver",
+      "label": "Oliver",
+      "icon": "cat-oliver"
+    },
+    {
+      "id": "bella",
+      "label": "Bella",
+      "icon": "cat-bella"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "icon": "cat-mushroom"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "snow fun",
+      "cols": [
+        {
+          "id": "sledding",
+          "label": "Sledding",
+          "icon": "sled"
+        },
+        {
+          "id": "skating",
+          "label": "Skating",
+          "icon": "ice-skate"
+        },
+        {
+          "id": "snowballs",
+          "label": "Snowballs",
+          "icon": "snowball"
+        },
+        {
+          "id": "snow-angels",
+          "label": "Snow Angels",
+          "icon": "snow-angel"
+        },
+        {
+          "id": "snowman",
+          "label": "Snowman",
+          "icon": "snowman"
+        }
+      ],
+      "solution": {
+        "whiskers": "snowman",
+        "luna": "snowballs",
+        "oliver": "skating",
+        "bella": "sledding",
+        "mushroom": "snow-angels"
+      }
+    },
+    {
+      "colCategory": "treat",
+      "cols": [
+        {
+          "id": "gingerbread",
+          "label": "Gingerbread",
+          "icon": "gingerbread"
+        },
+        {
+          "id": "candy-cane",
+          "label": "Candy Cane",
+          "icon": "candy-cane"
+        },
+        {
+          "id": "star-cookie",
+          "label": "Star Cookie",
+          "icon": "star-cookie"
+        },
+        {
+          "id": "choc-chip",
+          "label": "Chocolate Chip",
+          "icon": "choc-chip"
+        },
+        {
+          "id": "hot-cocoa",
+          "label": "Hot Cocoa",
+          "icon": "hot-cocoa"
+        }
+      ],
+      "solution": {
+        "whiskers": "gingerbread",
+        "luna": "choc-chip",
+        "oliver": "star-cookie",
+        "bella": "hot-cocoa",
+        "mushroom": "candy-cane"
+      }
+    }
+  ],
+  "clues": [
+    "Whoever brought the Hot Cocoa chose Sledding.",
+    "Whoever chose Snowman did not bring the Chocolate Chip cookies.",
+    "Oliver did not bring the Candy Canes, the Chocolate Chip cookies, or the Hot Cocoa.",
+    "Whiskers did not bring the Candy Canes, the Star Cookies, or the Chocolate Chip cookies.",
+    "Luna did not bring the Gingerbread, the Candy Canes, or the Hot Cocoa.",
+    "Mushroom did not choose Sledding, Snowballs, or Snowman.",
+    "Bella did not choose Snowballs, Snow Angels, or Snowman.",
+    "Oliver did not choose Snowballs, Snow Angels, or Snowman."
+  ],
+  "clueLogic": [
+    {
+      "link": [
+        1,
+        "hot-cocoa",
+        0,
+        "sledding"
+      ]
+    },
+    {
+      "notlink": [
+        0,
+        "snowman",
+        1,
+        "choc-chip"
+      ]
+    },
+    {
+      "not": [
+        1,
+        "oliver",
+        [
+          "candy-cane",
+          "choc-chip",
+          "hot-cocoa"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "whiskers",
+        [
+          "candy-cane",
+          "choc-chip",
+          "star-cookie"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "luna",
+        [
+          "candy-cane",
+          "gingerbread",
+          "hot-cocoa"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "mushroom",
+        [
+          "sledding",
+          "snowballs",
+          "snowman"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "bella",
+        [
+          "snow-angels",
+          "snowballs",
+          "snowman"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "oliver",
+        [
+          "snow-angels",
+          "snowballs",
+          "snowman"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 links the Hot Cocoa with Sledding. Use what you already know about Oliver.",
+    "Now only one snow activity is left for Bella.",
+    "Clue 2 says Snowman and the Chocolate Chip cookies don't go together. That rules something out for Whiskers.",
+    "Now only one snow activity is left for Luna."
+  ]
+}

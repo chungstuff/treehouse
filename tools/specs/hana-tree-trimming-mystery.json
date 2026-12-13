@@ -1,0 +1,71 @@
+{
+ "id": "hana-tree-trimming-mystery",
+ "kid": "hana",
+ "profile": "easy",
+ "theme": "Tree Trimming",
+ "title": "🎄 The Tree Trimming Mystery",
+ "intro": "Hedgehog, Red Panda, White Fluffers, Raccoon, and Panda are decorating the big tree together! Each friend hung one special decoration. Can you figure out who hung what?",
+ "characters": [
+  {
+   "id": "hedgehog",
+   "label": "Hedgehog",
+   "icon": "hedgehog"
+  },
+  {
+   "id": "red-panda",
+   "label": "Red Panda",
+   "icon": "red-panda"
+  },
+  {
+   "id": "white-fluffers",
+   "label": "White Fluffers",
+   "icon": "polar-bear"
+  },
+  {
+   "id": "raccoon",
+   "label": "Raccoon",
+   "icon": "raccoon"
+  },
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "decoration",
+   "cols": [
+    {
+     "id": "bell",
+     "label": "Bell",
+     "icon": "bell"
+    },
+    {
+     "id": "holly",
+     "label": "Holly",
+     "icon": "holly"
+    },
+    {
+     "id": "ornament",
+     "label": "Ornament",
+     "icon": "ornament"
+    },
+    {
+     "id": "snowman",
+     "label": "Snowman",
+     "icon": "snowman"
+    },
+    {
+     "id": "stocking",
+     "label": "Stocking",
+     "icon": "stocking"
+    }
+   ],
+   "item": "the {x}",
+   "pos": "hung {i}",
+   "neg": "did not hang {i}"
+  }
+ ],
+ "_date": "2026-12-17"
+}

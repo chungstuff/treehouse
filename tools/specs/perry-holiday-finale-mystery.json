@@ -1,0 +1,104 @@
+{
+ "id": "perry-holiday-finale-mystery",
+ "kid": "perry",
+ "profile": "hard",
+ "theme": "Holiday Finale",
+ "title": "✨ The Holiday Finale Mystery",
+ "intro": "It's the big finale of the holiday show! Each cat plays one instrument and then dances one dance. Can you figure out the whole lineup?",
+ "characters": [
+  {
+   "id": "whiskers",
+   "label": "Whiskers",
+   "icon": "cat-whiskers"
+  },
+  {
+   "id": "luna",
+   "label": "Luna",
+   "icon": "cat-luna"
+  },
+  {
+   "id": "oliver",
+   "label": "Oliver",
+   "icon": "cat-oliver"
+  },
+  {
+   "id": "bella",
+   "label": "Bella",
+   "icon": "cat-bella"
+  },
+  {
+   "id": "mushroom",
+   "label": "Mushroom",
+   "icon": "cat-mushroom"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "instrument",
+   "cols": [
+    {
+     "id": "piano",
+     "label": "Piano",
+     "icon": "piano"
+    },
+    {
+     "id": "violin",
+     "label": "Violin",
+     "icon": "violin"
+    },
+    {
+     "id": "drums",
+     "label": "Drums",
+     "icon": "drums"
+    },
+    {
+     "id": "guitar",
+     "label": "Guitar",
+     "icon": "guitar"
+    },
+    {
+     "id": "trumpet",
+     "label": "Trumpet",
+     "icon": "trumpet"
+    }
+   ],
+   "item": "the {x}",
+   "pos": "plays {i}",
+   "neg": "does not play {i}"
+  },
+  {
+   "colCategory": "dance",
+   "cols": [
+    {
+     "id": "ballet",
+     "label": "Ballet",
+     "icon": "ballet"
+    },
+    {
+     "id": "tap",
+     "label": "Tap",
+     "icon": "tap"
+    },
+    {
+     "id": "jazz",
+     "label": "Jazz",
+     "icon": "jazz"
+    },
+    {
+     "id": "hip-hop",
+     "label": "Hip-Hop",
+     "icon": "hip-hop"
+    },
+    {
+     "id": "disco",
+     "label": "Disco",
+     "icon": "disco"
+    }
+   ],
+   "item": "{x}",
+   "pos": "dances {i}",
+   "neg": "does not dance {i}"
+  }
+ ],
+ "_date": "2026-12-19"
+}

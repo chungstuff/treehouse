@@ -1,0 +1,125 @@
+{
+  "id": "hana-snow-day-mystery",
+  "kid": "hana",
+  "theme": "Snow Day",
+  "title": "⛄ The Snow Day Mystery",
+  "intro": "School is canceled for snow! Panda, Rabbit, White Fluffers, Otter, and Red Panda each ran outside to do their very favorite snow thing. Can you figure out who loved what?",
+  "characters": [
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    },
+    {
+      "id": "rabbit",
+      "label": "Rabbit",
+      "icon": "rabbit"
+    },
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    },
+    {
+      "id": "otter",
+      "label": "Otter",
+      "icon": "otter"
+    },
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "snow fun",
+      "cols": [
+        {
+          "id": "sledding",
+          "label": "Sledding",
+          "icon": "sled"
+        },
+        {
+          "id": "skating",
+          "label": "Skating",
+          "icon": "ice-skate"
+        },
+        {
+          "id": "snowballs",
+          "label": "Snowballs",
+          "icon": "snowball"
+        },
+        {
+          "id": "snow-angels",
+          "label": "Snow Angels",
+          "icon": "snow-angel"
+        },
+        {
+          "id": "snowman",
+          "label": "Snowman",
+          "icon": "snowman"
+        }
+      ],
+      "solution": {
+        "panda": "snow-angels",
+        "rabbit": "snowballs",
+        "white-fluffers": "skating",
+        "otter": "snowman",
+        "red-panda": "sledding"
+      }
+    }
+  ],
+  "clues": [
+    "Otter loved Snowman the most.",
+    "Rabbit did not pick Sledding, Skating, or Snow Angels.",
+    "Red Panda did not pick Skating, Snow Angels, or Snowman.",
+    "Panda did not pick Skating or Snowballs."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "otter",
+        "snowman"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "rabbit",
+        [
+          "skating",
+          "sledding",
+          "snow-angels"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "red-panda",
+        [
+          "skating",
+          "snow-angels",
+          "snowman"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "skating",
+          "snowballs"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Otter's snow activity right away -- start there!",
+    "Clue 2 crosses off some choices for Rabbit. With what's already taken, only one snow activity is left.",
+    "Now only one snow activity is left for Rabbit."
+  ]
+}

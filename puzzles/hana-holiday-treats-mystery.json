@@ -1,0 +1,125 @@
+{
+  "id": "hana-holiday-treats-mystery",
+  "kid": "hana",
+  "theme": "Holiday Treats",
+  "title": "☕ The Holiday Treats Mystery",
+  "intro": "Fox, Elephant, Red Panda, Hedgehog, and Panda each brought one yummy treat to the holiday party. Can you figure out who brought what?",
+  "characters": [
+    {
+      "id": "fox",
+      "label": "Fox",
+      "icon": "fox"
+    },
+    {
+      "id": "elephant",
+      "label": "Elephant",
+      "icon": "elephant"
+    },
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    },
+    {
+      "id": "hedgehog",
+      "label": "Hedgehog",
+      "icon": "hedgehog"
+    },
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "treat",
+      "cols": [
+        {
+          "id": "gingerbread",
+          "label": "Gingerbread",
+          "icon": "gingerbread"
+        },
+        {
+          "id": "candy-cane",
+          "label": "Candy Cane",
+          "icon": "candy-cane"
+        },
+        {
+          "id": "star-cookie",
+          "label": "Star Cookie",
+          "icon": "star-cookie"
+        },
+        {
+          "id": "choc-chip",
+          "label": "Chocolate Chip",
+          "icon": "choc-chip"
+        },
+        {
+          "id": "hot-cocoa",
+          "label": "Hot Cocoa",
+          "icon": "hot-cocoa"
+        }
+      ],
+      "solution": {
+        "fox": "candy-cane",
+        "elephant": "hot-cocoa",
+        "red-panda": "gingerbread",
+        "hedgehog": "choc-chip",
+        "panda": "star-cookie"
+      }
+    }
+  ],
+  "clues": [
+    "Elephant brought the Hot Cocoa.",
+    "Panda did not bring the Gingerbread, the Candy Canes, or the Chocolate Chip cookies.",
+    "Fox did not bring the Gingerbread or the Star Cookies.",
+    "Hedgehog did not bring the Gingerbread, the Candy Canes, or the Hot Cocoa."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "elephant",
+        "hot-cocoa"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "candy-cane",
+          "choc-chip",
+          "gingerbread"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "fox",
+        [
+          "gingerbread",
+          "star-cookie"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "hedgehog",
+        [
+          "candy-cane",
+          "gingerbread",
+          "hot-cocoa"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Elephant's treat right away -- start there!",
+    "Clue 2 crosses off some choices for Panda. With what's already taken, only one treat is left.",
+    "Now only one treat is left for Red Panda."
+  ]
+}

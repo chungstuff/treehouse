@@ -1,0 +1,119 @@
+{
+ "id": "perry-snow-globe-art-mystery",
+ "kid": "perry",
+ "profile": "hard",
+ "theme": "Snow Globe Art Show",
+ "title": "🎨 The Snow Globe Art Show Mystery",
+ "intro": "Whiskers, Oliver, Bella, and Mushroom each made one piece of art for the winter art show. Every piece uses one main color and shows one kind of weather. Three grids -- can you crack it?",
+ "characters": [
+  {
+   "id": "whiskers",
+   "label": "Whiskers",
+   "icon": "cat-whiskers"
+  },
+  {
+   "id": "oliver",
+   "label": "Oliver",
+   "icon": "cat-oliver"
+  },
+  {
+   "id": "bella",
+   "label": "Bella",
+   "icon": "cat-bella"
+  },
+  {
+   "id": "mushroom",
+   "label": "Mushroom",
+   "icon": "cat-mushroom"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "art",
+   "cols": [
+    {
+     "id": "painting",
+     "label": "Painting",
+     "icon": "painting"
+    },
+    {
+     "id": "sculpture",
+     "label": "Sculpture",
+     "icon": "sculpture"
+    },
+    {
+     "id": "drawing",
+     "label": "Drawing",
+     "icon": "drawing"
+    },
+    {
+     "id": "collage",
+     "label": "Collage",
+     "icon": "collage"
+    }
+   ],
+   "item": "{x}",
+   "pos": "made a {i}",
+   "neg": "did not make a {i}",
+   "noun": "kind of art"
+  },
+  {
+   "colCategory": "color",
+   "cols": [
+    {
+     "id": "red",
+     "label": "Red",
+     "icon": "red"
+    },
+    {
+     "id": "blue",
+     "label": "Blue",
+     "icon": "blue"
+    },
+    {
+     "id": "yellow",
+     "label": "Yellow",
+     "icon": "yellow"
+    },
+    {
+     "id": "green",
+     "label": "Green",
+     "icon": "green"
+    }
+   ],
+   "item": "{x}",
+   "pos": "used mostly {i}",
+   "neg": "did not use mostly {i}"
+  },
+  {
+   "colCategory": "weather",
+   "cols": [
+    {
+     "id": "sunny",
+     "label": "Sunny",
+     "icon": "sunny"
+    },
+    {
+     "id": "rainy",
+     "label": "Rainy",
+     "icon": "rainy"
+    },
+    {
+     "id": "cloudy",
+     "label": "Cloudy",
+     "icon": "cloudy"
+    },
+    {
+     "id": "snowy",
+     "label": "Snowy",
+     "icon": "snowy"
+    }
+   ],
+   "item": "{x}",
+   "pos": "showed a {i} day",
+   "neg": "did not show a {i} day",
+   "noun": "kind of weather"
+  }
+ ],
+ "_date": "2026-12-17"
+}
