@@ -140,6 +140,10 @@ def verify(path):
     ids = {c["id"] for c in p["characters"]}
     for c in p["clues"]:
         if isinstance(c, dict) and c.get("speaker") not in ids: bad(f"unknown speaker {c.get('speaker')}")
+    fmt = p.get("format", "classic")
+    if fmt not in ("classic", "mystery", "mission", "race", "fibber"): bad(f"unknown format {fmt}")
+    if fmt == "mystery" and not p.get("mystery"): bad("format is mystery but there is no mystery block")
+    if fmt == "mission" and not p.get("ending"): bad("a mission needs an ending")
     m = p.get("mystery")
     if m:
         hits = [ch for ch in ids if all(p["grids"][g]["solution"][ch] == col for g, col in m["culpritLogic"])]

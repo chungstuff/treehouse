@@ -59,3 +59,7 @@ A puzzle can be a whodunnit. Two optional additions:
 - **`ending`** (optional on ANY puzzle, required on a mystery): `{"title", "text", "icon"?}` -- a short story payoff shown on the celebration card instead of the plain "You solved it!" (for a mystery: the culprit's confession; `icon` defaults to the culprit's face).
 
 Room icons (`kitchen`, `living-room`, `bedroom`, `attic`, `garden`) and clock icons (`clock-4` ... `clock-8`) exist for "where were you / when" grids; a column may carry `"say"` in a spec so clues read naturally ("7 o'clock" for a column labelled "7:00").
+
+## Story type: `format` (added 2026-12-19)
+
+Optional top-level field naming the puzzle's story type: `"classic"` (the default when missing), `"mystery"` (must also have a `mystery` block), `"mission"` (a goal with stakes, plus an `ending`), and later `"race"` and `"fibber"`. The catalog of types and their rules lives in `design-content-standards.md` (Kids' Games folder); the day-by-day rotation lives in the PRD.
