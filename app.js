@@ -205,7 +205,9 @@ async function dayStatus(date) {
     state.store.get(`${state.kid}-${date}`)
   ]);
   if (record && record.completed) return { kind: 'solved' };
-  const marked = record && record.marks ? Object.keys(record.marks).length : 0;
+  const valid = new Set();
+  if (puzzle) puzzle.grids.forEach((g, gi) => puzzle.characters.forEach(ch => g.cols.forEach(col => valid.add(`${gi}:${ch.id}:${col.id}`))));
+  const marked = record && record.marks ? Object.keys(record.marks).filter(k => valid.has(k)).length : 0;
   if (!marked || !puzzle) return { kind: 'open' };
   const total = puzzle.grids.reduce((sum, g) => sum + puzzle.characters.length * g.cols.length, 0);
   const percent = Math.min(99, Math.max(1, Math.round((marked / total) * 100)));
@@ -535,6 +537,12 @@ async function loadPuzzleForDate(date) {
   // before this change -- deserializeCellState(undefined) is just an empty
   // Map, identical to the old always-blank behavior).
   state.cellState = deserializeCellState(record && record.marks);
+  // Drop saved marks for cells this puzzle doesn't have (added 2026-12-20:
+  // e.g. a character swapped out after the kid started) so they can't skew
+  // the progress percent or the calendar ring.
+  const validKeys = new Set();
+  state.puzzle.grids.forEach((g, gi) => state.puzzle.characters.forEach(ch => g.cols.forEach(col => validKeys.add(`${gi}:${ch.id}:${col.id}`))));
+  for (const k of [...state.cellState.keys()]) if (!validKeys.has(k)) state.cellState.delete(k);
 
   renderPuzzle();
   refreshStatusPill();

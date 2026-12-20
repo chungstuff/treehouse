@@ -17,9 +17,9 @@
       "icon": "cat-luna"
     },
     {
-      "id": "oliver",
-      "label": "Oliver",
-      "icon": "cat-oliver"
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
     },
     {
       "id": "bella",
@@ -65,7 +65,7 @@
       "solution": {
         "whiskers": "kitchen",
         "luna": "garden",
-        "oliver": "attic",
+        "sweet-potato": "attic",
         "bella": "living-room",
         "mushroom": "bedroom"
       }
@@ -102,7 +102,7 @@
       "solution": {
         "whiskers": "t6",
         "luna": "t8",
-        "oliver": "t7",
+        "sweet-potato": "t7",
         "bella": "t4",
         "mushroom": "t5"
       }
@@ -110,43 +110,46 @@
   ],
   "clues": [
     {
-      "speaker": "bella",
-      "text": "Whoever was in the Bedroom checked the tree at 5 o'clock."
-    },
-    {
-      "speaker": "whiskers",
-      "text": "Whoever checked the tree at 8 o'clock was out in the Garden."
-    },
-    {
-      "speaker": "luna",
-      "text": "Whoever checked the tree at 7 o'clock was up in the Attic."
-    },
-    {
       "speaker": "mushroom",
-      "text": "Whoever was in the Kitchen did NOT check the tree at 4 o'clock."
-    },
-    {
-      "speaker": "oliver",
-      "text": "Whiskers didn't check the tree at 5 or 7 o'clock."
-    },
-    {
-      "speaker": "luna",
-      "text": "Oliver didn't check the tree at 4, 5, or 8 o'clock."
-    },
-    {
-      "speaker": "mushroom",
-      "text": "Luna wasn't in the Kitchen, the Living Room, or the Bedroom."
-    },
-    {
-      "speaker": "whiskers",
-      "text": "I wasn't in the Living Room or the Garden."
+      "text": "I was napping in the Bedroom all evening."
     },
     {
       "speaker": "bella",
-      "text": "I didn't check the tree at 5, 7, or 8 o'clock."
+      "text": "Whoever was in the Bedroom peeked at the tree at 5 o'clock."
+    },
+    {
+      "speaker": "luna",
+      "text": "I was out in the Garden, building a snow cat!"
+    },
+    {
+      "speaker": "whiskers",
+      "text": "Whoever was in the Garden came in at 8 o'clock. I heard the back door!"
+    },
+    {
+      "speaker": "bella",
+      "text": "I peeked at the tree first, at 4 o'clock."
+    },
+    {
+      "speaker": "whiskers",
+      "text": "I wasn't in the Attic. Too dusty!"
+    },
+    {
+      "speaker": "luna",
+      "text": "Whoever peeked at 7 o'clock was up in the Attic."
+    },
+    {
+      "speaker": "sweet-potato",
+      "text": "Bella wasn't in the Kitchen."
     }
   ],
   "clueLogic": [
+    {
+      "is": [
+        0,
+        "mushroom",
+        "bedroom"
+      ]
+    },
     {
       "link": [
         0,
@@ -156,11 +159,34 @@
       ]
     },
     {
-      "link": [
-        1,
-        "t8",
+      "is": [
         0,
+        "luna",
         "garden"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "garden",
+        1,
+        "t8"
+      ]
+    },
+    {
+      "is": [
+        1,
+        "bella",
+        "t4"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "whiskers",
+        [
+          "attic"
+        ]
       ]
     },
     {
@@ -172,79 +198,27 @@
       ]
     },
     {
-      "notlink": [
-        0,
-        "kitchen",
-        1,
-        "t4"
-      ]
-    },
-    {
-      "not": [
-        1,
-        "whiskers",
-        [
-          "t5",
-          "t7"
-        ]
-      ]
-    },
-    {
-      "not": [
-        1,
-        "oliver",
-        [
-          "t4",
-          "t5",
-          "t8"
-        ]
-      ]
-    },
-    {
       "not": [
         0,
-        "luna",
-        [
-          "bedroom",
-          "kitchen",
-          "living-room"
-        ]
-      ]
-    },
-    {
-      "not": [
-        0,
-        "whiskers",
-        [
-          "living-room",
-          "garden"
-        ]
-      ]
-    },
-    {
-      "not": [
-        1,
         "bella",
         [
-          "t5",
-          "t7",
-          "t8"
+          "kitchen"
         ]
       ]
     }
   ],
   "hints": [
-    "Who could have checked the tree at 5 o'clock? Clues 5, 6 and 9 rule out three cats. Clue 1 says the 5 o'clock cat was in the Bedroom — could that be Luna? Check clue 7!",
-    "So Mushroom checked the tree at 5 o'clock, from the Bedroom.",
-    "Clue 8 leaves Whiskers only the Kitchen or the Attic. But the Attic cat came at 7 o'clock (clue 3), and clue 5 says Whiskers didn't. Where was Whiskers?",
-    "Whiskers was in the Kitchen, so clue 4 rules out 4 o'clock — and the 8 o'clock cat was in the Garden (clue 2). What time is left for Whiskers?",
-    "Now look at Bella (clue 9) and Oliver (clue 6): each has just one time left.",
-    "Use clues 2 and 3 to place Oliver and Luna. Then read the Evidence: who checked the tree at 7 o'clock?"
+    "Mushroom's statement tells you a room right away. Then clue 2 tells you when the Bedroom cat peeked — that's two checks!",
+    "Do the same for Luna with clues 3 and 4.",
+    "Clue 5 gives you Bella's time.",
+    "Only 6 and 7 o'clock are left for Whiskers and Sweet Potato. Clue 7 says the 7 o'clock cat was in the Attic — and clue 6 says Whiskers wasn't. So who peeked at 7?",
+    "Sweet Potato was in the Attic. Clue 8 says Bella wasn't in the Kitchen — so where was Bella? And where was Whiskers?",
+    "Now read the Evidence. Who peeked at 7 o'clock and left tinsel in the Attic?"
   ],
   "mystery": {
     "question": "Who knocked down the star?",
     "evidence": "The hall clock got bumped and stopped at 7 o'clock — and a trail of tinsel led up to the Attic.",
-    "culprit": "oliver",
+    "culprit": "sweet-potato",
     "culpritLogic": [
       [
         1,
@@ -257,8 +231,8 @@
     ]
   },
   "ending": {
-    "title": "Case closed: it was Oliver!",
-    "icon": "cat-oliver",
-    "text": "Oliver's ears went flat. “I wanted to see the star up close, so I jumped... and the whole tree wobbled! Then I got scared and hid in the Attic.” The other cats gave him a big hug, and together they put the star back on top — very, very carefully."
+    "title": "Case closed: it was Sweet Potato!",
+    "icon": "cat-sweet-potato",
+    "text": "Sweet Potato's ears went flat. “I wanted to see the star up close, so I jumped... and the whole tree wobbled! Then I got scared and hid in the Attic.” The other cats gave Sweet Potato a big hug, and together they put the star back on top — very, very carefully."
   }
 }
