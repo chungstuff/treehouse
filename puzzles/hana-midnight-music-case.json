@@ -1,0 +1,147 @@
+{
+  "id": "hana-midnight-music-case",
+  "kid": "hana",
+  "format": "mystery",
+  "theme": "Midnight Music",
+  "title": "🥁 The Case of the Midnight Music",
+  "intro": "It was the middle of the night after Christmas, and everyone was fast asleep... until a LOUD noise woke up the whole house! Each friend plays a different instrument. Who was making music at midnight?",
+  "characters": [
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    },
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    },
+    {
+      "id": "fox",
+      "label": "Fox",
+      "icon": "fox"
+    },
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    },
+    {
+      "id": "rabbit",
+      "label": "Rabbit",
+      "icon": "rabbit"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "instrument",
+      "cols": [
+        {
+          "id": "piano",
+          "label": "Piano",
+          "icon": "piano"
+        },
+        {
+          "id": "violin",
+          "label": "Violin",
+          "icon": "violin"
+        },
+        {
+          "id": "drums",
+          "label": "Drums",
+          "icon": "drums"
+        },
+        {
+          "id": "guitar",
+          "label": "Guitar",
+          "icon": "guitar"
+        },
+        {
+          "id": "trumpet",
+          "label": "Trumpet",
+          "icon": "trumpet"
+        }
+      ],
+      "solution": {
+        "panda": "piano",
+        "red-panda": "trumpet",
+        "fox": "drums",
+        "sweet-potato": "violin",
+        "rabbit": "guitar"
+      }
+    }
+  ],
+  "clues": [
+    {
+      "speaker": "panda",
+      "text": "I play the Piano. Soft and gentle!"
+    },
+    {
+      "speaker": "rabbit",
+      "text": "I strum the Guitar."
+    },
+    {
+      "speaker": "sweet-potato",
+      "text": "I don't play the Drums or the Trumpet."
+    },
+    {
+      "speaker": "fox",
+      "text": "Red Panda plays the Trumpet. Toot toot!"
+    }
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "panda",
+        "piano"
+      ]
+    },
+    {
+      "is": [
+        0,
+        "rabbit",
+        "guitar"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "sweet-potato",
+        [
+          "drums",
+          "trumpet"
+        ]
+      ]
+    },
+    {
+      "is": [
+        0,
+        "red-panda",
+        "trumpet"
+      ]
+    }
+  ],
+  "hints": [
+    "Panda and Rabbit tell you their instruments right away!",
+    "Sweet Potato doesn't play the Drums or the Trumpet, and the Piano and Guitar are taken. What's left?",
+    "Fox tells you Red Panda's instrument. Which one is left for Fox?",
+    "Now read the Evidence. Which instrument goes BOOM, BOOM, BOOM?"
+  ],
+  "mystery": {
+    "question": "Who was making music at midnight?",
+    "evidence": "Everyone woke up to a BOOM, BOOM, BOOM! It was the sound of the Drums.",
+    "culprit": "fox",
+    "culpritLogic": [
+      [
+        0,
+        "drums"
+      ]
+    ]
+  },
+  "ending": {
+    "title": "Case closed: it was Fox!",
+    "icon": "fox",
+    "text": "Fox grinned sheepishly. “I got a new drum solo for Christmas and I was too excited to sleep!” So everyone grabbed their instruments for one quick midnight jam — then they ALL went back to bed."
+  }
+}

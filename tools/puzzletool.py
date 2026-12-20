@@ -55,7 +55,18 @@ def shuffle(argv):
             break
     print(json.dumps(sols, indent=1))
 
+def flat(clue_logic):
+    """A clueLogic entry may be one fact or a list of facts (2026-12-20), e.g.
+    "I was reading in the Kitchen" = [{"is":[0,"luna","kitchen"]}, {"is":[1,"luna","reading"]}]."""
+    out = []
+    for l in clue_logic:
+        out.extend(l if isinstance(l, list) else [l])
+    return out
+
+
 def holds(logic, assign):  # assign[g][char] = col
+    if isinstance(logic, list):
+        return all(holds(x, assign) for x in logic)
     k, a = next(iter(logic.items()))
     if k == "is":  return assign[a[0]][a[1]] == a[2]
     if k == "not": return assign[a[0]][a[1]] not in a[2]
@@ -82,7 +93,7 @@ def solve_by_elimination(p):
         if col in cand[g][ch]: cand[g][ch].discard(col); changed = True
     while changed:
         changed = False
-        for l in p["clueLogic"]:
+        for l in flat(p["clueLogic"]):
             k, a = next(iter(l.items()))
             if k == "is":
                 for col in list(cand[a[0]][a[1]]):
@@ -119,6 +130,26 @@ def solve_by_elimination(p):
                         if o != col: rm(g, owners[0], o)
     return all(len(v) == 1 for gc in cand for v in gc.values())
 
+def first_checks(p):
+    """How many answers the given clues pin down by plain elimination."""
+    chars = [c["id"] for c in p["characters"]]
+    cand = [{ch: {c["id"] for c in g["cols"]} for ch in chars} for g in p["grids"]]
+    for _ in range(20):
+        for l in flat(p["clueLogic"]):
+            k, a = next(iter(l.items()))
+            if k == "is": cand[a[0]][a[1]] &= {a[2]}
+            elif k == "not": cand[a[0]][a[1]] -= set(a[2])
+        for gc in cand:
+            for ch in chars:
+                if len(gc[ch]) == 1:
+                    for o in chars:
+                        if o != ch: gc[o] -= gc[ch]
+            for col in set().union(*gc.values()):
+                owners = [ch for ch in chars if col in gc[ch]]
+                if len(owners) == 1: gc[owners[0]] &= {col}
+    return sum(len(v) == 1 for gc in cand for v in gc.values())
+
+
 def verify(path):
     p = json.load(open(path)); ok = True
     def bad(msg):
@@ -151,6 +182,13 @@ def verify(path):
         else: print(f"  evidence points to the culprit: {m['culprit']}")
         if not p.get("ending"): bad("mystery has no ending (confession)")
     if ok:
+        # "Fun" test (2026-12-20, from Perry's first Fallen Star): the simple
+        # clues alone ("X was in the Garden", "Y wasn't in the Attic"), plus the
+        # one-check-per-row/column rule, must already give at least one check.
+        # Otherwise there's nowhere to start and the kid is left with lonely X's.
+        simple = dict(p, clueLogic=[l for l in flat(p["clueLogic"]) if next(iter(l)) in ("is", "not")])
+        if not first_checks(simple): bad("no foothold: the simple clues alone give no first check")
+        else: print("  foothold: yes")
         if solve_by_elimination(p): print("  solvable without guessing: yes")
         else: bad("needs guessing (elimination stalls)")
     return ok

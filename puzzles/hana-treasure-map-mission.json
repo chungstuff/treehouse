@@ -1,0 +1,132 @@
+{
+  "id": "hana-treasure-map-mission",
+  "kid": "hana",
+  "format": "mission",
+  "theme": "Treasure Map",
+  "title": "🗺️ Mission: The Lost Treasure Map",
+  "intro": "Grandma Panda's treasure map got torn into five pieces and hidden all over the house! Fox, Rabbit, White Fluffers, Hedgehog, and Panda each found one piece in a different room. Figure out who searched where, so you can put the map back together before the snow melts!",
+  "characters": [
+    {
+      "id": "fox",
+      "label": "Fox",
+      "icon": "fox"
+    },
+    {
+      "id": "rabbit",
+      "label": "Rabbit",
+      "icon": "rabbit"
+    },
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    },
+    {
+      "id": "hedgehog",
+      "label": "Hedgehog",
+      "icon": "hedgehog"
+    },
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "room",
+      "cols": [
+        {
+          "id": "kitchen",
+          "label": "Kitchen",
+          "icon": "kitchen"
+        },
+        {
+          "id": "living-room",
+          "label": "Living Room",
+          "icon": "living-room"
+        },
+        {
+          "id": "bedroom",
+          "label": "Bedroom",
+          "icon": "bedroom"
+        },
+        {
+          "id": "attic",
+          "label": "Attic",
+          "icon": "attic"
+        },
+        {
+          "id": "garden",
+          "label": "Garden",
+          "icon": "garden"
+        }
+      ],
+      "solution": {
+        "fox": "bedroom",
+        "rabbit": "living-room",
+        "white-fluffers": "garden",
+        "hedgehog": "attic",
+        "panda": "kitchen"
+      }
+    }
+  ],
+  "clues": [
+    "Fox found a map piece under the pillow in the Bedroom!",
+    "Panda didn't search the Living Room, the Attic, or the Garden.",
+    "Hedgehog didn't search the Kitchen, the Bedroom, or the Garden.",
+    "Rabbit didn't search the Bedroom, the Attic, or the Garden."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "fox",
+        "bedroom"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "attic",
+          "garden",
+          "living-room"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "hedgehog",
+        [
+          "kitchen",
+          "bedroom",
+          "garden"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "rabbit",
+        [
+          "attic",
+          "bedroom",
+          "garden"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Fox's room right away -- start there!",
+    "Clue 2 crosses off some choices for Panda. With what's already taken, only one room is left.",
+    "Now only one room is left for White Fluffers."
+  ],
+  "ending": {
+    "title": "Mission complete!",
+    "icon": "garden",
+    "text": "The five pieces fit together perfectly. The big red X pointed to the Garden — right where White Fluffers found the last piece! Under the snow was a tin of Grandma Panda's famous cocoa cookies. Treasure found!"
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "hana-dance-recital",
+ "kid": "hana",
+ "profile": "easy",
+ "format": "classic",
+ "theme": "Dance Recital",
+ "title": "💃 The Big Dance Recital",
+ "intro": "It's the night of the big winter dance recital! Panda, Red Panda, Sweet Potato, White Fluffers, and Koala each performed a different dance. Can you figure out who danced what?",
+ "characters": [
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  },
+  {
+   "id": "red-panda",
+   "label": "Red Panda",
+   "icon": "red-panda"
+  },
+  {
+   "id": "sweet-potato",
+   "label": "Sweet Potato",
+   "icon": "cat-sweet-potato"
+  },
+  {
+   "id": "white-fluffers",
+   "label": "White Fluffers",
+   "icon": "polar-bear"
+  },
+  {
+   "id": "koala",
+   "label": "Koala",
+   "icon": "koala"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "dance",
+   "cols": [
+    {
+     "id": "ballet",
+     "label": "Ballet",
+     "icon": "ballet"
+    },
+    {
+     "id": "tap",
+     "label": "Tap",
+     "icon": "tap"
+    },
+    {
+     "id": "jazz",
+     "label": "Jazz",
+     "icon": "jazz"
+    },
+    {
+     "id": "hip-hop",
+     "label": "Hip-Hop",
+     "icon": "hip-hop"
+    },
+    {
+     "id": "disco",
+     "label": "Disco",
+     "icon": "disco"
+    }
+   ],
+   "item": "{x}",
+   "pos": "danced {i}",
+   "neg": "did not dance {i}"
+  }
+ ],
+ "_date": "2026-12-21"
+}

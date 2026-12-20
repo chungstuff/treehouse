@@ -1,0 +1,77 @@
+{
+ "id": "hana-cookies-for-santa",
+ "kid": "hana",
+ "profile": "easy",
+ "format": "classic",
+ "theme": "Cookies for Santa",
+ "title": "🎅 Cookies for Santa",
+ "intro": "It's Christmas Eve! Panda, Fox, Elephant, Red Panda, and Raccoon each left a different treat out for Santa. Can you figure out who left what?",
+ "characters": [
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  },
+  {
+   "id": "fox",
+   "label": "Fox",
+   "icon": "fox"
+  },
+  {
+   "id": "elephant",
+   "label": "Elephant",
+   "icon": "elephant"
+  },
+  {
+   "id": "red-panda",
+   "label": "Red Panda",
+   "icon": "red-panda"
+  },
+  {
+   "id": "raccoon",
+   "label": "Raccoon",
+   "icon": "raccoon"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "treat",
+   "cols": [
+    {
+     "id": "gingerbread",
+     "label": "Gingerbread",
+     "icon": "gingerbread",
+     "say": "the Gingerbread"
+    },
+    {
+     "id": "candy-cane",
+     "label": "Candy Cane",
+     "icon": "candy-cane",
+     "say": "a Candy Cane"
+    },
+    {
+     "id": "star-cookie",
+     "label": "Star Cookie",
+     "icon": "star-cookie",
+     "say": "a Star Cookie"
+    },
+    {
+     "id": "choc-chip",
+     "label": "Chocolate Chip",
+     "icon": "choc-chip",
+     "say": "a Chocolate Chip cookie"
+    },
+    {
+     "id": "hot-cocoa",
+     "label": "Hot Cocoa",
+     "icon": "hot-cocoa",
+     "say": "Hot Cocoa"
+    }
+   ],
+   "item": "{x}",
+   "pos": "left {i} for Santa",
+   "neg": "did not leave {i}"
+  }
+ ],
+ "_date": "2026-12-24"
+}

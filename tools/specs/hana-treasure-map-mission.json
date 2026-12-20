@@ -1,0 +1,72 @@
+{
+ "id": "hana-treasure-map-mission",
+ "kid": "hana",
+ "profile": "easy",
+ "format": "mission",
+ "theme": "Treasure Map",
+ "title": "🗺️ Mission: The Lost Treasure Map",
+ "intro": "Grandma Panda's treasure map got torn into five pieces and hidden all over the house! Fox, Rabbit, White Fluffers, Hedgehog, and Panda each found one piece in a different room. Figure out who searched where, so you can put the map back together before the snow melts!",
+ "characters": [
+  {
+   "id": "fox",
+   "label": "Fox",
+   "icon": "fox"
+  },
+  {
+   "id": "rabbit",
+   "label": "Rabbit",
+   "icon": "rabbit"
+  },
+  {
+   "id": "white-fluffers",
+   "label": "White Fluffers",
+   "icon": "polar-bear"
+  },
+  {
+   "id": "hedgehog",
+   "label": "Hedgehog",
+   "icon": "hedgehog"
+  },
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "room",
+   "cols": [
+    {
+     "id": "kitchen",
+     "label": "Kitchen",
+     "icon": "kitchen"
+    },
+    {
+     "id": "living-room",
+     "label": "Living Room",
+     "icon": "living-room"
+    },
+    {
+     "id": "bedroom",
+     "label": "Bedroom",
+     "icon": "bedroom"
+    },
+    {
+     "id": "attic",
+     "label": "Attic",
+     "icon": "attic"
+    },
+    {
+     "id": "garden",
+     "label": "Garden",
+     "icon": "garden"
+    }
+   ],
+   "item": "the {x}",
+   "pos": "found a piece in {i}",
+   "neg": "did not search {i}"
+  }
+ ],
+ "_date": "2026-12-22"
+}

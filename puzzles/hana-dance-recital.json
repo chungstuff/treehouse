@@ -1,0 +1,131 @@
+{
+  "id": "hana-dance-recital",
+  "kid": "hana",
+  "format": "classic",
+  "theme": "Dance Recital",
+  "title": "💃 The Big Dance Recital",
+  "intro": "It's the night of the big winter dance recital! Panda, Red Panda, Sweet Potato, White Fluffers, and Koala each performed a different dance. Can you figure out who danced what?",
+  "characters": [
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    },
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    },
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    },
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    },
+    {
+      "id": "koala",
+      "label": "Koala",
+      "icon": "koala"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "dance",
+      "cols": [
+        {
+          "id": "ballet",
+          "label": "Ballet",
+          "icon": "ballet"
+        },
+        {
+          "id": "tap",
+          "label": "Tap",
+          "icon": "tap"
+        },
+        {
+          "id": "jazz",
+          "label": "Jazz",
+          "icon": "jazz"
+        },
+        {
+          "id": "hip-hop",
+          "label": "Hip-Hop",
+          "icon": "hip-hop"
+        },
+        {
+          "id": "disco",
+          "label": "Disco",
+          "icon": "disco"
+        }
+      ],
+      "solution": {
+        "panda": "disco",
+        "red-panda": "jazz",
+        "sweet-potato": "hip-hop",
+        "white-fluffers": "tap",
+        "koala": "ballet"
+      }
+    }
+  ],
+  "clues": [
+    "Red Panda did a snazzy Jazz dance — with jazz hands!",
+    "Panda didn't dance Ballet, Tap, or Hip-Hop.",
+    "Koala didn't dance Tap or Hip-Hop.",
+    "White Fluffers didn't dance Jazz, Hip-Hop, or Disco."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "red-panda",
+        "jazz"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "ballet",
+          "hip-hop",
+          "tap"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "koala",
+        [
+          "tap",
+          "hip-hop"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "white-fluffers",
+        [
+          "jazz",
+          "hip-hop",
+          "disco"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Red Panda's dance right away -- start there!",
+    "Clue 2 crosses off some choices for Panda. With what's already taken, only one dance is left.",
+    "Now only one dance is left for Sweet Potato."
+  ],
+  "ending": {
+    "title": "Bravo, dancers!",
+    "icon": "disco",
+    "text": "The curtain closed and everyone took a big bow together. Then the music started up again, and the whole audience got up to do the Disco with Panda!"
+  }
+}

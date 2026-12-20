@@ -1,0 +1,242 @@
+{
+  "id": "perry-candy-couch-case",
+  "kid": "perry",
+  "format": "mystery",
+  "theme": "Candy-Covered Couch",
+  "title": "🌈 The Case of the Candy-Covered Couch",
+  "intro": "Someone opened a box of Nerds and spilled tiny rainbow candies ALL over the couch! Crunch, crunch, crunch. Every cat was in a different room doing a different hobby when it happened. Gather the statements, Detective, and find the sticky-pawed snacker!",
+  "characters": [
+    {
+      "id": "whiskers",
+      "label": "Whiskers",
+      "icon": "cat-whiskers"
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "icon": "cat-luna"
+    },
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    },
+    {
+      "id": "bella",
+      "label": "Bella",
+      "icon": "cat-bella"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "icon": "cat-mushroom"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "room",
+      "cols": [
+        {
+          "id": "kitchen",
+          "label": "Kitchen",
+          "icon": "kitchen"
+        },
+        {
+          "id": "living-room",
+          "label": "Living Room",
+          "icon": "living-room"
+        },
+        {
+          "id": "bedroom",
+          "label": "Bedroom",
+          "icon": "bedroom"
+        },
+        {
+          "id": "attic",
+          "label": "Attic",
+          "icon": "attic"
+        },
+        {
+          "id": "garden",
+          "label": "Garden",
+          "icon": "garden"
+        }
+      ],
+      "solution": {
+        "whiskers": "attic",
+        "luna": "kitchen",
+        "sweet-potato": "garden",
+        "bella": "bedroom",
+        "mushroom": "living-room"
+      }
+    },
+    {
+      "colCategory": "doing",
+      "cols": [
+        {
+          "id": "drumming",
+          "label": "Drumming",
+          "icon": "drums"
+        },
+        {
+          "id": "reading",
+          "label": "Reading",
+          "icon": "book"
+        },
+        {
+          "id": "dancing",
+          "label": "Dancing",
+          "icon": "ballet"
+        },
+        {
+          "id": "painting",
+          "label": "Painting",
+          "icon": "painting"
+        },
+        {
+          "id": "sculpting",
+          "label": "Sculpting",
+          "icon": "sculpture"
+        }
+      ],
+      "solution": {
+        "whiskers": "drumming",
+        "luna": "reading",
+        "sweet-potato": "dancing",
+        "bella": "painting",
+        "mushroom": "sculpting"
+      }
+    }
+  ],
+  "clues": [
+    {
+      "speaker": "luna",
+      "text": "I was in the Kitchen, reading my book. So quiet and cozy!"
+    },
+    {
+      "speaker": "mushroom",
+      "text": "I was in the Living Room, sculpting a snow cat out of clay. I didn't even look at the couch!"
+    },
+    {
+      "speaker": "whiskers",
+      "text": "Whoever was drumming was up in the Attic. It's the only room where we're allowed to be LOUD."
+    },
+    {
+      "speaker": "bella",
+      "text": "Whoever was in the Garden was dancing in the snow."
+    },
+    {
+      "speaker": "sweet-potato",
+      "text": "I wasn't in the Bedroom."
+    },
+    {
+      "speaker": "sweet-potato",
+      "text": "And I wasn't drumming. Drums are way too loud for my ears!"
+    },
+    {
+      "speaker": "luna",
+      "text": "Bella wasn't drumming either. I'd have heard it from the Kitchen!"
+    }
+  ],
+  "clueLogic": [
+    [
+      {
+        "is": [
+          0,
+          "luna",
+          "kitchen"
+        ]
+      },
+      {
+        "is": [
+          1,
+          "luna",
+          "reading"
+        ]
+      }
+    ],
+    [
+      {
+        "is": [
+          0,
+          "mushroom",
+          "living-room"
+        ]
+      },
+      {
+        "is": [
+          1,
+          "mushroom",
+          "sculpting"
+        ]
+      }
+    ],
+    {
+      "link": [
+        1,
+        "drumming",
+        0,
+        "attic"
+      ]
+    },
+    {
+      "link": [
+        0,
+        "garden",
+        1,
+        "dancing"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "sweet-potato",
+        [
+          "bedroom"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "sweet-potato",
+        [
+          "drumming"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "bella",
+        [
+          "drumming"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Luna and Mushroom each tell you their room AND their hobby. That's four checks right away!",
+    "Three cats are left: Whiskers, Sweet Potato and Bella. Three rooms are left too: the Bedroom, the Attic and the Garden.",
+    "Could Sweet Potato have been in the Attic? Clue 3 says the Attic cat was drumming — but clue 6 says Sweet Potato wasn't. And clue 5 rules out the Bedroom. So where was Sweet Potato?",
+    "Sweet Potato was in the Garden, so clue 4 tells you Sweet Potato's hobby.",
+    "Only drumming and painting are left for Whiskers and Bella. Clue 7 says who wasn't drumming — and the drummer was in the Attic (clue 3).",
+    "Now read the Evidence. Who was painting? (Watch out — the couch is in the Living Room, but that doesn't mean the Living Room cat did it!)"
+  ],
+  "mystery": {
+    "question": "Who spilled the Nerds all over the couch?",
+    "evidence": "Rainbow candy dust is everywhere — and the empty Nerds box is covered in wet paint fingerprints!",
+    "culprit": "bella",
+    "culpritLogic": [
+      [
+        1,
+        "painting"
+      ]
+    ]
+  },
+  "ending": {
+    "title": "Case closed: it was Bella!",
+    "icon": "cat-bella",
+    "text": "Bella looked down at her paint-covered paws. “I was painting a rainbow, and the Nerds were the EXACT same colors! I just wanted to check them up close on the couch... and then I ate them. All of them.” Everyone laughed, grabbed a little brush, and helped sweep the couch clean. Then Bella painted a picture of it — rainbow sprinkles and all."
+  }
+}

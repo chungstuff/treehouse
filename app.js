@@ -103,7 +103,7 @@ function renderKidPicker() {
 async function startApp() {
   document.documentElement.setAttribute('data-kid', state.kid);
   const availableDates = Object.keys(state.index)
-    .filter(d => d !== '_note' && d <= todayISO())
+    .filter(d => d !== '_note' && d <= todayISO() && state.index[d] && state.index[d][state.kid]) // only dates with a puzzle for this kid (2026-12-20: Perry is taking a break)
     .sort((a, b) => b.localeCompare(a)); // most recent first
 
   // "Home" date: today's puzzle if it exists yet, otherwise the most recent

@@ -1,0 +1,131 @@
+{
+  "id": "hana-santas-helpers-mission",
+  "kid": "hana",
+  "format": "mission",
+  "theme": "Santa's Helpers",
+  "title": "🎁 Mission: Santa's Little Helpers",
+  "intro": "Oh no — Santa's sleigh hit a bumpy cloud, and five presents fell out! White Fluffers, Sweet Potato, Panda, Otter, and Hedgehog each found one and delivered it before sunrise. Figure out who delivered which present to finish the mission!",
+  "characters": [
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    },
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    },
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    },
+    {
+      "id": "otter",
+      "label": "Otter",
+      "icon": "otter"
+    },
+    {
+      "id": "hedgehog",
+      "label": "Hedgehog",
+      "icon": "hedgehog"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "present",
+      "cols": [
+        {
+          "id": "teddy-bear",
+          "label": "Teddy Bear",
+          "icon": "teddy-bear"
+        },
+        {
+          "id": "toy-train",
+          "label": "Toy Train",
+          "icon": "toy-train"
+        },
+        {
+          "id": "book",
+          "label": "Book",
+          "icon": "book"
+        },
+        {
+          "id": "yo-yo",
+          "label": "Yo-Yo",
+          "icon": "yo-yo"
+        },
+        {
+          "id": "paint-set",
+          "label": "Paint Set",
+          "icon": "painting"
+        }
+      ],
+      "solution": {
+        "white-fluffers": "yo-yo",
+        "sweet-potato": "paint-set",
+        "panda": "book",
+        "otter": "toy-train",
+        "hedgehog": "teddy-bear"
+      }
+    }
+  ],
+  "clues": [
+    "Sweet Potato delivered the Paint Set to a little artist.",
+    "White Fluffers didn't deliver the Teddy Bear, the Toy Train, or the Book.",
+    "Otter didn't deliver the Teddy Bear, the Book, or the Paint Set.",
+    "Panda didn't deliver the Teddy Bear or the Toy Train."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "sweet-potato",
+        "paint-set"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "white-fluffers",
+        [
+          "book",
+          "teddy-bear",
+          "toy-train"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "otter",
+        [
+          "teddy-bear",
+          "book",
+          "paint-set"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "teddy-bear",
+          "toy-train"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Sweet Potato's present right away -- start there!",
+    "Clue 2 crosses off some choices for White Fluffers. With what's already taken, only one present is left.",
+    "Now only one present is left for Panda."
+  ],
+  "ending": {
+    "title": "Mission complete!",
+    "icon": "teddy-bear",
+    "text": "Every present got where it belonged just as the sun peeked up. High in the sky, Santa tipped his hat and called down, “Ho ho ho — best helpers EVER!”"
+  }
+}

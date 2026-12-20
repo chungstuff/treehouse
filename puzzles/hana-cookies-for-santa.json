@@ -1,0 +1,132 @@
+{
+  "id": "hana-cookies-for-santa",
+  "kid": "hana",
+  "format": "classic",
+  "theme": "Cookies for Santa",
+  "title": "🎅 Cookies for Santa",
+  "intro": "It's Christmas Eve! Panda, Fox, Elephant, Red Panda, and Raccoon each left a different treat out for Santa. Can you figure out who left what?",
+  "characters": [
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    },
+    {
+      "id": "fox",
+      "label": "Fox",
+      "icon": "fox"
+    },
+    {
+      "id": "elephant",
+      "label": "Elephant",
+      "icon": "elephant"
+    },
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    },
+    {
+      "id": "raccoon",
+      "label": "Raccoon",
+      "icon": "raccoon"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "treat",
+      "cols": [
+        {
+          "id": "gingerbread",
+          "label": "Gingerbread",
+          "icon": "gingerbread"
+        },
+        {
+          "id": "candy-cane",
+          "label": "Candy Cane",
+          "icon": "candy-cane"
+        },
+        {
+          "id": "star-cookie",
+          "label": "Star Cookie",
+          "icon": "star-cookie"
+        },
+        {
+          "id": "choc-chip",
+          "label": "Chocolate Chip",
+          "icon": "choc-chip"
+        },
+        {
+          "id": "hot-cocoa",
+          "label": "Hot Cocoa",
+          "icon": "hot-cocoa"
+        }
+      ],
+      "solution": {
+        "panda": "gingerbread",
+        "fox": "hot-cocoa",
+        "elephant": "choc-chip",
+        "red-panda": "star-cookie",
+        "raccoon": "candy-cane"
+      }
+    }
+  ],
+  "clues": [
+    "Red Panda left a sparkly Star Cookie for Santa.",
+    "Panda didn't leave a Candy Cane, a Chocolate Chip cookie, or Hot Cocoa.",
+    "Fox didn't leave the Gingerbread, a Candy Cane, or a Chocolate Chip cookie.",
+    "Elephant didn't leave the Gingerbread or a Candy Cane."
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "red-panda",
+        "star-cookie"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "candy-cane",
+          "choc-chip",
+          "hot-cocoa"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "fox",
+        [
+          "candy-cane",
+          "choc-chip",
+          "gingerbread"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "elephant",
+        [
+          "gingerbread",
+          "candy-cane"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Clue 1 tells you Red Panda's treat right away -- start there!",
+    "Clue 2 crosses off some choices for Panda. With what's already taken, only one treat is left.",
+    "Clue 3 crosses off some choices for Fox. With what's already taken, only one treat is left.",
+    "Now only one treat is left for Elephant."
+  ],
+  "ending": {
+    "title": "Santa stopped by!",
+    "icon": "star-cookie",
+    "text": "In the morning, every plate was empty except for crumbs — and a tiny note: “Thank you, friends! The Hot Cocoa kept me warm all night long. — S.”"
+  }
+}

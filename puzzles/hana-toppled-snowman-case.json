@@ -1,0 +1,149 @@
+{
+  "id": "hana-toppled-snowman-case",
+  "kid": "hana",
+  "format": "mystery",
+  "theme": "Toppled Snowman",
+  "title": "⛄ The Case of the Toppled Snowman",
+  "intro": "Somebody knocked over the big snowman in the front yard! Five friends each went outside once, at a different time. Ask everyone what time they went out, and crack the case!",
+  "characters": [
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    },
+    {
+      "id": "otter",
+      "label": "Otter",
+      "icon": "otter"
+    },
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    },
+    {
+      "id": "koala",
+      "label": "Koala",
+      "icon": "koala"
+    },
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "went outside at",
+      "cols": [
+        {
+          "id": "t4",
+          "label": "4:00",
+          "icon": "clock-4"
+        },
+        {
+          "id": "t5",
+          "label": "5:00",
+          "icon": "clock-5"
+        },
+        {
+          "id": "t6",
+          "label": "6:00",
+          "icon": "clock-6"
+        },
+        {
+          "id": "t7",
+          "label": "7:00",
+          "icon": "clock-7"
+        },
+        {
+          "id": "t8",
+          "label": "8:00",
+          "icon": "clock-8"
+        }
+      ],
+      "solution": {
+        "red-panda": "t5",
+        "otter": "t8",
+        "sweet-potato": "t4",
+        "koala": "t6",
+        "white-fluffers": "t7"
+      }
+    }
+  ],
+  "clues": [
+    {
+      "speaker": "otter",
+      "text": "I went out last, at 8 o'clock, when it was getting dark."
+    },
+    {
+      "speaker": "sweet-potato",
+      "text": "I went out first, at 4 o'clock!"
+    },
+    {
+      "speaker": "white-fluffers",
+      "text": "I didn't go out at 5 or 6 o'clock."
+    },
+    {
+      "speaker": "koala",
+      "text": "I didn't go out at 5 o'clock."
+    }
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "otter",
+        "t8"
+      ]
+    },
+    {
+      "is": [
+        0,
+        "sweet-potato",
+        "t4"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "white-fluffers",
+        [
+          "t5",
+          "t6"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "koala",
+        [
+          "t5"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Otter and Sweet Potato tell you their times right away — two checks!",
+    "White Fluffers didn't go out at 5 or 6 o'clock, and 4 and 8 are taken. What time is left?",
+    "Only 5 and 6 o'clock are left for Red Panda and Koala. Koala's statement tells you which is which.",
+    "Now read the Evidence: who went outside at 6 o'clock?"
+  ],
+  "mystery": {
+    "question": "Who knocked over the snowman?",
+    "evidence": "Big pawprints show the snowman tipped over at exactly 6 o'clock.",
+    "culprit": "koala",
+    "culpritLogic": [
+      [
+        0,
+        "t6"
+      ]
+    ]
+  },
+  "ending": {
+    "title": "Case closed: it was Koala!",
+    "icon": "koala",
+    "text": "Koala looked at the ground. “The snowman looked so lonely, I gave him a hug... a really, REALLY big hug.” Everyone giggled and built a brand-new snowman together — and this time Koala gave it a gentle hug."
+  }
+}
