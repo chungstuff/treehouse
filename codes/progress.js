@@ -10,8 +10,8 @@ import { firebaseConfig, isPlaceholder } from '../shared/firebase-config.js';
 const LOCAL_KEY = (kid) => `secretpaws:${kid}`;
 
 function readLocal(kid) {
-  try { return JSON.parse(localStorage.getItem(LOCAL_KEY(kid))) || { solved: {}, fills: {} }; }
-  catch (e) { return { solved: {}, fills: {} }; }
+  try { return JSON.parse(localStorage.getItem(LOCAL_KEY(kid))) || { solved: {}, fills: {}, mail: {} }; }
+  catch (e) { return { solved: {}, fills: {}, mail: {} }; }
 }
 function writeLocal(kid, data) {
   try { localStorage.setItem(LOCAL_KEY(kid), JSON.stringify(data)); } catch (e) { /* best effort */ }

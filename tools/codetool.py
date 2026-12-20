@@ -13,14 +13,18 @@ this checks the settings and the promises the note makes:
   - a "crib" word really appears in the note
   - Hana's notes stay short and use only the decoder wheel (shift)
   - every sender is a known character; ids are unique; dates are real dates
+  - mail (v1.1): letters from friends store only plain text; the game writes
+    each one in the newest code the kid has learned (codes/mail.js). So every
+    letter is checked in EVERY level's mail style, using mail.js itself via node.
 """
-import datetime, json, os, re, string, sys
+import datetime, json, os, re, string, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = string.ascii_uppercase
 SENDERS = {"panda", "red-panda", "sweet-potato", "white-fluffers", "fox", "koala", "otter", "rabbit",
            "whiskers", "luna", "bella", "mushroom"}
-RIDDLES = {"how many legs a cat has": 4, "how many days are in a week": 7, "how many colors are in a rainbow": 7}
+RIDDLES = {"how many legs a cat has": 4, "how many days are in a week": 7, "how many colors are in a rainbow": 7,
+           "how many legs a spider has": 8, "how many fingers are on two hands": 10, "how many months are in a year": 12}
 
 
 def encode(plain, cipher):
@@ -62,9 +66,9 @@ def check_note(n, kid, where, problems):
         p(f"unknown cipher {c['type']}")
     if decode(encode(plain, c), c) != plain: p("doesn't decode back to its plain text")
     hint = (c.get("keyHint") or "").lower()
-    m = re.search(r"starts with ([A-Z ]+)\.", c.get("keyHint", ""))
+    m = re.search(r"starts with ([A-Z' ]+)\.", c.get("keyHint", ""))
     if m and not plain.startswith(m.group(1).strip()): p(f"hint says it starts with {m.group(1)!r}")
-    m = re.search(r"sign my notes ([A-Z ]+)\.", c.get("keyHint", ""))
+    m = re.search(r"sign my notes ([A-Z' ]+)\.", c.get("keyHint", ""))
     if m and not plain.endswith(m.group(1).strip()): p(f"hint says it's signed {m.group(1)!r}")
     if "starts with your name" in hint and not plain.startswith(kid.upper()): p("hint says it starts with her name")
     for r, val in RIDDLES.items():
@@ -72,6 +76,15 @@ def check_note(n, kid, where, problems):
     if c.get("keyHidden") and not c.get("keyHint"): p("hidden key needs a keyHint")
     if n.get("crib") and n["crib"] not in plain.split() and n["crib"] not in plain: p(f"crib word {n['crib']} isn't in the note")
     if kid == "hana" and len(plain) > 24: p(f"too long for Hana ({len(plain)} characters)")
+
+
+def mail_cipher(note, style, level_id):
+    """Ask codes/mail.js (the game's own code) how this letter is written in this style."""
+    js = ("import('./codes/mail.js').then(m => process.stdout.write(JSON.stringify("
+          "m.mailCipher(JSON.parse(process.argv[1]), JSON.parse(process.argv[2]), process.argv[3]))))")
+    out = subprocess.run(["node", "--input-type=module", "-e", js, json.dumps(note), json.dumps(style), level_id],
+                         cwd=ROOT, capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
 
 
 def main():
@@ -84,13 +97,22 @@ def main():
                 if n["id"] in ids: problems.append(f"duplicate id {n['id']}")
                 ids.add(n["id"])
                 if "--show" in sys.argv: print(f"{n['id']:8} {encode(n['plain'], n['cipher'])}  =  {n['plain']}")
+        styles = [(lv["id"], lv.get("mail")) for lv in content[kid]["levels"]]
+        for lid, st in styles:
+            if not st: problems.append(f"{kid} level {lid}: missing its mail style")
         for date, n in content[kid]["deliveries"].items():
             try: datetime.date.fromisoformat(date)
             except ValueError: problems.append(f"bad date {date}")
-            check_note(n, kid, f"{kid} delivery {date}", problems); count += 1
+            if "cipher" in n: problems.append(f"{kid} delivery {date}: mail stores plain text only (no cipher)")
             if n["id"] in ids: problems.append(f"duplicate id {n['id']}")
             ids.add(n["id"])
-            if "--show" in sys.argv: print(f"{n['id']:8} {encode(n['plain'], n['cipher'])}  =  {n['plain']}")
+            for lid, st in styles:
+                if not st: continue
+                made = mail_cipher(n, st, lid)
+                v = dict(n, cipher=made["cipher"], **({"crib": made["crib"]} if made.get("crib") else {}))
+                check_note(v, kid, f"{kid} delivery {date} as {lid} code", problems); count += 1
+                if "--show" in sys.argv: print(f"{n['id']:8} [{lid}] {encode(n['plain'], v['cipher'])}  =  {n['plain']}")
+        if not content[kid].get("welcome", {}).get("lines"): problems.append(f"{kid}: missing welcome note")
     for pr in problems: print("FAIL:", pr)
     print(f"{count} notes checked, {len(problems)} problems")
     sys.exit(1 if problems else 0)

@@ -4,6 +4,7 @@
 // note's plain text + cipher settings -- never stored twice.
 import { ICONS } from '../shared/icons.js';
 import { loadProgress, saveProgress } from './progress.js';
+import { mailCipher, newestLevel } from './mail.js';
 
 const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const SENDERS = {
@@ -13,7 +14,7 @@ const SENDERS = {
   mushroom: ['Mushroom', 'cat-mushroom'],
 };
 
-const state = { kid: null, content: null, progress: null, note: null, fills: {}, selected: null, wheel: 0, done: false };
+const state = { kid: null, content: null, progress: null, note: null, fills: {}, selected: null, wheel: 0, done: false, misses: {} };
 const root = document.getElementById('app');
 
 // ---------- helpers ----------
@@ -77,7 +78,27 @@ async function pickKid(kid) {
   state.kid = kid;
   document.documentElement.setAttribute('data-kid', kid);
   state.progress = await loadProgress(kid);
-  renderHome();
+  state.progress.mail = state.progress.mail || {};
+  if (!state.progress.welcomed) renderWelcome(); else renderHome();
+}
+
+// ---------- welcome note (first visit; reopen from "How it works") ----------
+function renderWelcome() {
+  root.innerHTML = '';
+  window.scrollTo(0, 0);
+  const w = state.content[state.kid].welcome;
+  root.appendChild(el('div', { class: 'screen' }, [
+    header('Secret Paws', { back: state.progress.welcomed ? renderHome : null }),
+    el('div', { class: 'letter welcome' }, [
+      el('div', { class: 'welcome-faces', html: w.from.map(f => face(f, 58)).join('') }),
+      el('strong', { class: 'welcome-title' }, 'A note from your friends'),
+      ...w.lines.map(t => el('p', {}, t)),
+      el('p', { class: 'welcome-sign' }, `Love, ${w.from.map(senderName).join(' & ')}`)
+    ]),
+    el('button', { class: 'btn-primary welcome-go', onclick: () => {
+      state.progress.welcomed = true; saveProgress(state.kid, state.progress); renderHome();
+    } }, state.progress.welcomed ? 'Back home' : "Let's go!")
+  ]));
 }
 
 // ---------- the trail (home) ----------
@@ -102,38 +123,80 @@ function header(title, { back } = {}) {
   ]);
 }
 
+function mailDates() { return Object.keys(state.content[state.kid].deliveries).sort(); }
+function nextMailDate() { return mailDates().find(d => d > todayISO()); }
+function prettyDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+}
+
+// A letter from a friend, resolved into a playable note: written in the newest
+// code she has learned, frozen the first time she opens it.
+function mailNote(date) {
+  const base = state.content[state.kid].deliveries[date];
+  const levels = state.content[state.kid].levels;
+  let saved = state.progress.mail[base.id];
+  if (!saved) {
+    const li = Math.max(0, newestLevel(levels, solved));
+    saved = { level: li, ...mailCipher(base, levels[li].mail, levels[li].id) };
+  }
+  return { ...base, cipher: saved.cipher, crib: saved.crib, mailLevel: saved.level, _mail: saved };
+}
+function openMail(date) {
+  const n = mailNote(date);
+  if (!state.progress.mail[n.id]) { // freeze it now; drop fills from any older version of this letter
+    state.progress.mail[n.id] = n._mail;
+    delete state.progress.fills[n.id];
+    saveProgress(state.kid, state.progress);
+  }
+  openNote(n, { delivery: date });
+}
+
 function renderHome() {
   root.innerHTML = '';
   window.scrollTo(0, 0);
   const levels = state.content[state.kid].levels;
   const deliveries = deliveriesSoFar();
-  const latest = deliveries[deliveries.length - 1];
-
+  const mailOpen = newestLevel(levels, solved) >= 0;
   const parts = [header('Secret Paws')];
-  if (latest) {
-    const isNew = !solved(latest.note.id);
-    parts.push(el('button', { class: 'delivery' + (isNew ? ' is-new' : ''), onclick: () => openNote(latest.note, { delivery: latest.date }) }, [
-      el('span', { class: 'delivery-env', html: envelopeSVG(latest.note.from) }),
+
+  // ---- My Mail: letters from friends, Sundays + Wednesdays ----
+  parts.push(el('p', { class: 'section-label' }, 'My Mail'));
+  const nxt = nextMailDate();
+  const nextLine = nxt ? el('small', { class: 'mail-next' }, `Next mail: ${prettyDate(nxt)}`) : null;
+  if (!mailOpen) {
+    parts.push(el('div', { class: 'mail-sealed' }, [
+      el('span', { class: 'delivery-env', html: envelopeSVG() }),
       el('span', { class: 'delivery-text' }, [
-        el('strong', {}, isNew ? 'Special delivery!' : 'Latest delivery'),
-        el('span', {}, `A secret note from ${senderName(latest.note.from)}`),
-        el('small', {}, isNew ? 'Tap to open it' : 'Cracked! Tap to read it again')
+        el('strong', {}, deliveries.length ? `${deliveries.length === 1 ? 'A letter is' : `${deliveries.length} letters are`} waiting!` : 'Your mailbox is empty'),
+        el('span', {}, 'Finish Level 1 at Spy School to crack your mail.'),
+        nextLine
       ]),
-      isNew ? el('span', { class: 'new-pill' }, 'New!') : el('span', { class: 'done-paw', html: PAW })
+      el('span', { class: 'lock-badge', html: LOCK })
+    ]));
+  } else if (!deliveries.length) {
+    parts.push(el('div', { class: 'mail-sealed' }, [el('span', { class: 'delivery-text' }, [el('strong', {}, 'No mail yet'), nextLine])]));
+  } else {
+    const list = [...deliveries].reverse(); // newest first; unopened ones stay until cracked
+    parts.push(el('div', { class: 'mail-stack' }, [
+      ...list.map(d => {
+        const isNew = !solved(d.note.id);
+        return el('button', { class: 'delivery' + (isNew ? ' is-new' : ' is-read'), onclick: () => openMail(d.date) }, [
+          el('span', { class: 'delivery-env', html: isNew ? envelopeSVG() : face(d.note.from, 40) }),
+          el('span', { class: 'delivery-text' }, [
+            el('strong', {}, `From ${senderName(d.note.from)}`),
+            el('small', {}, isNew ? 'Secret note! Tap to crack it' : 'Cracked! Tap to read it again')
+          ]),
+          isNew ? el('span', { class: 'new-pill' }, 'New!') : el('span', { class: 'done-paw', html: PAW })
+        ]);
+      }),
+      nextLine
     ]));
   }
-  // Older deliveries she hasn't opened yet stay here until they're cracked,
-  // so a missed Wednesday note never disappears (2026-12-20).
-  const waiting = deliveries.slice(0, -1).filter(d => !solved(d.note.id)).reverse();
-  if (waiting.length) {
-    parts.push(el('div', { class: 'waiting' }, [
-      el('p', { class: 'section-label' }, 'Still waiting in your mailbox'),
-      ...waiting.map(d => el('button', { class: 'waiting-item', onclick: () => openNote(d.note, { delivery: d.date }) }, [
-        el('span', { html: face(d.note.from, 30) }), el('span', {}, `Note from ${senderName(d.note.from)}`), el('span', { class: 'new-pill' }, 'Open')
-      ]))
-    ]));
-  }
-  parts.push(el('p', { class: 'section-label' }, 'Codebreaker trail'));
+
+  // ---- Spy School: the training trail, open any time ----
+  parts.push(el('p', { class: 'section-label' }, 'Spy School'));
+  parts.push(el('p', { class: 'section-help' }, 'Learn a new code at each level. Your mail uses the newest code you know!'));
   const trail = el('ol', { class: 'trail' });
   levels.forEach((lv, i) => {
     const open = levelUnlocked(i);
@@ -153,11 +216,14 @@ function renderHome() {
   });
   parts.push(trail);
   const count = Object.keys(state.progress.solved).length;
-  parts.push(el('button', { class: 'btn-ghost mailbox-btn', onclick: renderMailbox }, `📬 My mailbox (${count} cracked)`));
+  parts.push(el('div', { class: 'home-foot' }, [
+    el('button', { class: 'btn-ghost', onclick: renderMailbox }, `\uD83D\uDCEC Cracked notes (${count})`),
+    el('button', { class: 'btn-ghost', onclick: renderWelcome }, 'How it works')
+  ]));
   root.appendChild(el('div', { class: 'screen' }, parts));
 }
 
-function envelopeSVG(from) {
+function envelopeSVG() {
   return `<svg viewBox="0 0 64 46" width="64" height="46" aria-hidden="true"><rect x="2" y="4" width="60" height="40" rx="6" fill="#FFF8EC" stroke="#E2C79C" stroke-width="2"/><path d="M4 8 L32 28 L60 8" fill="none" stroke="#E2C79C" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="27" r="9" fill="#E5604F"/><g fill="#fff" transform="translate(23 18) scale(0.75)">${PAW.replace(/<\/?svg[^>]*>/g, '')}</g></svg>`;
 }
 
@@ -165,15 +231,15 @@ function envelopeSVG(from) {
 function renderMailbox() {
   root.innerHTML = '';
   window.scrollTo(0, 0);
-  const notes = [...allLevelNotes(), ...deliveriesSoFar().map(d => d.note)].filter(n => solved(n.id));
+  const notes = [...allLevelNotes(), ...deliveriesSoFar().filter(d => solved(d.note.id)).map(d => mailNote(d.date))].filter(n => solved(n.id));
   root.appendChild(el('div', { class: 'screen' }, [
-    header('My mailbox', { back: renderHome }),
+    header('Cracked notes', { back: renderHome }),
     notes.length ? el('ul', { class: 'mail-list' }, notes.map(n => el('li', {}, [
       el('button', { class: 'mail-item', onclick: () => openNote(n, { reread: true }) }, [
         el('span', { class: 'mail-face', html: face(n.from, 36) }),
         el('span', {}, [el('strong', {}, senderName(n.from)), el('span', {}, n.plain)])
       ])
-    ]))) : el('p', { class: 'empty' }, 'No notes cracked yet. Start on the trail!')
+    ]))) : el('p', { class: 'empty' }, 'No notes cracked yet. Start at Spy School!')
   ]));
 }
 
@@ -191,8 +257,10 @@ function openNote(note, ctx = {}) {
     if (c.type === 'sub') for (const p of c.given || []) { const code = c.key[A.indexOf(p)]; state.fills[code] = p; state.locked.add(code); }
   }
   state.wheel = solved(note.id) ? c.shift || 0 : (c.wheelStart ?? 0);
-  state.selected = null;
   state.done = solved(note.id);
+  state.misses = {};
+  // crossword-style: the first empty box is ready for typing
+  state.selected = state.done ? null : (codeLettersInOrder().find(x => !state.fills[x] && !state.locked.has(x)) || null);
   renderNote();
 }
 
@@ -222,12 +290,13 @@ function renderNote() {
     : el('div', { class: 'key-chip' }, [el('strong', {}, 'Swap code!'), note.crib ? ` Clue word: ${note.crib}` : ' Use the key card below.']);
 
   const parts = [
-    header(state.ctx.delivery ? 'Special delivery' : state.ctx.level != null ? `Level ${state.ctx.level + 1}` : 'Mailbox', { back: renderHome }),
+    header(state.ctx.delivery ? 'My Mail' : state.ctx.level != null ? `Spy School \u00B7 Level ${state.ctx.level + 1}` : 'Cracked notes', { back: renderHome }),
     el('div', { class: 'letter' }, [
       el('div', { class: 'letter-head' }, [
         el('span', { class: 'letter-face', html: face(note.from, 46) }),
         el('div', {}, [el('strong', {}, `A secret note from ${senderName(note.from)}`),
-          state.ctx.level != null ? el('span', {}, state.content[state.kid].levels[state.ctx.level].teach) : null])
+          state.ctx.level != null ? el('span', {}, state.content[state.kid].levels[state.ctx.level].teach)
+            : note.mailLevel != null ? el('span', {}, `Written in a code from Spy School: ${state.content[state.kid].levels[note.mailLevel].title} (Level ${note.mailLevel + 1}).`) : null])
       ]),
       keyLine,
       (() => { // tiles shrink so the longest word always fits the screen (2026-12-20: CATNAPPER! overflowed)
@@ -258,7 +327,7 @@ function keyboard() {
   const keys = [...A].map(k => el('button', { class: 'key', onclick: () => fill(k), 'aria-label': `Letter ${k}` }, k));
   keys.push(el('button', { class: 'key key-erase', onclick: () => fill(null), 'aria-label': 'Erase' }, '\u232B'));
   return el('div', { class: 'keyboard' + (state.selected ? '' : ' is-idle') }, [
-    el('p', { class: 'keyboard-hint' }, state.selected ? `What does ${state.selected} stand for?` : 'Tap a code letter, then pick its real letter.'),
+    el('p', { class: 'keyboard-hint' }, state.selected ? `Type the real letter for ${state.selected}` : 'Tap a box in the note, then type its real letter.'),
     el('div', { class: 'keys' }, keys)
   ]);
 }
@@ -274,7 +343,10 @@ function fill(letter) {
     state.fills[ch] = letter;
     if (instant()) {
       if (letter === truePlainFor(ch, c)) { state.locked.add(ch); cheer(); }
-      else { wiggle(ch); setTimeout(() => { if (state.fills[ch] === letter) { delete state.fills[ch]; renderNote(); } }, 650); }
+      else {
+        state.misses[ch] = (state.misses[ch] || 0) + 1;
+        wiggle(ch); setTimeout(() => { if (state.fills[ch] === letter) { delete state.fills[ch]; renderNote(); showNudge(ch); } }, 650);
+      }
     }
   }
   // move on to the next empty tile
@@ -287,6 +359,36 @@ function fill(letter) {
   if (letter && instant() && state.locked.has(ch)) wiggle(ch, 'pop');
   if (isComplete()) finish();
 }
+
+// After two misses on the same letter, point her at the tool -- never the answer.
+function showNudge(ch) {
+  if ((state.misses[ch] || 0) < 2) return;
+  const c = state.note.cipher, f = document.getElementById('feedback');
+  if (!f) return;
+  if (c.type !== 'shift') { f.textContent = `Look at the words around ${ch}. What letter would make them real words?`; return; }
+  if (c.keyHidden) f.textContent = `Tip: turn the wheel until the first word makes sense. ${c.keyHint}`;
+  else if (state.wheel !== c.shift) f.textContent = `Tip: is the wheel on ${c.shift}? Turn it to the key number first.`;
+  else f.textContent = `Tip: find ${ch} on the inside ring. Read the letter right outside it!`;
+}
+
+function moveSelection(dir) {
+  const order = [...new Set(codeLettersInOrder())].filter(x => !state.locked.has(x));
+  if (!order.length) return;
+  const i = order.indexOf(state.selected);
+  state.selected = order[(i + dir + order.length) % order.length];
+  renderNote();
+}
+
+// A real keyboard (Mac, iPad keyboard) works too: letters fill, Backspace erases, arrows move.
+document.addEventListener('keydown', (e) => {
+  if (!state.note || state.done || !document.querySelector('.note-screen') || document.querySelector('.overlay')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toUpperCase();
+  if (k.length === 1 && A.includes(k)) { e.preventDefault(); fill(k); }
+  else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); fill(null); }
+  else if (e.key === 'ArrowRight' || e.key === 'Tab') { e.preventDefault(); moveSelection(e.shiftKey ? -1 : 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); moveSelection(-1); }
+});
 
 function persistFills() {
   state.progress.fills[state.note.id] = state.fills;
@@ -353,7 +455,7 @@ function nextNoteAfter(note) {
 function nextButton() {
   const nxt = nextNoteAfter(state.note);
   return nxt ? el('button', { class: 'btn-primary', onclick: () => openNote(nxt.note, { level: nxt.level }) }, 'Next note \u2192')
-             : el('button', { class: 'btn-primary', onclick: renderHome }, 'Back to the trail');
+             : el('button', { class: 'btn-primary', onclick: renderHome }, 'Back home');
 }
 
 function showCelebration(note) {
@@ -366,7 +468,7 @@ function showCelebration(note) {
       el('div', { class: 'celebrate-row' }, [
         (() => { const nxt = nextNoteAfter(note);
           return nxt ? el('button', { class: 'btn-primary', onclick: () => { overlay.remove(); openNote(nxt.note, { level: nxt.level }); } }, 'Next note \u2192')
-                     : el('button', { class: 'btn-primary', onclick: () => { overlay.remove(); renderHome(); } }, 'Back to the trail'); })(),
+                     : el('button', { class: 'btn-primary', onclick: () => { overlay.remove(); renderHome(); } }, 'Back home'); })(),
         el('button', { class: 'btn-ghost', onclick: () => overlay.remove() }, 'Stay here')
       ])
     ])
@@ -394,16 +496,13 @@ function wheelBlock() {
   const s = state.wheel;
   const R1 = 124, R2 = 86, cx = 150, cy = 150, step = 360 / 26;
   const sel = state.selected;
-  const selIdx = sel ? A.indexOf(sel) : -1;
-  const plainUnder = sel ? A[(selIdx - s + 26) % 26] : null;
   const outer = [...A].map((L, i) => {
     const a = (i * step - 90) * Math.PI / 180;
-    const hit = plainUnder === L;
-    return `<g class="w-outer${hit ? ' is-hit' : ''}"><circle cx="${cx + R1 * Math.cos(a)}" cy="${cy + R1 * Math.sin(a)}" r="13"/><text x="${cx + R1 * Math.cos(a)}" y="${cy + R1 * Math.sin(a) + 5}">${L}</text></g>`;
+    return `<g class="w-outer"><circle cx="${cx + R1 * Math.cos(a)}" cy="${cy + R1 * Math.sin(a)}" r="13"/><text x="${cx + R1 * Math.cos(a)}" y="${cy + R1 * Math.sin(a) + 5}">${L}</text></g>`;
   }).join('');
   const inner = [...A].map((L, j) => {
     const a = (j * step - 90) * Math.PI / 180;
-    const hit = sel === L;
+    const hit = sel === L && instant(); // Hana: her code letter glows on the inside ring; the answer never does
     return `<g class="w-inner${hit ? ' is-hit' : ''}"><circle cx="${cx + R2 * Math.cos(a)}" cy="${cy + R2 * Math.sin(a)}" r="11"/><text x="${cx + R2 * Math.cos(a)}" y="${cy + R2 * Math.sin(a) + 4.5}">${L}</text></g>`;
   }).join('');
   const svg = `<svg viewBox="0 0 300 300" class="wheel" role="img" aria-label="Decoder wheel set to ${s}">
@@ -412,15 +511,11 @@ function wheelBlock() {
     <g class="w-spin" style="transform: rotate(${-s * step}deg)">${inner}</g>
     <circle cx="150" cy="150" r="58" class="w-hub"/>
     <text x="150" y="146" class="w-hub-num">${s}</text><text x="150" y="166" class="w-hub-label">steps</text>
-    ${sel ? `<path d="M150 150 L${150 + 140 * Math.cos(((selIdx - s) * step - 90) * Math.PI / 180)} ${150 + 140 * Math.sin(((selIdx - s) * step - 90) * Math.PI / 180)}" class="w-pointer"/>` : ''}
   </svg>`;
   const turn = (d) => { state.wheel = (state.wheel + d + 26) % 26; renderNote(); };
-  const readout = sel
-    ? el('div', { class: 'readout' }, [
-        el('span', {}, [`Code `, el('b', { class: 'rc' }, sel), ` \u2192 real `, el('b', { class: 'rp' }, plainUnder)]),
-        state.done ? null : el('button', { class: 'btn-small', onclick: () => fill(plainUnder) }, `Use ${plainUnder}`)
-      ])
-    : el('div', { class: 'readout is-idle' }, 'Tap a code letter in the note to see it on the wheel.');
+  // The wheel is a tool, not an answer machine (v1.1): it shows no answers.
+  const readout = el('div', { class: 'readout is-idle' }, state.done ? 'Cracked!' :
+    sel ? `Find ${sel} on the inside ring. Which letter is right outside it?` : 'Tap a box in the note to start.');
   return el('div', { class: 'tool' }, [
     el('p', { class: 'tool-title' }, 'Decoder wheel'),
     el('p', { class: 'tool-help' }, 'Inside ring = code letters. Outside ring = real letters.'),
