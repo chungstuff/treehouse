@@ -1,4 +1,4 @@
-import { ICONS } from './icons.js';
+import { ICONS } from '../shared/icons.js';
 import { createCompletionsStore } from './completions-store.js';
 
 // ---------- Helpers ----------
@@ -74,6 +74,7 @@ function renderKidPicker() {
 
   const wrap = el('div', { class: 'kid-picker' }, [
     el('div', { class: 'kid-picker-glow' }),
+    (() => { const h = homeButton(); h.classList.add('kid-picker-home'); return h; })(),
     el('h1', {}, "Who's playing?"),
     el('p', { class: 'kid-picker-sub' }, "Tap your picture to start today's puzzle!"),
     el('div', { class: 'kid-picker-row' }, [
@@ -119,6 +120,12 @@ async function startApp() {
 
 // ---------- Shell chrome (header, kid switch, date picker, status pill) ----------
 
+// Home button back to the Treehouse hub (added 2026-12-20 when the hub moved to the site root).
+const HOME_ICON = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 9.5 V19 a1 1 0 0 0 1 1 H10 V15 h4 v5 h2.5 a1 1 0 0 0 1-1 V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+function homeButton() {
+  return el('a', { class: 'calendar-btn home-btn', href: '../', 'aria-label': 'Back to the Treehouse', html: HOME_ICON });
+}
+
 const CALENDAR_ICON = '<svg viewBox="0 0 24 24" width="19" height="19"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const CHEVRON_ICON = '<svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -141,6 +148,7 @@ function renderShell() {
   ]);
 
   const header = el('div', { class: 'app-header' }, [
+    homeButton(),
     el('button', { class: 'avatar-switch', id: 'kidSwitch', 'aria-label': `Playing as ${kidName} -- tap to switch` }, [
       el('span', { class: 'avatar-switch-badge', html: iconSvg(kidIcon, 24) }),
       el('span', { class: 'avatar-switch-name' }, kidName),

@@ -1,0 +1,99 @@
+/* Treehouse hub (2026-12-20). Colors come from shared/theme.css; the scene's
+   day/night palette lives here. Tactile buttons match the games' style. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: 'Mukta', sans-serif; color: var(--ink);
+  background: #FDF3F7; overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.hub { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+
+/* ---- the scene ---- */
+.hub::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 90px; background: #9ED8F0; }
+.scene { position: absolute; top: calc(70px + env(safe-area-inset-top, 0px)); left: 0; right: 0; height: 52vh; min-height: 300px; overflow: hidden; }
+.scene svg { width: 100%; height: 100%; display: block; }
+.scene .night { display: none; }
+.scene .hill-far { fill: #9FD39A; }
+.scene .hill-near { fill: #7CC67A; }
+.scene .leaves-back circle { fill: #4FAE68; }
+.scene .leaves-front circle { fill: #5FC37A; }
+.scene .fruit circle { fill: #FF8FB1; }
+.scene .window-glow { fill: none; }
+.scene .lights circle { animation: twinkle 2.4s ease-in-out infinite; }
+.scene .lights circle:nth-child(2n) { animation-delay: 1.2s; }
+.scene .zzz { animation: float 3s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes float { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(-4px); opacity: 0.5; } }
+
+.hub-title { position: relative; z-index: 2; text-align: center; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 0; }
+.hub-title h1 {
+  margin: 0; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 2.3rem; letter-spacing: 0.01em;
+  color: #2E5E3A; text-shadow: 0 2px 0 rgba(255,255,255,0.8);
+}
+.hub-title p { margin: 0; font-family: 'Quicksand', sans-serif; font-weight: 700; color: #3E6E7E; font-size: 1rem; }
+
+/* ---- the carousel ---- */
+.carousel { position: relative; z-index: 2; margin-top: auto; padding-top: calc(44vh + 10px); }
+.cards {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 8px calc((100vw - min(78vw, 330px)) / 2) 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.cards::-webkit-scrollbar { display: none; }
+.game-card {
+  position: relative; flex: 0 0 min(78vw, 330px); scroll-snap-align: center; text-decoration: none; color: inherit;
+  background: #fff; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 8px 0 rgba(46, 94, 58, 0.18), 0 14px 30px rgba(30, 40, 60, 0.18);
+  transform: scale(0.94); opacity: 0.85; transition: transform 0.25s ease, opacity 0.25s ease;
+  touch-action: manipulation; -webkit-touch-callout: none;
+}
+.game-card.is-current { transform: scale(1); opacity: 1; }
+.game-card:active { transform: scale(0.97) translateY(3px); }
+.card-cover { aspect-ratio: 16 / 9; }
+.card-cover svg { width: 100%; height: 100%; display: block; }
+.card-badge {
+  position: absolute; top: 12px; right: 12px; background: #E5604F; color: #fff; border-radius: 999px;
+  padding: 4px 11px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.8rem;
+  box-shadow: 0 3px 0 #B8463A; animation: bob 2.2s ease-in-out infinite;
+}
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(4deg); } 50% { transform: translateY(-3px) rotate(-3deg); } }
+.card-body { padding: 14px 18px 18px; }
+.card-body h2 { margin: 0; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1.35rem; color: #33363B; }
+.card-body p { margin: 2px 0 12px; color: #6B6E76; font-size: 0.95rem; line-height: 1.35; }
+.card-play {
+  display: inline-block; background: #3F9A58; color: #fff; border-radius: 16px; padding: 10px 20px;
+  font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1rem; box-shadow: 0 4px 0 #2C7340;
+}
+.card-play.is-soon { background: #D9D5E6; color: #6E6987; box-shadow: 0 4px 0 #BDB7CF; }
+.game-card.is-soon { cursor: default; }
+
+.nav-arrow {
+  display: none; position: absolute; top: calc(44vh + 130px); z-index: 3; width: 44px; height: 44px; border-radius: 50%;
+  border: none; background: #fff; color: #3F9A58; font-size: 2rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 4px 0 rgba(46,94,58,0.2);
+}
+.nav-arrow.prev { left: 12px; } .nav-arrow.next { right: 12px; }
+@media (hover: hover) and (min-width: 700px) { .nav-arrow { display: block; } }
+
+.dots { position: relative; z-index: 2; display: flex; justify-content: center; gap: 8px; padding: 4px 0 calc(20px + env(safe-area-inset-bottom, 0px)); }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: none; padding: 0; background: rgba(46, 94, 58, 0.25); cursor: pointer; }
+.dot.is-on { background: #3F9A58; width: 24px; border-radius: 5px; }
+
+/* ---- dark mode: a starry night at the treehouse ---- */
+@media (prefers-color-scheme: dark) {
+  body { background: #2A2347; }
+  .hub::before { background: #151A33; }
+  .scene .day { display: none; } .scene .night { display: inline; }
+  .scene .hill-far { fill: #2F4A47; } .scene .hill-near { fill: #36574C; }
+  .scene .leaves-back circle { fill: #2E6B4A; } .scene .leaves-front circle { fill: #3A7D55; }
+  .scene .fruit circle { fill: #C96A8A; } .scene .window-glow { fill: url(#glow); }
+  .hub-title h1 { color: #FFF3C9; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+  .hub-title p { color: #D8CFF2; }
+  .game-card { background: #262932; box-shadow: 0 8px 0 rgba(0,0,0,0.35), 0 14px 30px rgba(0,0,0,0.35); }
+  .card-body h2 { color: #EDEDF2; } .card-body p { color: #ABABBA; }
+  .dot { background: rgba(255,255,255,0.25); } .dot.is-on { background: #7FD1A8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene .lights circle, .scene .zzz, .card-badge { animation: none; }
+  .game-card { transition: none; }
+}

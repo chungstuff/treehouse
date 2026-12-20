@@ -1,78 +1,4 @@
-:root {
-  /* Neutral default (kid picker screen, before a kid is chosen) */
-  --bg: #F5F5F7;
-  --bg-card: #FFFFFF;
-  --ink: #33363B;
-  --ink-soft: #7B7E85;
-  --primary: #C8C8D6;
-  --primary-deep: #6E6E82;
-  --accent: #E8923C;
-  --line: #E2E2E8;
-  --good: #3F9A58;
-  --bad: #D15B5B;
-  --shadow: rgba(30, 30, 40, 0.1);
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* If you change any value in this block or the Perry block below, update
-   "Buttons & interaction" / "App identity" in ../design-content-standards.md
-   in this same commit if the change affects what's described there. The
-   color values themselves are NOT mirrored in that doc anymore (it points
-   back here instead) -- a hand-copied color table there went stale for
-   months before anyone caught it. Don't reintroduce that duplication. */
-
-/* Hana -- soft & pastel */
-:root[data-kid="hana"] {
-  --bg: #FBF4F8;
-  --bg-card: #FFFFFF;
-  --ink: #4A3B50;
-  --ink-soft: #8B7690;
-  --primary: #F3C9DD;
-  --primary-deep: #B8508A;
-  --accent: #FFD98A;
-  --line: #F3DCE8;
-  --good: #5FAE8C;
-  --bad: #D97A7A;
-  --shadow: rgba(160, 90, 130, 0.12);
-}
-
-/* Perry -- cool & fresh */
-:root[data-kid="perry"] {
-  --bg: #F2F8FB;
-  --bg-card: #FFFFFF;
-  --ink: #233240;
-  --ink-soft: #5E7889;
-  --primary: #AEDCF0;
-  --primary-deep: #2E6E8E;
-  --accent: #B49CE0;
-  --line: #CDE8F2;
-  --good: #4FA886;
-  --bad: #D97E7E;
-  --shadow: rgba(60, 120, 150, 0.12);
-}
-
-/* Dark mode: one clean neutral theme shared by both kids -- pastel hues
-   don't have a good "dark" version, tinting the whole background muddies it.
-   The pink/blue identity still comes through via --primary / --primary-deep / --accent below. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1B1D22; --bg-card: #262932; --ink: #EDEDF2; --ink-soft: #ABABBA; --line: #363945; --shadow: rgba(0,0,0,0.35);
-  }
-  /* The grid cells need their own, brighter surface + border in dark mode:
-     --bg-card (#262932) sits only ~1.16:1 against --bg (#1B1D22) -- nearly
-     invisible -- so cells vanished into the page and into each other. These
-     two tokens are scoped to td.cell only; --bg-card itself is untouched. */
-  :root:not([data-theme="light"]) {
-    --cell-bg-dark: #444B5E;
-    --cell-line-dark: #7881A0;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #1B1D22; --bg-card: #262932; --ink: #EDEDF2; --ink-soft: #ABABBA; --line: #363945; --shadow: rgba(0,0,0,0.35);
-  --cell-bg-dark: #444B5E; --cell-line-dark: #7881A0;
-}
+/* Per-kid color tokens and dark mode live in ../shared/theme.css (linked first in index.html). */
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
@@ -591,3 +517,7 @@ button:active { transform: translateY(3px); }
 .confirm-card p { font-family: 'Mukta', sans-serif; font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); margin: 0 0 20px; }
 .confirm-actions { display: flex; gap: 10px; }
 .confirm-actions button { flex: 1 1 auto; font-size: 0.9rem; padding: 12px 14px; }
+
+/* Home button back to the Treehouse hub (2026-12-20): same round look as the calendar button. */
+a.home-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink-soft); flex: 0 0 auto; }
+.kid-picker-home { position: absolute; top: 14px; left: 14px; z-index: 2; }

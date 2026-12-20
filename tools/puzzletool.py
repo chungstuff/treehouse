@@ -22,10 +22,11 @@ clueLogic entries (one per clue, same order; grids are indexes):
 """
 import itertools, json, os, random, re, sys
 
-APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The logic game lives in logic/ since the Treehouse hub moved to the site root (2026-12-20).
+APP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "logic")
 
 def icon_keys():
-    src = open(os.path.join(APP, "icons.js")).read()
+    src = open(os.path.join(os.path.dirname(APP), "shared", "icons.js")).read()
     return set(re.findall(r"^\s*'?([a-zA-Z][\w-]*)'?\s*:", src, re.M))
 
 def last_puzzle(kid):

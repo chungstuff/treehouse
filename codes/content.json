@@ -1,0 +1,542 @@
+{
+ "_about": "Secret Paws content (2026-12-20). Plain text + cipher settings only -- the app computes the coded text. Check with: python3 tools/codetool.py",
+ "hana": {
+  "levels": [
+   {
+    "id": "h1",
+    "title": "Next-Door Letters",
+    "teach": "Every letter in this note moved just ONE step down the alphabet. The wheel is already set to 1 — tap a code letter to see its real letter!",
+    "notes": [
+     {
+      "id": "h1a",
+      "from": "panda",
+      "plain": "HI HANA",
+      "cipher": {
+       "type": "shift",
+       "shift": 1,
+       "wheelStart": 1
+      },
+      "after": "Hi Hana! You read my very first secret note!"
+     },
+     {
+      "id": "h1b",
+      "from": "white-fluffers",
+      "plain": "I LOVE SNOW",
+      "cipher": {
+       "type": "shift",
+       "shift": 1,
+       "wheelStart": 1
+      },
+      "after": "Brrr! And I love YOU, friend!"
+     }
+    ]
+   },
+   {
+    "id": "h2",
+    "title": "Two Steps",
+    "teach": "These letters moved TWO steps. Turn the wheel to 2 before you start!",
+    "notes": [
+     {
+      "id": "h2a",
+      "from": "sweet-potato",
+      "plain": "MEOW MEOW",
+      "cipher": {
+       "type": "shift",
+       "shift": 2
+      },
+      "after": "That's cat for HELLO!"
+     },
+     {
+      "id": "h2b",
+      "from": "red-panda",
+      "plain": "LET'S PLAY",
+      "cipher": {
+       "type": "shift",
+       "shift": 2
+      },
+      "after": "Tag! You're it!"
+     }
+    ]
+   },
+   {
+    "id": "h3",
+    "title": "Three Steps",
+    "teach": "Three steps this time. Turn the wheel to the key number on the note.",
+    "notes": [
+     {
+      "id": "h3a",
+      "from": "fox",
+      "plain": "YOU ARE SMART",
+      "cipher": {
+       "type": "shift",
+       "shift": 3
+      },
+      "after": "See? I told you!"
+     },
+     {
+      "id": "h3b",
+      "from": "koala",
+      "plain": "HUGS FOR YOU",
+      "cipher": {
+       "type": "shift",
+       "shift": 3
+      },
+      "after": "Squeeeeeze!"
+     }
+    ]
+   },
+   {
+    "id": "h4",
+    "title": "Big Jumps",
+    "teach": "Bigger jumps! Turn the wheel all the way to the key number.",
+    "notes": [
+     {
+      "id": "h4a",
+      "from": "panda",
+      "plain": "BAMBOO IS YUMMY",
+      "cipher": {
+       "type": "shift",
+       "shift": 4
+      },
+      "after": "Crunch, crunch, crunch!"
+     },
+     {
+      "id": "h4b",
+      "from": "otter",
+      "plain": "LET'S SWIM",
+      "cipher": {
+       "type": "shift",
+       "shift": 5
+      },
+      "after": "Splish splash!"
+     }
+    ]
+   },
+   {
+    "id": "h5",
+    "title": "Mystery Key",
+    "teach": "Uh-oh, the key number is a secret! Turn the wheel until the first word makes sense.",
+    "notes": [
+     {
+      "id": "h5a",
+      "from": "white-fluffers",
+      "plain": "HI PAL",
+      "cipher": {
+       "type": "shift",
+       "shift": 2,
+       "keyHidden": true,
+       "keyHint": "The note starts with HI."
+      },
+      "after": "You found the secret key all by yourself!"
+     },
+     {
+      "id": "h5b",
+      "from": "sweet-potato",
+      "plain": "HANA IS FUN",
+      "cipher": {
+       "type": "shift",
+       "shift": 3,
+       "keyHidden": true,
+       "keyHint": "The note starts with your name!"
+      },
+      "after": "Purrrfect detective work!"
+     }
+    ]
+   },
+   {
+    "id": "h6",
+    "title": "Super Spy",
+    "teach": "Longer notes for a super spy. You can do it!",
+    "notes": [
+     {
+      "id": "h6a",
+      "from": "red-panda",
+      "plain": "WHAT A GREAT SPY",
+      "cipher": {
+       "type": "shift",
+       "shift": 6
+      },
+      "after": "Shhh! Don't tell anyone!"
+     },
+     {
+      "id": "h6b",
+      "from": "panda",
+      "plain": "YOU ARE A SUPER SPY",
+      "cipher": {
+       "type": "shift",
+       "shift": 7
+      },
+      "after": "Super Spy badge earned! ⭐"
+     }
+    ]
+   }
+  ],
+  "deliveries": {
+   "2026-12-20": {
+    "id": "hd-1220",
+    "from": "panda",
+    "plain": "WELCOME TO SECRET PAWS",
+    "cipher": {
+     "type": "shift",
+     "shift": 2
+    },
+    "after": "I'll send you a new secret note every Sunday and Wednesday!"
+   },
+   "2026-12-23": {
+    "id": "hd-1223",
+    "from": "white-fluffers",
+    "plain": "LET'S BUILD A SNOWMAN",
+    "cipher": {
+     "type": "shift",
+     "shift": 3
+    },
+    "after": "I'll bring the carrot nose!"
+   },
+   "2026-12-27": {
+    "id": "hd-1227",
+    "from": "sweet-potato",
+    "plain": "I ATE ONE COOKIE",
+    "cipher": {
+     "type": "shift",
+     "shift": 1
+    },
+    "after": "Okay... maybe two."
+   },
+   "2026-12-30": {
+    "id": "hd-1230",
+    "from": "fox",
+    "plain": "NEW YEAR IS COMING",
+    "cipher": {
+     "type": "shift",
+     "shift": 4
+    },
+    "after": "Let's stay up late! (Just a little.)"
+   },
+   "2027-01-03": {
+    "id": "hd-0103",
+    "from": "red-panda",
+    "plain": "YOU ARE MY BEST FRIEND",
+    "cipher": {
+     "type": "shift",
+     "shift": 2
+    },
+    "after": "Forever and ever!"
+   },
+   "2027-01-06": {
+    "id": "hd-0106",
+    "from": "koala",
+    "plain": "HUG TIME",
+    "cipher": {
+     "type": "shift",
+     "shift": 5
+    },
+    "after": "Big squeeze coming your way!"
+   }
+  }
+ },
+ "perry": {
+  "levels": [
+   {
+    "id": "p1",
+    "title": "Caesar's Code",
+    "teach": "Julius Caesar hid his messages by moving every letter 3 steps. Set the wheel to 3 and crack it!",
+    "notes": [
+     {
+      "id": "p1a",
+      "from": "whiskers",
+      "plain": "I HID A FISH UNDER THE COUCH",
+      "cipher": {
+       "type": "shift",
+       "shift": 3
+      },
+      "after": "Don't tell Mushroom. It's for later."
+     },
+     {
+      "id": "p1b",
+      "from": "luna",
+      "plain": "SECRET AGENTS LOVE SNACKS",
+      "cipher": {
+       "type": "shift",
+       "shift": 3
+      },
+      "after": "Agent Luna, reporting for snack duty."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "title": "Riddle Keys",
+    "teach": "The key is hidden in a riddle. Solve the riddle, set the wheel, crack the note!",
+    "notes": [
+     {
+      "id": "p2a",
+      "from": "bella",
+      "plain": "MEET ME BY THE BIG TREE",
+      "cipher": {
+       "type": "shift",
+       "shift": 4,
+       "keyHidden": true,
+       "keyHint": "The key is how many legs a cat has."
+      },
+      "after": "I'll bring the paint!"
+     },
+     {
+      "id": "p2b",
+      "from": "mushroom",
+      "plain": "MY WHISKERS ARE TINGLING",
+      "cipher": {
+       "type": "shift",
+       "shift": 7,
+       "keyHidden": true,
+       "keyHint": "The key is how many days are in a week."
+      },
+      "after": "Something sneaky is going on..."
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "title": "Crack the Key",
+    "teach": "No key, no riddle! But you know how the note starts or ends. Turn the wheel until that part makes sense.",
+    "notes": [
+     {
+      "id": "p3a",
+      "from": "mushroom",
+      "plain": "MEOW I FOUND A SECRET DOOR",
+      "cipher": {
+       "type": "shift",
+       "shift": 10,
+       "keyHidden": true,
+       "keyHint": "Every note from Mushroom starts with MEOW."
+      },
+      "after": "It leads to... the snack cupboard."
+     },
+     {
+      "id": "p3b",
+      "from": "sweet-potato",
+      "plain": "BRING SNACKS TO THE ATTIC SWEET POTATO",
+      "cipher": {
+       "type": "shift",
+       "shift": 15,
+       "keyHidden": true,
+       "keyHint": "I always sign my notes SWEET POTATO."
+      },
+      "after": "Nerds count as snacks, right?"
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "title": "Swap Code",
+    "teach": "A NEW kind of code! Every letter swaps for a different letter — no wheel this time. Half the key is on the key card. Fill those in, then guess the rest from the words.",
+    "notes": [
+     {
+      "id": "p4a",
+      "from": "luna",
+      "plain": "WHAT DO YOU CALL A SLEEPY CAT? A CATNAPPER!",
+      "cipher": {
+       "type": "sub",
+       "key": "HGTYARWQEXUVLBCOJFKZMSINDP",
+       "given": [
+        "A",
+        "D",
+        "H",
+        "N",
+        "P",
+        "S",
+        "U",
+        "Y"
+       ]
+      },
+      "after": "Zzzz... that's me!"
+     },
+     {
+      "id": "p4b",
+      "from": "whiskers",
+      "plain": "DANCE PARTY IN THE GARDEN AT NOON",
+      "cipher": {
+       "type": "sub",
+       "key": "UYIAPTMWFRJQKCDBLZVOEHNGSX",
+       "given": [
+        "A",
+        "D",
+        "G",
+        "I",
+        "O",
+        "R",
+        "Y"
+       ]
+      },
+      "after": "Bring your best moves!"
+     }
+    ]
+   },
+   {
+    "id": "p5",
+    "title": "Letter Detective",
+    "teach": "Only a few letters are on the key card now. Detective tip: E is the most common letter in English, and one-letter words are usually A or I.",
+    "notes": [
+     {
+      "id": "p5a",
+      "from": "bella",
+      "plain": "THE STAR IS SAFE ON THE TREE THIS TIME",
+      "cipher": {
+       "type": "sub",
+       "key": "IGDEBCYSMAOVNPRFWQTKXHLZJU",
+       "given": [
+        "S",
+        "A",
+        "R"
+       ]
+      },
+      "after": "Sweet Potato promised to just LOOK at it."
+     },
+     {
+      "id": "p5b",
+      "from": "mushroom",
+      "plain": "SWEET POTATO ATE ALL THE NERDS AGAIN",
+      "cipher": {
+       "type": "sub",
+       "key": "YOZKGUELMIQCDBHSRFAXNJVWTP",
+       "given": [
+        "N",
+        "D",
+        "S",
+        "W"
+       ]
+      },
+      "after": "Case closed. Again."
+     }
+    ]
+   },
+   {
+    "id": "p6",
+    "title": "Master Codebreaker",
+    "teach": "The final test! Just one clue word. Find where it fits, and the rest of the code will start to crack open.",
+    "notes": [
+     {
+      "id": "p6a",
+      "from": "whiskers",
+      "plain": "EVERY CAT IN THE TREEHOUSE THINKS YOU ARE AMAZING",
+      "cipher": {
+       "type": "sub",
+       "key": "LQYPCESDFGZKNAJTXBOWHUVMIR",
+       "given": [
+        "A"
+       ]
+      },
+      "after": "It's true. We voted.",
+      "crib": "CAT"
+     },
+     {
+      "id": "p6b",
+      "from": "luna",
+      "plain": "YOU ARE OFFICIALLY A MASTER CODEBREAKER",
+      "cipher": {
+       "type": "sub",
+       "key": "QZPXTVRYWFBMLIUKDEOAHJSCGN",
+       "given": [
+        "E"
+       ]
+      },
+      "after": "Master Codebreaker badge earned! ⭐",
+      "crib": "YOU"
+     }
+    ]
+   }
+  ],
+  "deliveries": {
+   "2026-12-20": {
+    "id": "pd-1220",
+    "from": "mushroom",
+    "plain": "WELCOME TO SECRET PAWS DETECTIVE PERRY",
+    "cipher": {
+     "type": "shift",
+     "shift": 5
+    },
+    "after": "New secret notes arrive every Sunday and Wednesday. Watch your mailbox!"
+   },
+   "2026-12-23": {
+    "id": "pd-1223",
+    "from": "bella",
+    "plain": "WHY DID THE CAT SIT ON THE COMPUTER? TO KEEP AN EYE ON THE MOUSE!",
+    "cipher": {
+     "type": "sub",
+     "key": "ZTDLFMRCYPAJOSHINVKWXGBUQE",
+     "given": [
+      "A",
+      "D",
+      "H",
+      "K",
+      "N",
+      "P",
+      "S",
+      "U",
+      "Y"
+     ]
+    },
+    "after": "Ha! Get it? The MOUSE!"
+   },
+   "2026-12-27": {
+    "id": "pd-1227",
+    "from": "sweet-potato",
+    "plain": "I PROMISE NO MORE NERDS SWEET POTATO",
+    "cipher": {
+     "type": "shift",
+     "shift": 11,
+     "keyHidden": true,
+     "keyHint": "I always sign my notes SWEET POTATO."
+    },
+    "after": "(I'm not making any promises about cookies.)"
+   },
+   "2026-12-30": {
+    "id": "pd-1230",
+    "from": "luna",
+    "plain": "WHAT IS A CAT'S FAVORITE COLOR? PURR-PLE!",
+    "cipher": {
+     "type": "sub",
+     "key": "PWLHUAZCSXMJGEBKFQNITYDOVR",
+     "given": [
+      "A",
+      "E",
+      "H",
+      "L",
+      "P",
+      "S",
+      "U",
+      "W"
+     ]
+    },
+    "after": "Purrrr-fect joke, right?"
+   },
+   "2027-01-03": {
+    "id": "pd-0103",
+    "from": "whiskers",
+    "plain": "NEW YEAR NEW CODES",
+    "cipher": {
+     "type": "shift",
+     "shift": 7,
+     "keyHidden": true,
+     "keyHint": "The key is how many colors are in a rainbow."
+    },
+    "after": "Happy New Year, Detective!"
+   },
+   "2027-01-06": {
+    "id": "pd-0106",
+    "from": "mushroom",
+    "plain": "YOU CRACKED EVERY CODE. NOW WRITE YOUR OWN!",
+    "cipher": {
+     "type": "sub",
+     "key": "LASMROUJHYXWFCZBTKGVDINPQE",
+     "given": [
+      "E",
+      "O",
+      "C"
+     ]
+    },
+    "after": "Maybe someday you can send US a secret note...",
+    "crib": "CODE"
+   }
+  }
+ }
+}

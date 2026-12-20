@@ -10,7 +10,7 @@
 //   set(docId, data) -> void
 //   delete(docId) -> void
 
-import { firebaseConfig, isPlaceholder } from './firebase-config.js';
+import { firebaseConfig, isPlaceholder } from '../shared/firebase-config.js';
 
 class LocalCompletionsStore {
   _key(docId) { return `completion:${docId}`; }
