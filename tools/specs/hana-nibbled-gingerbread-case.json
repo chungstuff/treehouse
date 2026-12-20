@@ -1,0 +1,71 @@
+{
+ "id": "hana-nibbled-gingerbread-case",
+ "kid": "hana",
+ "profile": "easy",
+ "theme": "Nibbled Gingerbread",
+ "title": "🍪 The Case of the Nibbled Gingerbread House",
+ "intro": "x",
+ "characters": [
+  {
+   "id": "panda",
+   "label": "Panda",
+   "icon": "panda"
+  },
+  {
+   "id": "white-fluffers",
+   "label": "White Fluffers",
+   "icon": "polar-bear"
+  },
+  {
+   "id": "fox",
+   "label": "Fox",
+   "icon": "fox"
+  },
+  {
+   "id": "red-panda",
+   "label": "Red Panda",
+   "icon": "red-panda"
+  },
+  {
+   "id": "sweet-potato",
+   "label": "Sweet Potato",
+   "icon": "cat-sweet-potato"
+  }
+ ],
+ "grids": [
+  {
+   "colCategory": "room",
+   "noun": "room",
+   "cols": [
+    {
+     "id": "kitchen",
+     "label": "Kitchen",
+     "icon": "kitchen"
+    },
+    {
+     "id": "living-room",
+     "label": "Living Room",
+     "icon": "living-room"
+    },
+    {
+     "id": "bedroom",
+     "label": "Bedroom",
+     "icon": "bedroom"
+    },
+    {
+     "id": "attic",
+     "label": "Attic",
+     "icon": "attic"
+    },
+    {
+     "id": "garden",
+     "label": "Garden",
+     "icon": "garden"
+    }
+   ],
+   "item": "the {x}",
+   "pos": "was in {i}",
+   "neg": "was not in {i}"
+  }
+ ]
+}

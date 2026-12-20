@@ -542,6 +542,26 @@ async function loadPuzzleForDate(date) {
 
 // ---------- Puzzle rendering ----------
 
+// A clue is either a plain sentence, or a witness statement
+// {"text": "...", "speaker": "<character id>"} shown with that suspect's face
+// (added 2026-12-19 for mystery cases; plain strings still work everywhere).
+const MAGNIFIER_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14.5 14.5 L20 20" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
+
+function clueText(clue) {
+  return typeof clue === 'string' ? clue : clue.text;
+}
+
+function renderClue(puzzle, clue, i) {
+  const speaker = typeof clue === 'string' ? null : puzzle.characters.find(c => c.id === clue.speaker);
+  return el('div', { class: 'clue' + (speaker ? ' clue-statement' : '') }, [
+    el('div', { class: 'badge' }, String(i + 1)),
+    speaker ? el('span', { class: 'clue-speaker', html: iconSvg(speaker.icon, 30) }) : null,
+    el('p', {}, speaker
+      ? [el('strong', {}, `${speaker.label}: `), `\u201C${clue.text}\u201D`]
+      : [clueText(clue)])
+  ].filter(Boolean));
+}
+
 function renderPuzzle() {
   const host = document.getElementById('puzzleHost');
   host.innerHTML = '';
@@ -570,12 +590,15 @@ function renderPuzzle() {
       ])
     ]),
     state.completed ? el('div', { class: 'solved-banner' }, '✅ Already solved — tap Reset to play again.') : null,
-    el('div', { class: 'clue-list' }, puzzle.clues.map((clue, i) =>
-      el('div', { class: 'clue' }, [
-        el('div', { class: 'badge' }, String(i + 1)),
-        el('p', {}, clue)
-      ])
-    ))
+    el('div', { class: 'clue-list' }, [
+      ...puzzle.clues.map((clue, i) => renderClue(puzzle, clue, i)),
+      // Mystery cases (2026-12-19): the evidence that points from the solved
+      // grid to the culprit, shown from the start so the kid knows what to look for.
+      puzzle.mystery ? el('div', { class: 'clue clue-evidence' }, [
+        el('div', { class: 'badge evidence-badge', html: MAGNIFIER_ICON }),
+        el('p', {}, [el('strong', {}, 'Evidence: '), puzzle.mystery.evidence])
+      ]) : null
+    ].filter(Boolean))
   ]));
 
   puzzle.grids.forEach((grid, gridIdx) => {
@@ -590,7 +613,7 @@ function renderPuzzle() {
 
   host.appendChild(el('div', { class: 'controls' }, [
     el('button', { class: 'btn-ghost', id: 'hintBtn' }, '💡 Give me a hint'),
-    el('button', { class: 'btn-primary', id: 'checkBtn' }, 'Check my answer'),
+    el('button', { class: 'btn-primary', id: 'checkBtn' }, puzzle.mystery ? '\u{1F50E} Name the culprit' : 'Check my answer'),
     el('button', { class: 'btn-reset', id: 'resetBtn' }, 'Reset')
   ]));
 
@@ -712,8 +735,17 @@ async function onCheck() {
   const feedback = document.getElementById('feedback');
 
   if (total < totalNeeded) {
-    feedback.textContent = `You've matched ${correct} so far — keep going!`;
+    feedback.textContent = puzzle.mystery
+      ? `Finish the grid first, Detective — then name the culprit! (${correct} matched so far)`
+      : `You've matched ${correct} so far — keep going!`;
     feedback.className = 'feedback neutral';
+  } else if (correct === totalNeeded && wrong === 0 && puzzle.mystery && !state.completed) {
+    // Mystery case: the grid is right, so now the kid makes the accusation.
+    // Naming the right suspect only counts with a correct grid, so it can't be guessed.
+    feedback.textContent = '';
+    feedback.className = 'feedback neutral';
+    await flushSave();
+    showAccuse();
   } else if (correct === totalNeeded && wrong === 0) {
     feedback.innerHTML = '🎉 You solved it!';
     feedback.className = 'feedback good';
@@ -722,7 +754,9 @@ async function onCheck() {
     await flushSave(); // carries marks + completed + completedAt + attempts together
     showCelebration();
   } else {
-    feedback.innerHTML = `Not quite yet — ${correct} of ${totalNeeded} are right. Keep trying!`;
+    feedback.innerHTML = puzzle.mystery
+      ? `The evidence doesn't add up yet — ${correct} of ${totalNeeded} are right. Keep investigating!`
+      : `Not quite yet — ${correct} of ${totalNeeded} are right. Keep trying!`;
     feedback.className = 'feedback bad';
     await flushSave();
   }
@@ -798,12 +832,72 @@ function launchConfetti(count = 44) {
   }
 }
 
+// ---------- Mystery accusation (added 2026-12-19) ----------
+// Shown only once the grid is fully correct. Picking the wrong suspect just
+// closes it with a gentle nudge; the right one finishes the puzzle.
+function showAccuse() {
+  const puzzle = state.puzzle;
+  const overlay = el('div', { class: 'celebrate-overlay', id: 'accuseOverlay' }, [
+    el('div', { class: 'celebrate-card accuse-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': puzzle.mystery.question }, [
+      el('div', { class: 'accuse-icon', html: MAGNIFIER_ICON.replace(/#fff/g, 'currentColor').replace('width="16" height="16"', 'width="34" height="34"') }),
+      el('h2', {}, puzzle.mystery.question),
+      el('p', {}, 'Your grid is right! Now look at the evidence and tap the culprit.'),
+      el('div', { class: 'accuse-list' }, puzzle.characters.map(ch => {
+        const b = el('button', { class: 'accuse-btn', 'aria-label': `Accuse ${ch.label}` }, [
+          el('span', { class: 'accuse-face', html: iconSvg(ch.icon, 40) }),
+          el('span', {}, ch.label)
+        ]);
+        b.addEventListener('click', () => onAccuse(ch.id, overlay));
+        return b;
+      })),
+      el('button', { class: 'btn-reset accuse-cancel' }, 'Not yet')
+    ])
+  ]);
+  overlay.querySelector('.accuse-cancel').addEventListener('click', () => overlay.remove());
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
+}
+
+async function onAccuse(suspectId, overlay) {
+  const puzzle = state.puzzle;
+  overlay.remove();
+  const feedback = document.getElementById('feedback');
+  if (suspectId !== puzzle.mystery.culprit) {
+    state.attempts++;
+    const name = puzzle.characters.find(c => c.id === suspectId).label;
+    feedback.textContent = `Hmm, it wasn't ${name}! Read the evidence again, Detective.`;
+    feedback.className = 'feedback bad';
+    await flushSave();
+    return;
+  }
+  feedback.innerHTML = '🔎 Case closed!';
+  feedback.className = 'feedback good';
+  state.completed = true;
+  state.completedAt = new Date().toISOString();
+  await flushSave();
+  showCelebration();
+  refreshStatusPill();
+}
+
+// ---------- Celebration / ending screen ----------
+// Any puzzle may carry an optional "ending": {"title", "text", "icon"?} -- a
+// short story payoff (a culprit's confession for a mystery, or any other
+// kind of ending). Without one, the plain "You solved it!" card shows.
 function showCelebration() {
   const kidName = state.kid === 'hana' ? 'Hana' : 'Perry';
   const kidIcon = state.kid === 'hana' ? 'panda' : 'cat-whiskers';
+  const ending = state.puzzle && state.puzzle.ending;
+  const endingIcon = ending && (ending.icon ||
+    (state.puzzle.mystery && (state.puzzle.characters.find(c => c.id === state.puzzle.mystery.culprit) || {}).icon));
 
   const overlay = el('div', { class: 'celebrate-overlay', id: 'celebrateOverlay' }, [
-    el('div', { class: 'celebrate-card' }, [
+    el('div', { class: 'celebrate-card' + (ending ? ' ending-card' : '') }, ending ? [
+      el('div', { class: 'celebrate-badge', html: iconSvg(endingIcon || kidIcon, 54) }),
+      el('h2', {}, ending.title),
+      el('p', { class: 'ending-text' }, ending.text),
+      el('p', { class: 'ending-cheer' }, state.puzzle.mystery ? `Great detective work, ${kidName}! 🎉` : `Great job, ${kidName}! 🎉`),
+      el('button', { class: 'btn-primary celebrate-close', id: 'celebrateClose' }, 'Awesome!')
+    ] : [
       el('div', { class: 'celebrate-badge', html: iconSvg(kidIcon, 54) }),
       el('h2', {}, 'You solved it!'),
       el('p', {}, `Great job, ${kidName}! 🎉`),

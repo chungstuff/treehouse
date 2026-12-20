@@ -1,0 +1,155 @@
+{
+  "id": "hana-nibbled-gingerbread-case",
+  "kid": "hana",
+  "theme": "Nibbled Gingerbread",
+  "title": "🍪 The Case of the Nibbled Gingerbread House",
+  "intro": "Oh no! Someone took a giant bite out of the gingerbread house before the party even started! Five friends were in the house, each in a different room. Listen to what everyone says, figure out who was where, and crack the case!",
+  "characters": [
+    {
+      "id": "panda",
+      "label": "Panda",
+      "icon": "panda"
+    },
+    {
+      "id": "white-fluffers",
+      "label": "White Fluffers",
+      "icon": "polar-bear"
+    },
+    {
+      "id": "fox",
+      "label": "Fox",
+      "icon": "fox"
+    },
+    {
+      "id": "red-panda",
+      "label": "Red Panda",
+      "icon": "red-panda"
+    },
+    {
+      "id": "sweet-potato",
+      "label": "Sweet Potato",
+      "icon": "cat-sweet-potato"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "room",
+      "cols": [
+        {
+          "id": "kitchen",
+          "label": "Kitchen",
+          "icon": "kitchen"
+        },
+        {
+          "id": "living-room",
+          "label": "Living Room",
+          "icon": "living-room"
+        },
+        {
+          "id": "bedroom",
+          "label": "Bedroom",
+          "icon": "bedroom"
+        },
+        {
+          "id": "attic",
+          "label": "Attic",
+          "icon": "attic"
+        },
+        {
+          "id": "garden",
+          "label": "Garden",
+          "icon": "garden"
+        }
+      ],
+      "solution": {
+        "panda": "living-room",
+        "white-fluffers": "kitchen",
+        "fox": "garden",
+        "red-panda": "attic",
+        "sweet-potato": "bedroom"
+      }
+    }
+  ],
+  "clues": [
+    {
+      "speaker": "fox",
+      "text": "I was out in the Garden, making snow angels!"
+    },
+    {
+      "speaker": "white-fluffers",
+      "text": "I was NOT in the Living Room, the Bedroom, or the Attic. Nope!"
+    },
+    {
+      "speaker": "sweet-potato",
+      "text": "Panda wasn't in the Bedroom or the Attic. I saw!"
+    },
+    {
+      "speaker": "panda",
+      "text": "Red Panda wasn't in the Living Room, the Bedroom, or the Garden."
+    }
+  ],
+  "clueLogic": [
+    {
+      "is": [
+        0,
+        "fox",
+        "garden"
+      ]
+    },
+    {
+      "not": [
+        0,
+        "white-fluffers",
+        [
+          "attic",
+          "bedroom",
+          "living-room"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "panda",
+        [
+          "bedroom",
+          "attic"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "red-panda",
+        [
+          "bedroom",
+          "garden",
+          "living-room"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Fox tells you exactly where Fox was — put a check in Fox's Garden box to start!",
+    "White Fluffers names three rooms they were NOT in, and the Garden is already taken. So where was White Fluffers? Hmm... suspicious!",
+    "Panda's statement crosses off three rooms for Red Panda. With the Kitchen and Garden taken, which room is left?",
+    "Sweet Potato says where Panda wasn't. Which room is left for Panda?",
+    "Only one room is left for Sweet Potato. Now read the Evidence — who was in the Kitchen?"
+  ],
+  "mystery": {
+    "question": "Who nibbled the gingerbread house?",
+    "evidence": "Gingerbread crumbs were found all over the Kitchen floor.",
+    "culprit": "white-fluffers",
+    "culpritLogic": [
+      [
+        0,
+        "kitchen"
+      ]
+    ]
+  },
+  "ending": {
+    "title": "Case closed: it was White Fluffers!",
+    "icon": "polar-bear",
+    "text": "White Fluffers blushed under all that fluff. “I only meant to take ONE tiny bite of the roof... but it was SO yummy!” Everyone giggled, and they built a brand-new roof together — with extra icing."
+  }
+}

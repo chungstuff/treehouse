@@ -335,6 +335,24 @@ button.cal-day:active { transform: scale(0.94); }
 .clue { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
 .clue .badge { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-family: 'Quicksand', sans-serif; font-weight: 600; display: flex; align-items: center; justify-content: center; font-size: 0.88rem; }
 .clue p { margin: 0; font-size: 0.92rem; line-height: 1.4; }
+/* Mystery cases (2026-12-19): witness statements show the speaker's face;
+   the evidence card is visually set apart from the statements. */
+.clue-speaker { flex: 0 0 auto; display: flex; }
+.clue-evidence { background: color-mix(in srgb, var(--accent) 22%, var(--bg-card)); border: 1.5px dashed var(--primary-deep); }
+.evidence-badge { background: var(--primary-deep); }
+.accuse-card h2 { font-size: 1.3rem; }
+.accuse-icon { color: var(--primary-deep); display: flex; justify-content: center; margin-bottom: 6px; }
+.accuse-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; margin: 0 0 14px; }
+.accuse-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px;
+  background: var(--bg); border: 1.5px solid var(--line); border-radius: 16px; color: var(--ink);
+  font-size: 0.8rem; box-shadow: 0 3px 0 var(--line);
+}
+.accuse-btn:active { box-shadow: 0 0 0 var(--line); }
+.accuse-face { display: flex; }
+.accuse-cancel { flex: 0 0 auto; }
+.ending-card .ending-text { color: var(--ink); line-height: 1.5; margin-bottom: 10px; }
+.ending-card .ending-cheer { margin-bottom: 20px; }
 
 .grid-section { margin-top: 18px; }
 .grid-section h3 { font-family: 'Quicksand', sans-serif; font-size: 1rem; margin: 0 0 10px; }

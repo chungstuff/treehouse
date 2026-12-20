@@ -1,0 +1,263 @@
+{
+  "id": "perry-fallen-star-case",
+  "kid": "perry",
+  "theme": "Fallen Star",
+  "title": "⭐ The Case of the Fallen Star",
+  "intro": "At the end of the holiday party, the star was lying on the floor instead of on top of the tree! All evening, each cat stayed in a different room, and each one went to peek at the tree once, at a different time. You've collected everyone's statements, Detective. Who knocked down the star?",
+  "characters": [
+    {
+      "id": "whiskers",
+      "label": "Whiskers",
+      "icon": "cat-whiskers"
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "icon": "cat-luna"
+    },
+    {
+      "id": "oliver",
+      "label": "Oliver",
+      "icon": "cat-oliver"
+    },
+    {
+      "id": "bella",
+      "label": "Bella",
+      "icon": "cat-bella"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mushroom",
+      "icon": "cat-mushroom"
+    }
+  ],
+  "grids": [
+    {
+      "colCategory": "room",
+      "cols": [
+        {
+          "id": "kitchen",
+          "label": "Kitchen",
+          "icon": "kitchen"
+        },
+        {
+          "id": "living-room",
+          "label": "Living Room",
+          "icon": "living-room"
+        },
+        {
+          "id": "bedroom",
+          "label": "Bedroom",
+          "icon": "bedroom"
+        },
+        {
+          "id": "attic",
+          "label": "Attic",
+          "icon": "attic"
+        },
+        {
+          "id": "garden",
+          "label": "Garden",
+          "icon": "garden"
+        }
+      ],
+      "solution": {
+        "whiskers": "kitchen",
+        "luna": "garden",
+        "oliver": "attic",
+        "bella": "living-room",
+        "mushroom": "bedroom"
+      }
+    },
+    {
+      "colCategory": "time at the tree",
+      "cols": [
+        {
+          "id": "t4",
+          "label": "4:00",
+          "icon": "clock-4"
+        },
+        {
+          "id": "t5",
+          "label": "5:00",
+          "icon": "clock-5"
+        },
+        {
+          "id": "t6",
+          "label": "6:00",
+          "icon": "clock-6"
+        },
+        {
+          "id": "t7",
+          "label": "7:00",
+          "icon": "clock-7"
+        },
+        {
+          "id": "t8",
+          "label": "8:00",
+          "icon": "clock-8"
+        }
+      ],
+      "solution": {
+        "whiskers": "t6",
+        "luna": "t8",
+        "oliver": "t7",
+        "bella": "t4",
+        "mushroom": "t5"
+      }
+    }
+  ],
+  "clues": [
+    {
+      "speaker": "bella",
+      "text": "Whoever was in the Bedroom checked the tree at 5 o'clock."
+    },
+    {
+      "speaker": "whiskers",
+      "text": "Whoever checked the tree at 8 o'clock was out in the Garden."
+    },
+    {
+      "speaker": "luna",
+      "text": "Whoever checked the tree at 7 o'clock was up in the Attic."
+    },
+    {
+      "speaker": "mushroom",
+      "text": "Whoever was in the Kitchen did NOT check the tree at 4 o'clock."
+    },
+    {
+      "speaker": "oliver",
+      "text": "Whiskers didn't check the tree at 5 or 7 o'clock."
+    },
+    {
+      "speaker": "luna",
+      "text": "Oliver didn't check the tree at 4, 5, or 8 o'clock."
+    },
+    {
+      "speaker": "mushroom",
+      "text": "Luna wasn't in the Kitchen, the Living Room, or the Bedroom."
+    },
+    {
+      "speaker": "whiskers",
+      "text": "I wasn't in the Living Room or the Garden."
+    },
+    {
+      "speaker": "bella",
+      "text": "I didn't check the tree at 5, 7, or 8 o'clock."
+    }
+  ],
+  "clueLogic": [
+    {
+      "link": [
+        0,
+        "bedroom",
+        1,
+        "t5"
+      ]
+    },
+    {
+      "link": [
+        1,
+        "t8",
+        0,
+        "garden"
+      ]
+    },
+    {
+      "link": [
+        1,
+        "t7",
+        0,
+        "attic"
+      ]
+    },
+    {
+      "notlink": [
+        0,
+        "kitchen",
+        1,
+        "t4"
+      ]
+    },
+    {
+      "not": [
+        1,
+        "whiskers",
+        [
+          "t5",
+          "t7"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "oliver",
+        [
+          "t4",
+          "t5",
+          "t8"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "luna",
+        [
+          "bedroom",
+          "kitchen",
+          "living-room"
+        ]
+      ]
+    },
+    {
+      "not": [
+        0,
+        "whiskers",
+        [
+          "living-room",
+          "garden"
+        ]
+      ]
+    },
+    {
+      "not": [
+        1,
+        "bella",
+        [
+          "t5",
+          "t7",
+          "t8"
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    "Who could have checked the tree at 5 o'clock? Clues 5, 6 and 9 rule out three cats. Clue 1 says the 5 o'clock cat was in the Bedroom — could that be Luna? Check clue 7!",
+    "So Mushroom checked the tree at 5 o'clock, from the Bedroom.",
+    "Clue 8 leaves Whiskers only the Kitchen or the Attic. But the Attic cat came at 7 o'clock (clue 3), and clue 5 says Whiskers didn't. Where was Whiskers?",
+    "Whiskers was in the Kitchen, so clue 4 rules out 4 o'clock — and the 8 o'clock cat was in the Garden (clue 2). What time is left for Whiskers?",
+    "Now look at Bella (clue 9) and Oliver (clue 6): each has just one time left.",
+    "Use clues 2 and 3 to place Oliver and Luna. Then read the Evidence: who checked the tree at 7 o'clock?"
+  ],
+  "mystery": {
+    "question": "Who knocked down the star?",
+    "evidence": "The hall clock got bumped and stopped at 7 o'clock — and a trail of tinsel led up to the Attic.",
+    "culprit": "oliver",
+    "culpritLogic": [
+      [
+        1,
+        "t7"
+      ],
+      [
+        0,
+        "attic"
+      ]
+    ]
+  },
+  "ending": {
+    "title": "Case closed: it was Oliver!",
+    "icon": "cat-oliver",
+    "text": "Oliver's ears went flat. “I wanted to see the star up close, so I jumped... and the whole tree wobbled! Then I got scared and hid in the Attic.” The other cats gave him a big hug, and together they put the star back on top — very, very carefully."
+  }
+}

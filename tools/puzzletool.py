@@ -10,6 +10,10 @@
       exactly ONE answer and it equals `solution`, and the puzzle is solvable
       by plain elimination (no guessing) -- the "same level" check.
 
+Clues may be plain strings or witness statements {"text","speaker"}.
+A mystery case adds "mystery": {"question","evidence","culprit","culpritLogic":[[grid,col],...]}
+and an "ending": {"title","text","icon"?} (the ending is optional on ordinary puzzles).
+
 clueLogic entries (one per clue, same order; grids are indexes):
   {"is":     [g, char, col]}
   {"not":    [g, char, [cols...]]}
@@ -131,6 +135,17 @@ def verify(path):
     if len(answers) != 1: bad(f"{'no' if not answers else 'more than one'} answer fits the clues")
     elif [dict(x) for x in answers[0]] != [g["solution"] for g in p["grids"]]: bad("unique answer != stored solution")
     else: print("  unique answer: yes, matches solution")
+    # Mystery cases (2026-12-19): every speaker is a suspect, and the evidence
+    # ("culpritLogic": [[grid, col], ...]) picks out exactly the stated culprit.
+    ids = {c["id"] for c in p["characters"]}
+    for c in p["clues"]:
+        if isinstance(c, dict) and c.get("speaker") not in ids: bad(f"unknown speaker {c.get('speaker')}")
+    m = p.get("mystery")
+    if m:
+        hits = [ch for ch in ids if all(p["grids"][g]["solution"][ch] == col for g, col in m["culpritLogic"])]
+        if hits != [m["culprit"]]: bad(f"evidence points to {hits or 'nobody'}, not {m['culprit']}")
+        else: print(f"  evidence points to the culprit: {m['culprit']}")
+        if not p.get("ending"): bad("mystery has no ending (confession)")
     if ok:
         if solve_by_elimination(p): print("  solvable without guessing: yes")
         else: bad("needs guessing (elimination stalls)")

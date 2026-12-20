@@ -78,5 +78,10 @@
     "theme": "Holiday Treats & Holiday Finale",
     "hana": "puzzles/hana-holiday-treats-mystery.json",
     "perry": "puzzles/perry-holiday-finale-mystery.json"
+  },
+  "2026-12-20": {
+    "theme": "Nibbled Gingerbread & Fallen Star",
+    "hana": "puzzles/hana-nibbled-gingerbread-case.json",
+    "perry": "puzzles/perry-fallen-star-case.json"
   }
 }

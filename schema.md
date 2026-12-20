@@ -49,3 +49,13 @@ This is the real schema, replacing the illustrative-only example in `puzzle-auth
 
 1. `python3 tools/puzzletool.py shuffle <kid> <n_grids> <chars...> -- <cols grid1...> [-- <cols grid2...>]` -- draws a random answer key (never in-order, never identical to that kid's previous puzzle). Write the clues to fit it; don't pick answers by hand.
 2. `python3 tools/puzzletool.py verify puzzles/<file>.json` -- must report one unique answer matching `solution`, and "solvable without guessing: yes" before shipping.
+
+## Mystery cases (added 2026-12-19)
+
+A puzzle can be a whodunnit. Two optional additions:
+
+- **Witness statements:** any entry in `clues` may be an object `{"text": "...", "speaker": "<character id>"}` instead of a string. The app shows the speaker's face and name with the quote. Statements are always true (a "fibber" variant may come later). `clueLogic` works exactly as before.
+- **`mystery`:** `{"question": "Who nibbled the gingerbread house?", "evidence": "Crumbs were found in the Kitchen.", "culprit": "<character id>", "culpritLogic": [[grid, colId], ...]}`. The evidence card shows under the clues from the start. "Check my answer" becomes "Name the culprit": once the grid is fully correct, the kid picks a suspect; the wrong one gets a gentle nudge, the right one finishes the puzzle. `culpritLogic` lets `puzzletool.py verify` confirm the evidence points to exactly that culprit.
+- **`ending`** (optional on ANY puzzle, required on a mystery): `{"title", "text", "icon"?}` -- a short story payoff shown on the celebration card instead of the plain "You solved it!" (for a mystery: the culprit's confession; `icon` defaults to the culprit's face).
+
+Room icons (`kitchen`, `living-room`, `bedroom`, `attic`, `garden`) and clock icons (`clock-4` ... `clock-8`) exist for "where were you / when" grids; a column may carry `"say"` in a spec so clues read naturally ("7 o'clock" for a column labelled "7:00").
