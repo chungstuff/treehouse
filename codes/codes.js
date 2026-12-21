@@ -257,6 +257,8 @@ function openNote(note, ctx = {}) {
     if (c.type === 'sub') for (const p of c.given || []) { const code = c.key[A.indexOf(p)]; state.fills[code] = p; state.locked.add(code); }
   }
   state.step = solved(note.id) ? c.shift || 0 : (c.startStep ?? 0);
+  // the key starts locked when it's handed to her (or the note is done); otherwise she sets it first
+  state.keyLocked = solved(note.id) || c.startStep != null;
   state.stripScroll = null; state.stripCentered = null; // a new note re-centers the strip
   state.done = solved(note.id);
   state.misses = {};
@@ -287,7 +289,7 @@ function renderNote() {
 
   const keyLine = c.type === 'shift'
     ? (c.keyHidden ? el('div', { class: 'key-chip is-secret' }, [el('strong', {}, 'Key: ?'), ` ${c.keyHint}`])
-                   : el('div', { class: 'key-chip' }, [el('strong', {}, `Key: ${c.shift}`), ' Slide the strip to this number.']))
+                   : el('div', { class: 'key-chip' }, [el('strong', {}, `Key: ${c.shift}`), ' Set the key to this number, then lock it in.']))
     : el('div', { class: 'key-chip' }, [el('strong', {}, 'Swap code!'), note.crib ? ` Clue word: ${note.crib}` : ' Use the key card below.']);
 
   const parts = [
@@ -332,8 +334,9 @@ function keyboard() {
     ...[...r].map(key),
     i === 2 ? el('button', { class: 'key key-erase', onclick: () => fill(null), 'aria-label': 'Erase' }, '\u232B') : null
   ]));
-  return el('div', { class: 'keyboard' + (state.selected ? '' : ' is-idle') }, [
-    el('p', { class: 'keyboard-hint' }, state.selected ? `Type the real letter for ${state.selected}` : 'Tap a box in the note, then type its real letter.'),
+  const waiting = state.note.cipher.type === 'shift' && !state.keyLocked;
+  return el('div', { class: 'keyboard' + (state.selected && !waiting ? '' : ' is-idle') }, [
+    el('p', { class: 'keyboard-hint' }, waiting ? 'Lock in the key first \uD83D\uDD12' : state.selected ? `Type the real letter for ${state.selected}` : 'Tap a box in the note, then type its real letter.'),
     el('div', { class: 'keys' }, rows)
   ]);
 }
@@ -342,6 +345,7 @@ function fill(letter) {
   const ch = state.selected;
   if (!ch || state.locked.has(ch)) return;
   const c = state.note.cipher;
+  if (c.type === 'shift' && !state.keyLocked) { wiggleLock(); return; } // set + lock the key first
   if (letter == null) { delete state.fills[ch]; }
   else {
     // one real letter can only stand for one code letter: clear it elsewhere
@@ -372,8 +376,8 @@ function showNudge(ch) {
   const c = state.note.cipher, f = document.getElementById('feedback');
   if (!f) return;
   if (c.type !== 'shift') { f.textContent = `Look at the words around ${ch}. What letter would make them real words?`; return; }
-  if (c.keyHidden) f.textContent = `Tip: slide the strip until the first word makes sense. ${c.keyHint}`;
-  else if (state.step !== c.shift) f.textContent = `Tip: is the strip on ${c.shift}? Slide it to the key number first.`;
+  if (c.keyHidden) f.textContent = `Tip: try another key -- unlock, drag the bottom row, lock it in. ${c.keyHint}`;
+  else if (state.step !== c.shift) f.textContent = `Tip: is the key set to ${c.shift}? Unlock it and drag the bottom row.`;
   else f.textContent = `Tip: find ${ch} on the inside ring. Read the letter right outside it!`;
 }
 
@@ -497,41 +501,54 @@ function confetti() {
 }
 
 // ---------- the code strip (shift codes) ----------
-// Replaced the decoder wheel on 2026-12-20 (the wheel took most of a phone screen).
-// Top row: real letters, fixed. Bottom row: code letters, slid by state.step,
-// so the code letter under real letter i is A[(i + step) % 26] -- same maths as before.
-// The strip scrolls sideways (swipe) and wraps (after Z comes A); swiping only
-// scrolls, and only the arrow buttons change the step. It shows no answers:
-// the selected code letter glows, never the real letter above it.
+// A "cipher slide": replaced the decoder wheel on 2026-12-20 (the wheel took most
+// of a phone screen). Top row: real letters, fixed. Bottom row: code letters,
+// moved by state.step, so the code letter under real letter i is A[(i + step) % 26].
+// Two modes, shown by a padlock (decided with Chris 2026-12-20):
+//   unlocked -- SET THE KEY: dragging the bottom row moves it, snapping step by
+//               step (the number counts live); the keyboard waits.
+//   locked   -- the key is locked in: a swipe moves the whole tape together to
+//               look around (it wraps after Z), and the selected code letter glides
+//               to the middle. Tap the lock to change the key again.
+// It shows no answers: the selected code letter glows, never the real letter above it.
 const COL = 32;          // px per letter column (matches .strip-col in codes.css)
 const COPIES = 3;        // columns: 3 alphabets, so there is always more to swipe to
 const mod = (n) => ((n % 26) + 26) % 26;
+const PADLOCK = (open) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="${open ? 'M8 11 V7 a4 4 0 0 1 7.6 -1.7' : 'M8 11 V8 a4 4 0 0 1 8 0 V11'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
 function stripBlock() {
-  const s = state.step, sel = state.selected;
+  const s = state.step, sel = state.selected, lockedIn = state.keyLocked;
   const cols = [];
   for (let k = 0; k < 26 * COPIES; k++) cols.push(el('div', { class: 'strip-col' }, [el('span', {}, A[k % 26])]));
-  // bottom track runs from column -26 to 26*(COPIES+1), so any slide of -1..26 is covered
+  // bottom track runs from column -26 to 26*(COPIES+1), so any step of -1..26 is covered
   const cells = [];
   for (let k = -26; k < 26 * (COPIES + 1); k++) {
     const L = A[mod(k)];
     cells.push(el('div', { class: 'strip-cell' + (sel === L ? ' is-hit' : '') }, [el('span', {}, L)]));
   }
   const track = el('div', { class: 'strip-track', style: `transform: translateX(${-(26 + (state.stepFrom ?? s)) * COL}px)` }, cells);
-  const turn = (d) => { state.stepFrom = state.step; state.stepTo = state.step + d; state.step = mod(state.step + d); renderNote(); };
+  const turn = (d) => { if (state.keyLocked || state.done) return; state.stepFrom = state.step; state.stepTo = state.step + d; state.step = mod(state.step + d); renderNote(); };
+  const toggle = () => {
+    if (state.done) return;
+    state.keyLocked = !state.keyLocked; state.stripCentered = null; renderNote();
+  };
   const readout = el('div', { class: 'readout is-idle' }, state.done ? 'Cracked!' :
+    !lockedIn ? 'Drag the bottom row to set the key. Then tap the lock!' :
     sel ? `Find ${sel} on the bottom row. Which letter is right above it?` : 'Tap a box in the note to start.');
-  return el('div', { class: 'tool' }, [
+  return el('div', { class: 'tool' + (lockedIn ? ' is-locked' : ' is-setting') }, [
     el('div', { class: 'strip-head' }, [
-      el('button', { class: 'round-btn', 'aria-label': 'Slide the strip back one step', onclick: () => turn(-1) }, '\u25C0'),
-      el('span', { class: 'strip-num' }, [el('strong', {}, String(s)), s === 1 ? ' step' : ' steps']),
-      el('button', { class: 'round-btn', 'aria-label': 'Slide the strip forward one step', onclick: () => turn(1) }, '\u25B6')
+      el('button', { class: 'round-btn', 'aria-label': 'Key one step back', disabled: lockedIn ? 'disabled' : null, onclick: () => turn(-1) }, '\u25C0'),
+      el('span', { class: 'strip-num' }, [el('span', { class: 'strip-num-label' }, 'Key'), el('strong', { id: 'strip-step' }, String(s))]),
+      el('button', { class: 'round-btn', 'aria-label': 'Key one step forward', disabled: lockedIn ? 'disabled' : null, onclick: () => turn(1) }, '\u25B6'),
+      el('button', { class: 'lock-btn' + (lockedIn ? ' is-locked' : ''), id: 'key-lock', disabled: state.done ? 'disabled' : null,
+        'aria-label': lockedIn ? 'Key locked in. Tap to change the key' : 'Lock in the key', 'aria-pressed': lockedIn ? 'true' : 'false', onclick: toggle },
+        [el('span', { html: PADLOCK(!lockedIn) }), el('span', {}, lockedIn ? 'Locked' : 'Lock it')])
     ]),
-    el('div', { class: 'strip', role: 'img', 'aria-label': `Code strip set to ${s} steps` }, [
+    el('div', { class: 'strip', role: 'img', 'aria-label': `Code strip, key ${s}, ${lockedIn ? 'locked' : 'unlocked'}` }, [
       el('div', { class: 'strip-scroll', id: 'strip-scroll' }, [
         el('div', { class: 'strip-inner', style: `width:${26 * COPIES * COL}px` }, [
           el('div', { class: 'strip-row strip-real' }, cols),
-          el('div', { class: 'strip-row strip-code' }, [track])
+          el('div', { class: 'strip-row strip-code', id: 'strip-code' }, [track])
         ])
       ])
     ]),
@@ -540,8 +557,16 @@ function stripBlock() {
   ]);
 }
 
-// After each render: keep where she had swiped to, slide the bottom row if a
-// step button was pressed, and glide her selected code letter to the middle.
+function wiggleLock() {
+  const b = document.getElementById('key-lock');
+  if (!b) return;
+  b.classList.remove('anim-shake'); void b.offsetWidth; b.classList.add('anim-shake');
+  const f = document.getElementById('feedback');
+  if (f) f.textContent = 'Set the key and lock it in first!';
+}
+
+// After each render: keep where she had swiped to, animate a step-button press,
+// glide her selected code letter to the middle (locked), or wire up dragging (unlocked).
 function placeStrip() {
   const sc = document.getElementById('strip-scroll');
   if (!sc) return;
@@ -561,13 +586,13 @@ function placeStrip() {
       if (settled || !sc.isConnected) return; settled = true; // a newer render replaced this strip
       track.classList.remove('is-sliding');
       track.style.transform = `translateX(${-(26 + mod(to)) * COL}px)`;
-      centerSelected(sc, true);
     };
     track.addEventListener('transitionend', settle, { once: true });
     setTimeout(settle, 500); // reduced motion: no transition, so no transitionend
-  } else {
+  } else if (state.keyLocked) {
     centerSelected(sc, state.stripCentered != null);
   }
+  if (!state.keyLocked && !state.done) dragToSetKey(sc, track);
   let t;
   sc.onscroll = () => {
     state.stripScroll = sc.scrollLeft;
@@ -578,6 +603,33 @@ function placeStrip() {
       state.stripScroll = sc.scrollLeft;
     }, 150);
   };
+}
+
+// Unlocked: drag the bottom row. Dragging left by one column = one step more.
+function dragToSetKey(sc, track) {
+  const row = document.getElementById('strip-code'), num = document.getElementById('strip-step');
+  let x0 = null, start = 0, id = null;
+  const show = (dx) => {
+    const raw = start - dx / COL; // fractional step while dragging
+    track.style.transform = `translateX(${-(26 + raw) * COL}px)`;
+    num.textContent = String(mod(Math.round(raw)));
+  };
+  row.addEventListener('pointerdown', (e) => {
+    x0 = e.clientX; start = state.step; id = e.pointerId;
+    row.setPointerCapture(id); track.classList.remove('is-sliding'); row.classList.add('is-grabbed');
+  });
+  row.addEventListener('pointermove', (e) => { if (x0 != null && e.pointerId === id) show(e.clientX - x0); });
+  const end = (e) => {
+    if (x0 == null || e.pointerId !== id) return;
+    const raw = start - (e.clientX - x0) / COL, snap = Math.round(raw);
+    x0 = null; row.classList.remove('is-grabbed');
+    // snap from where the finger let go to the nearest step, then settle into 0..25
+    state.stepFrom = raw; state.stepTo = snap; state.step = mod(snap);
+    if (Math.abs(raw - snap) < 0.02 && snap === mod(snap)) { state.stepFrom = state.stepTo = null; }
+    renderNote();
+  };
+  row.addEventListener('pointerup', end);
+  row.addEventListener('pointercancel', end);
 }
 
 function centerSelected(sc, smooth) {

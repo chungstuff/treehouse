@@ -5,7 +5,7 @@
       {
         "id": "h1",
         "title": "Next-Door Letters",
-        "teach": "Every letter in this note moved ONE step. The strip is already set to 1. Find a code letter on the bottom row, then read the real letter right above it!",
+        "teach": "Every letter in this note moved ONE step. The key is already set to 1 and locked in. Find a code letter on the bottom row, then read the real letter right above it!",
         "notes": [
           {
             "id": "h1a",
@@ -39,7 +39,7 @@
       {
         "id": "h2",
         "title": "Two Steps",
-        "teach": "These letters moved TWO steps. Slide the strip to 2 before you start!",
+        "teach": "These letters moved TWO steps. Drag the bottom row to set the key to 2, then lock it in!",
         "notes": [
           {
             "id": "h2a",
@@ -70,7 +70,7 @@
       {
         "id": "h3",
         "title": "Three Steps",
-        "teach": "Three steps this time. Slide the strip to the key number on the note.",
+        "teach": "Three steps this time. Set the key to the number on the note, then lock it in.",
         "notes": [
           {
             "id": "h3a",
@@ -101,7 +101,7 @@
       {
         "id": "h4",
         "title": "Big Jumps",
-        "teach": "Bigger jumps! Slide the strip all the way to the key number.",
+        "teach": "Bigger jumps! Set the key all the way to the number on the note, then lock it in.",
         "notes": [
           {
             "id": "h4a",
@@ -135,7 +135,7 @@
       {
         "id": "h5",
         "title": "Mystery Key",
-        "teach": "Uh-oh, the key number is a secret! Slide the strip until the first word makes sense.",
+        "teach": "Uh-oh, the key number is a secret! Try a key, lock it in, and see if the first word makes sense. If not, unlock and try another!",
         "notes": [
           {
             "id": "h5a",
@@ -261,7 +261,7 @@
       {
         "id": "p1",
         "title": "Caesar's Code",
-        "teach": "Julius Caesar hid his messages by moving every letter 3 steps. Slide the strip to 3 and crack it!",
+        "teach": "Julius Caesar hid his messages by moving every letter 3 steps. Set the key to 3, lock it in, and crack it!",
         "notes": [
           {
             "id": "p1a",
@@ -292,7 +292,7 @@
       {
         "id": "p2",
         "title": "Riddle Keys",
-        "teach": "The key is hidden in a riddle. Solve the riddle, set the strip, crack the note!",
+        "teach": "The key is hidden in a riddle. Solve the riddle, set the key, crack the note!",
         "notes": [
           {
             "id": "p2a",
@@ -327,7 +327,7 @@
       {
         "id": "p3",
         "title": "Crack the Key",
-        "teach": "No key, no riddle! But you know how the note starts or ends. Slide the strip until that part makes sense.",
+        "teach": "No key, no riddle! But you know how the note starts or ends. Try keys until that part makes sense.",
         "notes": [
           {
             "id": "p3a",
