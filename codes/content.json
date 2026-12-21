@@ -5,7 +5,7 @@
       {
         "id": "h1",
         "title": "Next-Door Letters",
-        "teach": "Every letter in this note moved ONE step. The wheel is already set to 1. Find a code letter on the inside ring, then read the real letter right outside it!",
+        "teach": "Every letter in this note moved ONE step. The strip is already set to 1. Find a code letter on the bottom row, then read the real letter right above it!",
         "notes": [
           {
             "id": "h1a",
@@ -14,7 +14,7 @@
             "cipher": {
               "type": "shift",
               "shift": 1,
-              "wheelStart": 1
+              "startStep": 1
             },
             "after": "Hi Hana! You read my very first secret note!"
           },
@@ -25,7 +25,7 @@
             "cipher": {
               "type": "shift",
               "shift": 1,
-              "wheelStart": 1
+              "startStep": 1
             },
             "after": "Brrr! And I love YOU, friend!"
           }
@@ -33,13 +33,13 @@
         "mail": {
           "type": "shift",
           "shift": 1,
-          "wheelStart": 1
+          "startStep": 1
         }
       },
       {
         "id": "h2",
         "title": "Two Steps",
-        "teach": "These letters moved TWO steps. Turn the wheel to 2 before you start!",
+        "teach": "These letters moved TWO steps. Slide the strip to 2 before you start!",
         "notes": [
           {
             "id": "h2a",
@@ -70,7 +70,7 @@
       {
         "id": "h3",
         "title": "Three Steps",
-        "teach": "Three steps this time. Turn the wheel to the key number on the note.",
+        "teach": "Three steps this time. Slide the strip to the key number on the note.",
         "notes": [
           {
             "id": "h3a",
@@ -101,7 +101,7 @@
       {
         "id": "h4",
         "title": "Big Jumps",
-        "teach": "Bigger jumps! Turn the wheel all the way to the key number.",
+        "teach": "Bigger jumps! Slide the strip all the way to the key number.",
         "notes": [
           {
             "id": "h4a",
@@ -135,7 +135,7 @@
       {
         "id": "h5",
         "title": "Mystery Key",
-        "teach": "Uh-oh, the key number is a secret! Turn the wheel until the first word makes sense.",
+        "teach": "Uh-oh, the key number is a secret! Slide the strip until the first word makes sense.",
         "notes": [
           {
             "id": "h5a",
@@ -261,7 +261,7 @@
       {
         "id": "p1",
         "title": "Caesar's Code",
-        "teach": "Julius Caesar hid his messages by moving every letter 3 steps. Set the wheel to 3 and crack it!",
+        "teach": "Julius Caesar hid his messages by moving every letter 3 steps. Slide the strip to 3 and crack it!",
         "notes": [
           {
             "id": "p1a",
@@ -292,7 +292,7 @@
       {
         "id": "p2",
         "title": "Riddle Keys",
-        "teach": "The key is hidden in a riddle. Solve the riddle, set the wheel, crack the note!",
+        "teach": "The key is hidden in a riddle. Solve the riddle, set the strip, crack the note!",
         "notes": [
           {
             "id": "p2a",
@@ -327,7 +327,7 @@
       {
         "id": "p3",
         "title": "Crack the Key",
-        "teach": "No key, no riddle! But you know how the note starts or ends. Turn the wheel until that part makes sense.",
+        "teach": "No key, no riddle! But you know how the note starts or ends. Slide the strip until that part makes sense.",
         "notes": [
           {
             "id": "p3a",
@@ -366,7 +366,7 @@
       {
         "id": "p4",
         "title": "Swap Code",
-        "teach": "A NEW kind of code! Every letter swaps for a different letter — no wheel this time. Half the key is on the key card. Fill those in, then guess the rest from the words.",
+        "teach": "A NEW kind of code! Every letter swaps for a different letter — no code strip this time. Half the key is on the key card. Fill those in, then guess the rest from the words.",
         "notes": [
           {
             "id": "p4a",

@@ -11,7 +11,7 @@ this checks the settings and the promises the note makes:
     letter to itself; "given" letters really appear in the note
   - key hints are true ("starts with HI", "sign my notes SWEET POTATO", riddles)
   - a "crib" word really appears in the note
-  - Hana's notes stay short and use only the decoder wheel (shift)
+  - Hana's notes stay short and use only the code strip (shift)
   - every sender is a known character; ids are unique; dates are real dates
   - mail (v1.1): letters from friends store only plain text; the game writes
     each one in the newest code the kid has learned (codes/mail.js). So every
@@ -54,14 +54,14 @@ def check_note(n, kid, where, problems):
     if not n.get("after"): p("missing the sender's reply line ('after')")
     if c["type"] == "shift":
         if not 1 <= c["shift"] <= 25: p("shift must be 1-25")
-        if "wheelStart" in c and c["wheelStart"] not in range(26): p("wheelStart must be 0-25")
+        if "startStep" in c and c["startStep"] not in range(26): p("startStep must be 0-25")
     elif c["type"] == "sub":
         k = c["key"]
         if sorted(k) != list(A): p("substitution key is not a full A-Z shuffle")
         if any(k[i] == A[i] for i in range(26)): p("substitution key maps a letter to itself")
         for g in c.get("given", []):
             if g not in plain: p(f"given letter {g} isn't in the note")
-        if kid == "hana": p("Hana's notes use the decoder wheel (shift) only")
+        if kid == "hana": p("Hana's notes use the code strip (shift) only")
     else:
         p(f"unknown cipher {c['type']}")
     if decode(encode(plain, c), c) != plain: p("doesn't decode back to its plain text")

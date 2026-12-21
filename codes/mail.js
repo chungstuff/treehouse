@@ -57,7 +57,7 @@ export function mailCipher(note, style, levelId) {
   if (style.type === 'shift') {
     let shift = style.shift ?? intIn(r, style.shiftRange || [1, 25]);
     const c = { type: 'shift' };
-    if (style.wheelStart != null) c.wheelStart = style.wheelStart;
+    if (style.startStep != null) c.startStep = style.startStep;
     if (style.hide === 'startsWith') {
       c.keyHidden = true; c.keyHint = `The note starts with ${openingWords(note.plain)}.`;
     } else if (style.hide === 'riddle') {

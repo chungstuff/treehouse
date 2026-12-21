@@ -14,7 +14,7 @@ const SENDERS = {
   mushroom: ['Mushroom', 'cat-mushroom'],
 };
 
-const state = { kid: null, content: null, progress: null, note: null, fills: {}, selected: null, wheel: 0, done: false, misses: {} };
+const state = { kid: null, content: null, progress: null, note: null, fills: {}, selected: null, step: 0, done: false, misses: {} };
 const root = document.getElementById('app');
 
 // ---------- helpers ----------
@@ -256,7 +256,8 @@ function openNote(note, ctx = {}) {
     if (saved) Object.assign(state.fills, saved);
     if (c.type === 'sub') for (const p of c.given || []) { const code = c.key[A.indexOf(p)]; state.fills[code] = p; state.locked.add(code); }
   }
-  state.wheel = solved(note.id) ? c.shift || 0 : (c.wheelStart ?? 0);
+  state.step = solved(note.id) ? c.shift || 0 : (c.startStep ?? 0);
+  state.stripScroll = null; state.stripCentered = null; // a new note re-centers the strip
   state.done = solved(note.id);
   state.misses = {};
   // crossword-style: the first empty box is ready for typing
@@ -286,7 +287,7 @@ function renderNote() {
 
   const keyLine = c.type === 'shift'
     ? (c.keyHidden ? el('div', { class: 'key-chip is-secret' }, [el('strong', {}, 'Key: ?'), ` ${c.keyHint}`])
-                   : el('div', { class: 'key-chip' }, [el('strong', {}, `Key: ${c.shift}`), ' Turn the wheel to this number.']))
+                   : el('div', { class: 'key-chip' }, [el('strong', {}, `Key: ${c.shift}`), ' Slide the strip to this number.']))
     : el('div', { class: 'key-chip' }, [el('strong', {}, 'Swap code!'), note.crib ? ` Clue word: ${note.crib}` : ' Use the key card below.']);
 
   const parts = [
@@ -306,7 +307,7 @@ function renderNote() {
         return el('div', { class: 'message', role: 'group', 'aria-label': 'The coded note', style: `--tile-w:${w}px` }, words);
       })()
     ]),
-    c.type === 'shift' ? wheelBlock() : keyCard(),
+    c.type === 'shift' ? stripBlock() : keyCard(),
     state.done ? null : keyboard(),
     state.done ? el('div', { class: 'done-row' }, [
       el('p', { class: 'reply' }, [el('span', { html: face(note.from, 30) }), `${senderName(note.from)}: \u201C${note.after}\u201D`]),
@@ -315,6 +316,7 @@ function renderNote() {
     el('p', { class: 'feedback', id: 'feedback', 'aria-live': 'polite' })
   ];
   root.appendChild(el('div', { class: 'screen note-screen' }, parts));
+  if (c.type === 'shift') placeStrip();
 }
 
 function selectTile(ch) {
@@ -324,11 +326,15 @@ function selectTile(ch) {
 }
 
 function keyboard() {
-  const keys = [...A].map(k => el('button', { class: 'key', onclick: () => fill(k), 'aria-label': `Letter ${k}` }, k));
-  keys.push(el('button', { class: 'key key-erase', onclick: () => fill(null), 'aria-label': 'Erase' }, '\u232B'));
+  // QWERTY, like a real keyboard -- both girls know one (2026-12-20 beta feedback)
+  const key = (k) => el('button', { class: 'key', onclick: () => fill(k), 'aria-label': `Letter ${k}` }, k);
+  const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((r, i) => el('div', { class: 'key-row' }, [
+    ...[...r].map(key),
+    i === 2 ? el('button', { class: 'key key-erase', onclick: () => fill(null), 'aria-label': 'Erase' }, '\u232B') : null
+  ]));
   return el('div', { class: 'keyboard' + (state.selected ? '' : ' is-idle') }, [
     el('p', { class: 'keyboard-hint' }, state.selected ? `Type the real letter for ${state.selected}` : 'Tap a box in the note, then type its real letter.'),
-    el('div', { class: 'keys' }, keys)
+    el('div', { class: 'keys' }, rows)
   ]);
 }
 
@@ -366,8 +372,8 @@ function showNudge(ch) {
   const c = state.note.cipher, f = document.getElementById('feedback');
   if (!f) return;
   if (c.type !== 'shift') { f.textContent = `Look at the words around ${ch}. What letter would make them real words?`; return; }
-  if (c.keyHidden) f.textContent = `Tip: turn the wheel until the first word makes sense. ${c.keyHint}`;
-  else if (state.wheel !== c.shift) f.textContent = `Tip: is the wheel on ${c.shift}? Turn it to the key number first.`;
+  if (c.keyHidden) f.textContent = `Tip: slide the strip until the first word makes sense. ${c.keyHint}`;
+  else if (state.step !== c.shift) f.textContent = `Tip: is the strip on ${c.shift}? Slide it to the key number first.`;
   else f.textContent = `Tip: find ${ch} on the inside ring. Read the letter right outside it!`;
 }
 
@@ -490,43 +496,106 @@ function confetti() {
   }
 }
 
-// ---------- the decoder wheel (shift codes) ----------
-function wheelBlock() {
-  const c = state.note.cipher;
-  const s = state.wheel;
-  const R1 = 124, R2 = 86, cx = 150, cy = 150, step = 360 / 26;
-  const sel = state.selected;
-  const outer = [...A].map((L, i) => {
-    const a = (i * step - 90) * Math.PI / 180;
-    return `<g class="w-outer"><circle cx="${cx + R1 * Math.cos(a)}" cy="${cy + R1 * Math.sin(a)}" r="13"/><text x="${cx + R1 * Math.cos(a)}" y="${cy + R1 * Math.sin(a) + 5}">${L}</text></g>`;
-  }).join('');
-  const inner = [...A].map((L, j) => {
-    const a = (j * step - 90) * Math.PI / 180;
-    const hit = sel === L && instant(); // Hana: her code letter glows on the inside ring; the answer never does
-    return `<g class="w-inner${hit ? ' is-hit' : ''}"><circle cx="${cx + R2 * Math.cos(a)}" cy="${cy + R2 * Math.sin(a)}" r="11"/><text x="${cx + R2 * Math.cos(a)}" y="${cy + R2 * Math.sin(a) + 4.5}">${L}</text></g>`;
-  }).join('');
-  const svg = `<svg viewBox="0 0 300 300" class="wheel" role="img" aria-label="Decoder wheel set to ${s}">
-    <circle cx="150" cy="150" r="142" class="w-rim"/><circle cx="150" cy="150" r="104" class="w-ring"/>
-    ${outer}
-    <g class="w-spin" style="transform: rotate(${-s * step}deg)">${inner}</g>
-    <circle cx="150" cy="150" r="58" class="w-hub"/>
-    <text x="150" y="146" class="w-hub-num">${s}</text><text x="150" y="166" class="w-hub-label">steps</text>
-  </svg>`;
-  const turn = (d) => { state.wheel = (state.wheel + d + 26) % 26; renderNote(); };
-  // The wheel is a tool, not an answer machine (v1.1): it shows no answers.
+// ---------- the code strip (shift codes) ----------
+// Replaced the decoder wheel on 2026-12-20 (the wheel took most of a phone screen).
+// Top row: real letters, fixed. Bottom row: code letters, slid by state.step,
+// so the code letter under real letter i is A[(i + step) % 26] -- same maths as before.
+// The strip scrolls sideways (swipe) and wraps (after Z comes A); swiping only
+// scrolls, and only the arrow buttons change the step. It shows no answers:
+// the selected code letter glows, never the real letter above it.
+const COL = 32;          // px per letter column (matches .strip-col in codes.css)
+const COPIES = 3;        // columns: 3 alphabets, so there is always more to swipe to
+const mod = (n) => ((n % 26) + 26) % 26;
+
+function stripBlock() {
+  const s = state.step, sel = state.selected;
+  const cols = [];
+  for (let k = 0; k < 26 * COPIES; k++) cols.push(el('div', { class: 'strip-col' }, [el('span', {}, A[k % 26])]));
+  // bottom track runs from column -26 to 26*(COPIES+1), so any slide of -1..26 is covered
+  const cells = [];
+  for (let k = -26; k < 26 * (COPIES + 1); k++) {
+    const L = A[mod(k)];
+    cells.push(el('div', { class: 'strip-cell' + (sel === L ? ' is-hit' : '') }, [el('span', {}, L)]));
+  }
+  const track = el('div', { class: 'strip-track', style: `transform: translateX(${-(26 + (state.stepFrom ?? s)) * COL}px)` }, cells);
+  const turn = (d) => { state.stepFrom = state.step; state.stepTo = state.step + d; state.step = mod(state.step + d); renderNote(); };
   const readout = el('div', { class: 'readout is-idle' }, state.done ? 'Cracked!' :
-    sel ? `Find ${sel} on the inside ring. Which letter is right outside it?` : 'Tap a box in the note to start.');
+    sel ? `Find ${sel} on the bottom row. Which letter is right above it?` : 'Tap a box in the note to start.');
   return el('div', { class: 'tool' }, [
-    el('p', { class: 'tool-title' }, 'Decoder wheel'),
-    el('p', { class: 'tool-help' }, 'Inside ring = code letters. Outside ring = real letters.'),
-    el('div', { class: 'wheel-wrap', html: svg }),
-    el('div', { class: 'wheel-controls' }, [
-      el('button', { class: 'round-btn big', 'aria-label': 'Turn the wheel back one step', onclick: () => turn(-1) }, '\u25C0'),
-      el('span', { class: 'wheel-num' }, `Wheel: ${s}`),
-      el('button', { class: 'round-btn big', 'aria-label': 'Turn the wheel forward one step', onclick: () => turn(1) }, '\u25B6')
+    el('div', { class: 'strip-head' }, [
+      el('button', { class: 'round-btn', 'aria-label': 'Slide the strip back one step', onclick: () => turn(-1) }, '\u25C0'),
+      el('span', { class: 'strip-num' }, [el('strong', {}, String(s)), s === 1 ? ' step' : ' steps']),
+      el('button', { class: 'round-btn', 'aria-label': 'Slide the strip forward one step', onclick: () => turn(1) }, '\u25B6')
     ]),
+    el('div', { class: 'strip', role: 'img', 'aria-label': `Code strip set to ${s} steps` }, [
+      el('div', { class: 'strip-scroll', id: 'strip-scroll' }, [
+        el('div', { class: 'strip-inner', style: `width:${26 * COPIES * COL}px` }, [
+          el('div', { class: 'strip-row strip-real' }, cols),
+          el('div', { class: 'strip-row strip-code' }, [track])
+        ])
+      ])
+    ]),
+    el('p', { class: 'tool-help' }, 'Top = real letters \u00B7 Bottom = code letters'),
     readout
   ]);
+}
+
+// After each render: keep where she had swiped to, slide the bottom row if a
+// step button was pressed, and glide her selected code letter to the middle.
+function placeStrip() {
+  const sc = document.getElementById('strip-scroll');
+  if (!sc) return;
+  const one = 26 * COL;
+  sc.scrollLeft = state.stripScroll ?? one; // start on the middle alphabet
+  const track = sc.querySelector('.strip-track');
+  if (state.stepTo != null) {
+    const to = state.stepTo;
+    state.stepFrom = state.stepTo = null;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      track.classList.add('is-sliding');
+      track.style.transform = `translateX(${-(26 + to) * COL}px)`;
+    }));
+    // 25 -> 26 or 0 -> -1 is drawn as a real one-step slide, then quietly reset to 0 / 25
+    let settled = false;
+    const settle = () => {
+      if (settled || !sc.isConnected) return; settled = true; // a newer render replaced this strip
+      track.classList.remove('is-sliding');
+      track.style.transform = `translateX(${-(26 + mod(to)) * COL}px)`;
+      centerSelected(sc, true);
+    };
+    track.addEventListener('transitionend', settle, { once: true });
+    setTimeout(settle, 500); // reduced motion: no transition, so no transitionend
+  } else {
+    centerSelected(sc, state.stripCentered != null);
+  }
+  let t;
+  sc.onscroll = () => {
+    state.stripScroll = sc.scrollLeft;
+    clearTimeout(t);
+    t = setTimeout(() => { // wrap: stay in the middle alphabet so there is always more to swipe
+      if (sc.scrollLeft < one * 0.5) sc.scrollLeft += one;
+      else if (sc.scrollLeft > one * 1.5) sc.scrollLeft -= one;
+      state.stripScroll = sc.scrollLeft;
+    }, 150);
+  };
+}
+
+function centerSelected(sc, smooth) {
+  const ch = state.selected;
+  if (!ch || !sc.isConnected) return;
+  const key = `${ch}:${state.step}`;
+  if (state.stripCentered === key) return;
+  state.stripCentered = key;
+  const col = mod(A.indexOf(ch) - state.step); // the column the code letter sits in
+  const view = sc.clientWidth, cur = sc.scrollLeft + view / 2;
+  let best = null;
+  for (let m = 0; m < COPIES; m++) {
+    const x = (col + 26 * m) * COL + COL / 2;
+    if (best == null || Math.abs(x - cur) < Math.abs(best - cur)) best = x;
+  }
+  const target = Math.max(0, best - view / 2);
+  if (Math.abs(target - sc.scrollLeft) < 1) return;
+  sc.scrollTo({ left: target, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
 }
 
 // ---------- the key card (swap codes) ----------
